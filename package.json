@@ -1,0 +1,17 @@
+{
+  "name": "faaapu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Faʻaʻapu – gestion d'exploitation agricole hors ligne",
+  "dependencies": {
+    "@capacitor/android": "6.1.2",
+    "@capacitor/app": "6.0.1",
+    "@capacitor/browser": "6.0.3",
+    "@capacitor/core": "6.1.2",
+    "@capacitor/filesystem": "6.0.1",
+    "@capacitor/share": "6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.1.2"
+  }
+}

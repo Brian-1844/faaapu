@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e75">
+<title>Faʻaʻapu – gestion de l'exploitation</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png" type="image/png">
+<style>
+:root{
+  --lagon:#0b6e75; --lagon-clair:#d9f0ee;
+  --vert:#2b6e2f; --vert-clair:#e3f1e3;
+  --sable:#f6f1e7; --carte:#ffffff; --texte:#1c2726; --doux:#46534f;
+  --bord:#d8d2c4; --rouge:#b3261e; --rouge-clair:#fbe5e3; --orange:#8a5100; --orange-clair:#fdf0d9;
+  --fs:17px;
+}
+body.grand{--fs:20px}
+body.soleil{--texte:#000; --doux:#1f2a28; --bord:#8f8676; --carte:#fff; --sable:#fff}
+body.soleil .carte, body.soleil .stat{border-width:2px}
+body.nuit{
+  --sable:#000; --carte:#121a1a; --texte:#eef4f3; --doux:#b5c4c2; --bord:#2b3837;
+  --lagon-clair:#0f3134; --vert-clair:#163019; --rouge-clair:#3a1513; --orange-clair:#33250d;
+  --lagon:#3fb8c0; --vert:#6fcf75; --rouge:#ff8a80; --orange:#ffc066;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs);line-height:1.45;background:var(--sable);color:var(--texte);-webkit-tap-highlight-color:transparent;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header.top{position:sticky;top:0;z-index:5;background:var(--lagon);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+body.nuit header.top{background:#062b2e}
+header.top h1{font-size:1.2em;margin:0;flex:1;font-weight:700}
+header.top .sous{display:block;font-size:.8em;font-weight:400;opacity:.92}
+.btn-icone{min-width:48px;min-height:48px;border:0;background:transparent;color:inherit;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.btn-icone:active{background:rgba(127,127,127,.2)}
+.frise{height:10px;background:linear-gradient(135deg,var(--lagon) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,var(--lagon) 25%,transparent 25%) -5px 0/10px 10px}
+body.nuit .frise{background:linear-gradient(135deg,#062b2e 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,#062b2e 25%,transparent 25%) -5px 0/10px 10px}
+main{padding:12px 14px 110px;max-width:760px;margin:0 auto}
+h2{font-size:1.1em;margin:18px 2px 8px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:14px;margin-bottom:10px}
+.clic{cursor:pointer}
+.carte.clic:active{transform:scale(.99)}
+.ligne{display:flex;align-items:center;gap:10px}
+.ligne .grow{flex:1;min-width:0}
+.titre{font-weight:700}
+.doux{color:var(--doux);font-size:.92em}
+.pastille{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.9em;font-weight:700;background:var(--lagon-clair);color:var(--lagon);white-space:nowrap}
+.pastille.rouge{background:var(--rouge-clair);color:var(--rouge)}
+.pastille.orange{background:var(--orange-clair);color:var(--orange)}
+.pastille.vert{background:var(--vert-clair);color:var(--vert)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.stat{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;min-height:48px}
+.stat b{display:block;font-size:1.3em;color:var(--lagon);white-space:nowrap}
+.stat span{font-size:.85em;color:var(--doux)}
+.barre{height:10px;background:var(--lagon-clair);border-radius:99px;overflow:hidden;margin-top:6px}
+.barre i{display:block;height:100%;background:var(--vert);border-radius:99px}
+.onglets{display:flex;background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:4px;margin-bottom:12px}
+.onglets button{flex:1;min-height:48px;border:0;background:transparent;border-radius:10px;font-weight:700;color:var(--doux);cursor:pointer}
+.onglets button.on{background:var(--lagon);color:#fff}
+body.nuit .onglets button.on{color:#000}
+.vide{text-align:center;padding:28px 16px;color:var(--doux)}
+.vide svg{width:56px;height:56px;color:var(--lagon);opacity:.8}
+.vide p{margin:8px 0 16px}
+.btn{min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid var(--lagon);background:var(--lagon);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+body.nuit .btn{color:#000}
+.btn.second{background:transparent;color:var(--lagon)}
+.btn.vert{background:var(--vert);border-color:var(--vert)}
+.btn.danger{background:transparent;border-color:var(--rouge);color:var(--rouge)}
+.btn.plein{width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btns .btn{flex:1 1 140px}
+.zone-danger{margin-top:28px;padding-top:14px;border-top:1px dashed var(--bord)}
+.coche{width:52px;height:52px;border-radius:14px;border:2px solid var(--lagon);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;color:#fff}
+.coche.ok{background:var(--vert);border-color:var(--vert)}
+.coche svg{width:26px;height:26px}
+.fait .titre{text-decoration:line-through;color:var(--doux)}
+nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--carte);border-top:1px solid var(--bord);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.bas button{flex:1;min-height:64px;border:0;background:transparent;color:var(--doux);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:max(14px,.78em);font-weight:700;cursor:pointer;padding:0 2px}
+nav.bas button.on{color:var(--lagon)}
+nav.bas button.on svg{stroke-width:2.6}
+.fab{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;width:64px;height:64px;border-radius:20px;border:0;background:var(--vert);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
+body.nuit .fab{color:#000}
+.fab svg{width:32px;height:32px}
+.voile{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
+.voile.on{display:block}
+.feuille{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--sable);border-radius:20px 20px 0 0;max-height:92vh;overflow:auto;padding:0 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s ease;max-width:760px;margin:0 auto;visibility:hidden}
+.feuille.on{transform:none;visibility:visible}
+.feuille .tete{position:sticky;top:0;background:var(--sable);display:flex;align-items:center;gap:6px;padding:10px 0;z-index:1}
+.feuille .tete h3{flex:1;margin:0;font-size:1.15em}
+.bloc[hidden]{display:none}
+label.champ{display:block;margin:14px 0 4px;font-weight:700}
+.oblig{font-weight:400;color:var(--doux);font-size:.88em}
+.aide{font-size:.88em;color:var(--doux);margin-top:3px}
+input.f,select.f,textarea.f{width:100%;min-height:54px;padding:10px 12px;border:2px solid var(--bord);border-radius:12px;background:var(--carte)}
+textarea.f{min-height:90px;resize:vertical}
+input.f:focus,select.f:focus,textarea.f:focus{outline:none;border-color:var(--lagon)}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix button{min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--bord);background:var(--carte);font-weight:600;cursor:pointer}
+.choix button.on{border-color:var(--lagon);background:var(--lagon-clair);color:var(--lagon)}
+.erreur{color:var(--rouge);font-weight:700;margin-top:10px}
+.avert{background:var(--orange-clair);color:var(--orange);border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:600}
+.toast{position:fixed;left:12px;right:12px;top:calc(76px + env(safe-area-inset-top));z-index:30;background:#1c2726;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:none;align-items:center;gap:10px;max-width:600px;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+body.nuit .toast{background:#e9f2f1;color:#000}
+.toast.on{display:flex}
+.toast span{flex:1}
+.toast button{min-height:48px;border:0;background:transparent;color:#7fe0e6;font-weight:800;padding:0 12px;cursor:pointer}
+body.nuit .toast button{color:#0b6e75}
+.liste-mini{margin:0;padding:0;list-style:none}
+.liste-mini li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--bord)}
+.liste-mini li:last-child{border-bottom:0}
+.reglage{display:flex;align-items:center;gap:12px;min-height:60px;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;padding:4px 0}
+.reglage .grow{flex:1}
+.inter{width:58px;height:34px;border-radius:99px;background:var(--bord);position:relative;flex:none}
+.inter::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
+.reglage[aria-checked=true] .inter{background:var(--vert)}
+.reglage[aria-checked=true] .inter::after{left:28px}
+.intro{position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:40;overflow:auto;background:var(--lagon);color:#fff;display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+body.nuit .intro{background:#062b2e}
+.intro.on{display:flex}
+body.tuto nav.bas{z-index:41}
+body.tuto .fab{display:none}
+.intro-haut{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tuto-etape{font-weight:700;opacity:.9}
+.intro .corps{gap:12px}
+.intro .illus{width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.intro .illus svg{width:84px;height:84px;stroke-width:1.6}
+.intro .illus img{width:150px;height:150px;border-radius:50%;object-fit:cover}
+.intro .maquette{background:#f6f1e7;color:#1c2726;border-radius:16px;padding:12px;width:min(320px,100%);text-align:left;font-size:.9em;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.intro .maquette .m-l{background:#fff;border:1px solid #d8d2c4;border-radius:10px;padding:8px 10px;margin-top:6px}
+.intro .maquette .m-b{background:#2b6e2f;color:#fff;border-radius:10px;padding:8px;text-align:center;font-weight:700;margin-top:8px}
+.intro .maquette .m-c{display:inline-block;border:2px solid #0b6e75;background:#d9f0ee;color:#0b6e75;border-radius:8px;padding:2px 8px;margin:6px 4px 0 0;font-weight:600}
+.intro ul{text-align:left;margin:0;padding-left:1.2em;max-width:420px}
+.intro li{margin:4px 0}
+.intro .btns .btn{flex:1 1 120px}
+nav.bas button.surligne{color:var(--lagon);background:var(--lagon-clair);box-shadow:inset 0 0 0 3px var(--orange);animation:pouls 1.2s ease-in-out infinite}
+@keyframes pouls{50%{box-shadow:inset 0 0 0 6px var(--orange)}}
+@media (prefers-reduced-motion:reduce){nav.bas button.surligne{animation:none}}
+.intro .corps{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
+.intro svg.grand{width:110px;height:110px;stroke-width:1.6}
+.intro h2{font-size:1.5em;margin:0}
+.intro p{margin:0;max-width:420px}
+.intro .points{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.intro .points i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4)}
+.intro .points i.on{background:#fff}
+.intro .btn{background:#fff;color:#0b6e75;border-color:#fff}
+.intro .btn.second{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.groupe-date{margin:16px 2px 6px;font-weight:800;color:var(--doux);font-size:.92em}
+.groupe-date.retard{color:var(--rouge)}
+.bandeau{position:relative;margin:0 0 12px;border-radius:16px;overflow:hidden;aspect-ratio:3/1;background:var(--lagon-clair)}
+.bandeau img{display:block;width:100%;height:100%;object-fit:cover}
+.bandeau::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(135deg,var(--sable) 25%,transparent 25%) -4px 0/8px 8px,linear-gradient(225deg,var(--sable) 25%,transparent 25%) -4px 0/8px 8px}
+body.nuit .bandeau img{filter:brightness(.8)}
+.barres-esp .l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0;font-size:.95em}
+.barres-esp .l .barre{margin:0}
+.barres-esp .l b{text-align:right;white-space:nowrap}
+.mois{display:flex;align-items:flex-end;gap:4px;height:120px}
+.mois div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.mois i{width:100%;background:var(--vert);border-radius:4px 4px 0 0}
+.mois span{font-size:.85em;color:var(--doux)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 15c0-3-2-6-7-6 0 4 2 7 7 6z"/><path d="M4 21h16"/></svg>
+  <h1 id="titreVue"><span id="titreTexte">Faʻaʻapu</span><span class="sous" id="sousTitre"></span></h1>
+  <button class="btn-icone" id="btnReglages" aria-label="Réglages">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="frise" aria-hidden="true"></div>
+
+<main id="vue"></main>
+
+<button class="fab" id="fab" aria-label="Ajouter"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<nav class="bas" id="nav">
+  <button data-v="accueil" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+  <button data-v="parcelles"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Parcelles</button>
+  <button data-v="cultures"><svg class="i" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2-6-7-6 0 4 2 7 7 6z"/></svg>Cultures</button>
+  <button data-v="planning"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Planning</button>
+  <button data-v="stock"><svg class="i" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Stock</button>
+</nav>
+
+<div class="voile" id="voile"></div>
+<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="feuilleTitre" inert>
+  <div class="tete">
+    <button class="btn-icone" id="fermerFeuille" aria-label="Retour"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h3 id="feuilleTitre"></h3>
+  </div>
+  <div id="feuilleCorps"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTexte"></span><button id="toastAction">Annuler</button></div>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="tutoTitre">
+  <div class="intro-haut"><span id="tutoEtape" class="tuto-etape"></span><button class="btn second" id="introPasser">Passer</button></div>
+  <div class="corps" id="introCorps"></div>
+  <div class="points" id="introPoints"></div>
+  <div class="btns" id="introBoutons" style="margin-top:0"></div>
+</div>
+
+<input type="file" id="fichierImport" accept="*/*" hidden>
+
+<script>
+'use strict';
+const VERSION = '0.1.0';
+const DEPOT = 'Brian-1844/faaapu';
+const NATIF = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const P = (window.Capacitor && window.Capacitor.Plugins) || {};
+
+/* ---------- Icônes ---------- */
+const IC = {
+  check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>',
+  plante:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2-6-7-6 0 4 2 7 7 6z"/></svg>',
+  parcelle:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>',
+  cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  boite:'<svg class="i" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
+  outil:'<svg class="i" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2z"/></svg>',
+  panier:'<svg class="i" viewBox="0 0 24 24"><path d="M4 10h16l-2 10H6z"/><path d="M9 10l3-6 3 6"/></svg>',
+  disque:'<svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>',
+  soleil:'<svg class="i grand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
+};
+
+/* ---------- Données ---------- */
+const COLLECTIONS = ['parcelles','cultures','recoltes','taches','stock','mouvements','materiel'];
+const VIDE = () => ({ parcelles:[], cultures:[], recoltes:[], taches:[], stock:[], mouvements:[], materiel:[], maj:0,
+  reglages:{ grand:false, nuit:false, soleil:false, intro:false, exemple:false, sauvegarde:'' } });
+let D = VIDE();
+
+const idb = {
+  db:null,
+  ouvrir(){ return new Promise((ok,ko)=>{ try{
+    const r = indexedDB.open('faaapu',1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => { this.db = r.result; ok(); };
+    r.onerror = () => ko(r.error);
+  }catch(e){ ko(e); } }); },
+  lire(k){ return new Promise(ok=>{ try{
+    const r = this.db.transaction('kv').objectStore('kv').get(k);
+    r.onsuccess = () => ok(r.result); r.onerror = () => ok(null);
+  }catch(e){ ok(null); } }); },
+  ecrire(k,v){ return new Promise(ok=>{ try{
+    const t = this.db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k);
+    t.oncomplete = () => ok(true); t.onerror = () => ok(false);
+  }catch(e){ ok(false); } }); }
+};
+let minuterie = null, aEcrire = false;
+function sauver(){ D.maj = Date.now(); aEcrire = true; clearTimeout(minuterie); minuterie = setTimeout(sauverMaintenant, 120); }
+async function sauverMaintenant(){
+  clearTimeout(minuterie); if (!aEcrire) return; aEcrire = false;
+  const json = JSON.stringify(D); let ok = false;
+  try{ localStorage.setItem('faaapu-etat', json); ok = true; }catch(e){}
+  if (idb.db && await idb.ecrire('etat', json)) ok = true;
+  if (!ok) toast('Attention : enregistrement impossible sur ce téléphone');
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) sauverMaintenant(); });
+window.addEventListener('pagehide', sauverMaintenant);
+
+async function charger(){
+  const copies = [];
+  try{ await idb.ouvrir(); const a = await idb.lire('etat'); if (a) copies.push(a); }catch(e){}
+  try{ const b = localStorage.getItem('faaapu-etat'); if (b) copies.push(b); }catch(e){}
+  let best = null;
+  for (const j of copies){ try{ const o = JSON.parse(j); if (!best || (o.maj||0) > (best.maj||0)) best = o; }catch(e){} }
+  D = best ? normaliser(best) : VIDE();
+}
+const ID_OK = /^[a-z0-9]{1,24}$/;
+function normaliser(o){
+  const v = VIDE(); o = (o && typeof o==='object') ? o : {};
+  for (const k of COLLECTIONS){
+    v[k] = (Array.isArray(o[k]) ? o[k] : []).filter(x => x && typeof x==='object' && !Array.isArray(x)).map(x => {
+      const y = {};
+      for (const [cle,val] of Object.entries(x)) if (/^[a-zA-Z]{1,30}$/.test(cle) && (typeof val==='string'||typeof val==='boolean'||typeof val==='number')) y[cle] = val;
+      if (!ID_OK.test(String(y.id||''))) y.id = uid();
+      for (const ref of ['parcelleId','cultureId','stockId','suiteId']) if (y[ref]!=null && !ID_OK.test(String(y[ref]))) y[ref] = '';
+      return y;
+    });
+  }
+  const r = (o.reglages && typeof o.reglages==='object') ? o.reglages : {};
+  for (const k of Object.keys(v.reglages)) if (r[k]!=null && typeof r[k]===typeof v.reglages[k]) v.reglages[k] = r[k];
+  v.maj = Number(o.maj)||0;
+  return v;
+}
+
+/* ---------- Utilitaires ---------- */
+const $ = s => document.querySelector(s);
+const uid = () => (Date.now().toString(36) + Math.random().toString(36).slice(2,8)).slice(0,20);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function auj(dec=0){ const d = new Date(); d.setDate(d.getDate()+dec); return iso(d); }
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function enDate(s){ const [y,m,j] = s.split('-').map(Number); return new Date(y,m-1,j); }
+function dateFr(s, court){
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return '';
+  return enDate(s).toLocaleDateString('fr-FR', court ? {day:'numeric',month:'short'} : {weekday:'long',day:'numeric',month:'long'});
+}
+function plusJours(s, n){ const d = enDate(s); d.setDate(d.getDate()+n); return iso(d); }
+function nombre(v){ if (v===''||v==null) return null; const n = parseFloat(String(v).replace(',','.').replace(/[\s ]/g,'')); return isNaN(n)?null:n; }
+function fmt(n, dec=1){ if (n==null||isNaN(n)) return '–'; return Number(n).toLocaleString('fr-FR',{maximumFractionDigits:dec}); }
+const pl = (n, s, p) => fmt(n,0) + ' ' + (Math.abs(n)>1 ? (p||s+'s') : s);
+const INVARIABLES = ['kg','g','L','mL'];
+const uP = (u, q) => INVARIABLES.includes(u) || !(q>1) ? u : u.split(' ').map((m,i)=>i===0?m+'s':m).join(' ');
+const fmtU = (q, u) => fmt(q) + ' ' + uP(u, q);
+const xpf = n => fmt(n,0) + ' F';
+const trouve = (col,id) => D[col].find(x=>x.id===id);
+const nomParcelle = id => { const p = trouve('parcelles',id); return p ? p.nom : ''; };
+const nomCulture = c => c ? (c.espece + (c.variete?' '+c.variete:'')) : '(culture supprimée)';
+const uniteDe = c => (c && c.unite) || 'kg';
+const estPerenne = c => !!c && /^Pérenne/.test(c.type||'');
+const qte = r => nombre(r.quantite)||0;
+const perdu = r => r.destination==='Perdu ou abîmé' || r.qualite==='Abîmée';
+const annee = () => auj().slice(0,4);
+function recoltesDe(cid, an){ return D.recoltes.filter(r=>r.cultureId===cid && (!an || (r.date||'').startsWith(an))); }
+function totalC(cid, an){ return recoltesDe(cid,an).filter(r=>!perdu(r)).reduce((s,r)=>s+qte(r),0); }
+function perteC(cid, an){ return recoltesDe(cid,an).filter(perdu).reduce((s,r)=>s+qte(r),0); }
+function kgDe(r){ const c = trouve('cultures',r.cultureId); if (uniteDe(c)==='kg') return qte(r); const p = nombre(c && c.poids); return p ? qte(r)*p : null; }
+function totaux(recs){ const t = {}; recs.forEach(r=>{ const u = uniteDe(trouve('cultures',r.cultureId)); t[u] = (t[u]||0) + qte(r); }); return t; }
+function fmtTotaux(t){ const e = Object.entries(t).filter(([,v])=>v>0); return e.length ? e.map(([u,v])=>fmtU(v,u)).join(' · ') : '0'; }
+function surfaceCulture(c){
+  const s = nombre(c.surface); if (s) return s;
+  if (estPerenne(c)) return null;
+  const p = trouve('parcelles',c.parcelleId); if (!p) return null;
+  const autres = D.cultures.filter(x=>x.parcelleId===c.parcelleId && x.id!==c.id && x.statut!=='Terminée');
+  return autres.length ? null : nombre(p.surface);
+}
+function rendement(c){
+  if (estPerenne(c)){
+    const n = nombre(c.nbPieds), t = totalC(c.id, annee());
+    return n && t ? fmt(t/n, 2) + ' ' + uP(uniteDe(c), t/n) + ' par pied en ' + annee() : '';
+  }
+  const s = surfaceCulture(c); if (!s) return '';
+  let kg = 0; for (const r of recoltesDe(c.id).filter(r=>!perdu(r))){ const k = kgDe(r); if (k==null) return ''; kg += k; }
+  return kg ? fmt(kg/s, 2) + ' kg/m² (' + fmt(kg/s*10, 1) + ' t/ha)' : '';
+}
+
+/* ---------- Listes ---------- */
+const ESPECES = ['Ananas','Aubergine','Avocat','Banane','Banane feʻi','Banane plantain','Basilic','Cacao','Café','Chou','Chou chinois','Citron vert','Coco / coprah','Concombre','Coriandre','Corossol','Courgette','Curcuma','Feuilles de taro (fāfā)','Fruit de la passion','Gingembre','Giraumon','Gombo','Haricot','Haricot long','Igname','Laitue','Maïs','Mandarine','Mangue','Manioc','Melon','Noni','Oignon vert','Orange','Papaye','Pastèque','Patate douce','Persil','Piment','Poivron','Pomelo (pamplemousse)','Ramboutan','Taro','Tiare (fleurs)','Tomate','ʻUru (fruit à pain)','Vanille'];
+const UNITE_DEFAUT = { 'Banane':'régime','Banane feʻi':'régime','Banane plantain':'régime',
+  'Ananas':'pièce','Papaye':'pièce','ʻUru (fruit à pain)':'pièce','Pomelo (pamplemousse)':'pièce','Pastèque':'pièce','Melon':'pièce','Giraumon':'pièce','Mangue':'pièce','Avocat':'pièce','Corossol':'pièce','Tiare (fleurs)':'pièce',
+  'Laitue':'pied','Chou':'pied','Chou chinois':'pied',
+  'Basilic':'botte','Persil':'botte','Coriandre':'botte','Oignon vert':'botte','Feuilles de taro (fāfā)':'paquet' };
+const PERENNES = ['Ananas','Avocat','Banane','Banane feʻi','Banane plantain','Cacao','Café','Citron vert','Coco / coprah','Corossol','Fruit de la passion','Mandarine','Mangue','Noni','Orange','Papaye','Pomelo (pamplemousse)','Ramboutan','Tiare (fleurs)','ʻUru (fruit à pain)','Vanille'];
+const UNITES_REC = ['kg','régime','pièce','pied','botte','paquet','sac','caisse'];
+const TYPES_CULT = ['Annuelle (légumes, maraîchage)','Pérenne (arbres, bananiers, vanille…)'];
+
+/* ---------- Schémas des formulaires ---------- */
+const SCHEMAS = {
+  parcelles:{ nouv:'Nouvelle parcelle', modif:'Modifier la parcelle', ok:'Parcelle enregistrée', champs:[
+    {k:'nom', l:'Nom de la parcelle', t:'text', req:1, ph:'ex. Parcelle du bas'},
+    {k:'surface', l:'Surface (m²)', t:'num', ph:'ex. 500', aide:'1 hectare = 10 000 m²'},
+    {k:'lieu', l:'Lieu', t:'text', ph:'ex. côté mer, côté montagne, sur le motu'},
+    {k:'sol', l:'Sol et arrosage', t:'text', ph:'ex. sol argileux, goutte-à-goutte'},
+    {k:'notes', l:'Notes', t:'area'} ]},
+  cultures:{ nouv:'Nouvelle culture', modif:'Modifier la culture', ok:'Culture enregistrée', champs:[
+    {k:'espece', l:'Plante cultivée', t:'text', req:1, liste:ESPECES, ph:'ex. Tomate'},
+    {k:'variete', l:'Variété', t:'text'},
+    {k:'type', l:'Type de culture', t:'select', opts:TYPES_CULT, def:TYPES_CULT[0]},
+    {k:'parcelleId', l:'Parcelle', t:'select', src:'parcelles'},
+    {k:'unite', l:'On compte la récolte en', t:'select', opts:UNITES_REC, def:'kg'},
+    {k:'poids', l:'Poids moyen d\'une unité (kg)', t:'num', aide:'Pour calculer les kg. Exemple : un régime de bananes pèse à peu près 15 kg. Laisser vide si vous ne savez pas.'},
+    {k:'surface', l:'Surface utilisée (m²)', t:'num', aide:'Laisser vide si la culture est seule sur la parcelle'},
+    {k:'nbPieds', l:'Nombre de pieds', t:'num', ph:'ex. 120'},
+    {k:'dateSemis', l:'Date de semis ou de plantation', t:'date', def:()=>auj()},
+    {k:'dateRecolte', l:'Début de récolte prévu', t:'date'},
+    {k:'dateFin', l:'Fin de récolte prévue', t:'date'},
+    {k:'prevu', l:'Production prévue', t:'num', aide:'Dans l\'unité choisie plus haut. Pour une culture pérenne : par an.'},
+    {k:'statut', l:'Statut', t:'select', opts:['En cours','Terminée'], def:'En cours'},
+    {k:'notes', l:'Notes', t:'area'} ]},
+  recoltes:{ nouv:'Noter une récolte', modif:'Modifier la récolte', champs:[
+    {k:'cultureId', l:'Culture', t:'select', src:'cultures', req:1},
+    {k:'quantite', l:'Quantité récoltée', t:'num', req:1},
+    {k:'date', l:'Date', t:'date', req:1, def:()=>auj()},
+    {k:'destination', l:'Que devient cette récolte ?', t:'boutons', opts:['Vendu','Consommé ou donné','Transformé','Perdu ou abîmé'], def:'Vendu'},
+    {k:'prix', l:'Prix de vente total (F CFP)', t:'num', ph:'ex. 3000'},
+    {k:'ou', l:'Vendu où ?', t:'select', opts:['','Bord de route','Marché','Coopérative','Restaurant ou pension','Particulier','Autre']},
+    {k:'notes', l:'Notes', t:'area'} ]},
+  taches:{ nouv:'Nouvelle tâche', modif:'Modifier la tâche', ok:'Tâche enregistrée', champs:[
+    {k:'titre', l:'Que faut-il faire ?', t:'text', req:1, ph:'ex. Arroser les tomates'},
+    {k:'type', l:'Type', t:'select', opts:['Autre','Arrosage','Désherbage','Engrais','Traitement','Taille','Semis','Plantation','Pollinisation vanille','Récolte','Ramassage coco / coprah','Entretien','Livraison','Préparation cyclone'], def:'Autre'},
+    {k:'date', l:'Date', t:'date', req:1, def:()=>auj()},
+    {k:'repeter', l:'Répéter', t:'select', opts:['Non','Chaque jour','Tous les 2 jours','Tous les 3 jours','Chaque semaine','Tous les 10 jours','Toutes les 2 semaines','Chaque mois'], def:'Non'},
+    {k:'parcelleId', l:'Parcelle', t:'select', src:'parcelles', plus:1},
+    {k:'cultureId', l:'Culture', t:'select', src:'cultures', plus:1},
+    {k:'qui', l:'Qui s\'en occupe ?', t:'text', plus:1},
+    {k:'notes', l:'Notes', t:'area', plus:1} ]},
+  stock:{ nouv:'Nouvel article', modif:'Modifier l\'article', ok:'Article enregistré', champs:[
+    {k:'nom', l:'Nom de l\'article', t:'text', req:1, ph:'ex. Engrais NPK'},
+    {k:'categorie', l:'Catégorie', t:'select', opts:['Semences et plants','Engrais','Traitements','Emballages','Carburant (essence, mélange 2 temps)','Autre'], def:'Autre'},
+    {k:'unite', l:'Unité', t:'select', opts:['kg','g','L','mL','sachet','sac','pièce','plant','botte','rouleau','carton'], def:'kg'},
+    {k:'quantite', l:'Quantité en stock au départ', t:'num', def:'0', creation:1, aide:'Ensuite, utilisez les boutons Entrée, Sortie ou Inventaire.'},
+    {k:'seuil', l:'Me prévenir quand il reste moins de', t:'num', aide:'Laisser vide pour ne pas être prévenu'},
+    {k:'dar', l:'Délai avant récolte (jours)', t:'num', aide:'Pour les traitements : nombre de jours à attendre entre le traitement et la récolte. Voir l\'étiquette du produit.'},
+    {k:'notes', l:'Notes', t:'area'} ]},
+  materiel:{ nouv:'Nouveau matériel', modif:'Modifier le matériel', ok:'Matériel enregistré', champs:[
+    {k:'nom', l:'Nom du matériel', t:'text', req:1, ph:'ex. Débroussailleuse'},
+    {k:'etat', l:'État', t:'boutons', opts:['Bon état','À surveiller','En panne'], def:'Bon état'},
+    {k:'dateAchat', l:'Date d\'achat', t:'date'},
+    {k:'entretien', l:'Prochain entretien', t:'date'},
+    {k:'notes', l:'Notes', t:'area'} ]}
+};
+
+/* ---------- Formulaire générique ---------- */
+let sale = false;
+function formulaire(col, obj, pre, apres){
+  const S = SCHEMAS[col]; const nouveau = !obj;
+  const v = Object.assign({}, pre||{}, obj||{});
+  let h = '<form id="form" novalidate>', plusOuvert = false;
+  for (const c of S.champs){
+    if (c.creation && !nouveau) continue;
+    if (c.plus && !plusOuvert){ plusOuvert = true; h += '<details id="plus"><summary class="btn second plein" style="margin-top:14px;list-style:none">Plus de détails</summary>'; }
+    let val = v[c.k];
+    if (val==null && nouveau && c.def!=null) val = typeof c.def==='function' ? c.def() : c.def;
+    if (val==null) val = '';
+    h += `<div class="bloc" data-bloc="${c.k}"><label class="champ" for="c_${c.k}">${esc(c.l)}${c.req?' <span class="oblig">(obligatoire)</span>':''}</label>`;
+    if (c.t==='area') h += `<textarea class="f" id="c_${c.k}">${esc(val)}</textarea>`;
+    else if (c.t==='boutons'){
+      h += `<input type="hidden" id="c_${c.k}" value="${esc(val)}"><div class="choix" data-pour="${c.k}">${c.opts.map(o=>`<button type="button" class="${o===val?'on':''}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    } else if (c.t==='select'){
+      const opts = c.opts ? c.opts.map(o=>[o, o||'—']) : [['','— Aucune —']].concat(
+        D[c.src].filter(x=> c.src!=='cultures' || x.statut!=='Terminée' || x.id===val)
+          .map(x=>[x.id, c.src==='cultures' ? nomCulture(x)+(x.parcelleId?' – '+nomParcelle(x.parcelleId):'') : x.nom]));
+      h += `<select class="f" id="c_${c.k}">${opts.map(([a,b])=>`<option value="${esc(a)}"${a===val?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
+    } else {
+      const type = c.t==='date' ? 'date' : 'text';
+      const im = c.t==='num' ? ' inputmode="decimal"' : '';
+      const dl = c.liste ? ` list="l_${c.k}"` : '';
+      h += `<input class="f" id="c_${c.k}" type="${type}"${im}${dl} value="${esc(val)}" placeholder="${esc(c.ph||'')}" autocomplete="off">`;
+      if (c.liste) h += `<datalist id="l_${c.k}">${c.liste.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`;
+    }
+    if (c.aide) h += `<div class="aide">${esc(c.aide)}</div>`;
+    h += '</div>';
+  }
+  if (plusOuvert) h += '</details>';
+  h += `<div class="avert" id="avert" hidden></div><div class="erreur" id="erreur" role="alert"></div><div class="btns"><button class="btn vert plein" type="submit">${IC.check} Enregistrer</button></div></form>`;
+  ouvrirFeuille(nouveau ? S.nouv : S.modif, h);
+  sale = false;
+  const f = $('#form');
+  f.addEventListener('input', () => { sale = true; });
+  f.querySelectorAll('.choix').forEach(g => g.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
+    const inp = $('#c_'+g.dataset.pour); inp.value = b.dataset.val; sale = true; inp.dispatchEvent(new Event('change'));
+  });
+  if (!nouveau && S.champs.some(c=>c.plus && v[c.k])) { const d = $('#plus'); if (d) d.open = true; }
+  if (PREP[col]) PREP[col](nouveau, obj);
+  f.onsubmit = e => {
+    e.preventDefault();
+    const res = {};
+    for (const c of S.champs){
+      if (c.creation && !nouveau) continue;
+      let x = $('#c_'+c.k).value.trim();
+      if (c.t==='num' && x!==''){ const n = nombre(x); if (n==null || n<0) return erreur(`« ${c.l} » doit être un nombre positif.`); x = String(n); }
+      if (c.req && x==='') return erreur(`Merci de remplir « ${c.l} ».`);
+      res[c.k] = x;
+    }
+    if (col==='recoltes' && res.destination!=='Vendu'){ res.prix = ''; res.ou = ''; }
+    if (col==='recoltes' && nombre(res.quantite)===0) return erreur('La quantité doit être supérieure à 0.');
+    let cible;
+    if (nouveau){ cible = Object.assign({id:uid(), cree:auj()}, res); D[col].push(cible); }
+    else { cible = Object.assign(obj, res); }
+    sale = false; sauver(); rendre();
+    if (pile.length) retourFeuille(true); else fermerFeuille();
+    toast(col==='recoltes' ? `Récolte de ${fmtU(nombre(cible.quantite), uniteDe(trouve('cultures',cible.cultureId)))} enregistrée` : S.ok);
+    if (apres) apres(cible);
+  };
+  function erreur(t){ $('#erreur').textContent = t; return false; }
+}
+function montrer(k, oui){ const b = document.querySelector(`[data-bloc="${k}"]`); if (b) b.hidden = !oui; }
+const PREP = {
+  cultures(nouveau){
+    const esp = $('#c_espece'), typ = $('#c_type'), uni = $('#c_unite');
+    let touche = {type:!nouveau, unite:!nouveau};
+    typ.addEventListener('change', () => { touche.type = true; maj(); });
+    uni.addEventListener('change', () => { touche.unite = true; maj(); });
+    esp.addEventListener('input', () => {
+      const e = esp.value.trim();
+      if (!touche.unite && UNITE_DEFAUT[e]) uni.value = UNITE_DEFAUT[e]; else if (!touche.unite) uni.value = 'kg';
+      if (!touche.type) typ.value = PERENNES.includes(e) ? TYPES_CULT[1] : TYPES_CULT[0];
+      maj();
+    });
+    function maj(){
+      const per = typ.value===TYPES_CULT[1];
+      montrer('surface', !per); montrer('nbPieds', per); montrer('poids', uni.value!=='kg'); montrer('dateFin', !per);
+      if (per && nouveau && !sale) $('#c_dateSemis').value = '';
+      document.querySelector('label[for=c_prevu]').textContent = 'Production prévue' + (per?' par an':'') + ' (' + uP(uni.value, 2) + ')';
+      document.querySelector('label[for=c_dateRecolte]').textContent = per ? 'Prochaine récolte prévue' : 'Début de récolte prévu';
+    }
+    maj();
+  },
+  recoltes(nouveau){
+    const sel = $('#c_cultureId'), dest = $('#c_destination');
+    document.querySelector('[data-bloc="cultureId"]').appendChild($('#avert'));
+    const maj = () => {
+      const c = trouve('cultures', sel.value);
+      document.querySelector('label[for=c_quantite]').innerHTML = 'Quantité récoltée' + (c ? ' (' + esc(uP(uniteDe(c),2)) + ')' : '') + ' <span class="oblig">(obligatoire)</span>';
+      avertDAR(sel.value);
+    };
+    const vente = () => { const v = dest.value==='Vendu'; montrer('prix', v); montrer('ou', v); };
+    sel.addEventListener('change', maj); dest.addEventListener('change', vente);
+    maj(); vente();
+    if (nouveau) setTimeout(()=>{ try{ (sel.value ? $('#c_quantite') : sel).focus(); }catch(e){} }, 280);
+  },
+  taches(nouveau){
+    const typ = $('#c_type'), tit = $('#c_titre');
+    typ.addEventListener('change', () => { if (!tit.value.trim() && typ.value!=='Autre') tit.value = typ.value; });
+  }
+};
+function avertDAR(cid){
+  const a = $('#avert'); if (!a) return;
+  let msg = '';
+  for (const m of D.mouvements){
+    if (m.type!=='sortie' || m.cultureId!==cid || !cid) continue;
+    const s = trouve('stock', m.stockId); const dar = s ? nombre(s.dar) : null;
+    if (!dar) continue;
+    const libre = plusJours(m.date, dar);
+    if (libre > auj()) msg = `Attention : traitement « ${s.nom} » fait le ${dateFr(m.date)}, délai avant récolte de ${dar} jours. Récolte conseillée à partir du ${dateFr(libre)}.`;
+  }
+  a.textContent = msg; a.hidden = !msg;
+}
+
+/* ---------- Suppression ---------- */
+function supprimer(col, id, libelle, confirme){
+  if (col==='cultures' && !confirme){
+    const n = recoltesDe(id).length;
+    if (n){
+      const c = trouve('cultures',id);
+      ouvrirFeuille('Supprimer ?', `<div class="carte"><p style="margin-top:0">Supprimer « ${esc(nomCulture(c))} » et ses ${esc(pl(n,'récolte'))} ?</p>
+        <div class="btns"><button class="btn second" id="sNon">Non, garder</button><button class="btn danger" id="sOui">Oui, supprimer</button></div></div>`);
+      $('#sNon').onclick = () => retourFeuille(true);
+      $('#sOui').onclick = () => supprimer(col, id, libelle, true);
+      return;
+    }
+  }
+  const avant = JSON.stringify(D);
+  D[col] = D[col].filter(x=>x.id!==id);
+  if (col==='parcelles'){ D.cultures.forEach(c=>{ if(c.parcelleId===id) c.parcelleId=''; }); D.taches.forEach(t=>{ if(t.parcelleId===id) t.parcelleId=''; }); }
+  if (col==='cultures'){ D.recoltes = D.recoltes.filter(r=>r.cultureId!==id); D.taches.forEach(t=>{ if(t.cultureId===id) t.cultureId=''; }); D.mouvements.forEach(m=>{ if(m.cultureId===id) m.cultureId=''; }); }
+  if (col==='stock'){ D.mouvements = D.mouvements.filter(m=>m.stockId!==id); }
+  sauver(); fermerFeuille(); rendre();
+  toast((libelle||'Élément') + ' supprimé', 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); toast('Suppression annulée'); });
+}
+
+/* ---------- Feuilles (pile pour le bouton retour) ---------- */
+let pile = [], courant = null;
+function ouvrirFeuille(titre, html, refaire){
+  const fe = $('#feuille'), ouverte = fe.classList.contains('on');
+  if (!ouverte) pile = [];
+  else if (courant && courant.titre !== titre) pile.push(courant);
+  courant = refaire ? {titre, f:refaire} : null;
+  $('#feuilleTitre').textContent = titre; $('#feuilleCorps').innerHTML = html;
+  fe.classList.add('on'); fe.inert = false; $('#voile').classList.add('on');
+  if (!ouverte || !refaire) fe.scrollTop = 0;
+  accessibles($('#feuilleCorps'));
+  sale = false;
+}
+function fermerFeuille(){ pile = []; courant = null; sale = false; const fe = $('#feuille'); fe.classList.remove('on'); fe.inert = true; $('#voile').classList.remove('on'); }
+function retourFeuille(force){
+  if (sale && !force){ toast('Abandonner la saisie ?', 'Abandonner', () => retourFeuille(true)); return; }
+  const prec = pile.pop();
+  if (prec){ courant = null; const reste = pile; prec.f(); pile = reste; return; }
+  fermerFeuille();
+}
+$('#fermerFeuille').onclick = () => retourFeuille();
+$('#voile').onclick = () => retourFeuille();
+
+let minToast = null;
+function toast(texte, action, fn){
+  $('#toastTexte').textContent = texte;
+  const b = $('#toastAction');
+  if (action){ b.style.display=''; b.textContent = action; b.onclick = () => { $('#toast').classList.remove('on'); fn(); }; }
+  else b.style.display='none';
+  $('#toast').classList.add('on');
+  clearTimeout(minToast); minToast = setTimeout(()=>$('#toast').classList.remove('on'), action ? 10000 : 2800);
+}
+
+/* ---------- Navigation ---------- */
+let vue = 'accueil';
+const sousOnglet = { cultures:'en', planning:'avenir', stock:'stock' };
+function aller(v, o){ vue = v; if (o) Object.assign(sousOnglet, o); rendre(); window.scrollTo(0,0); }
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => aller(b.dataset.v));
+$('#fab').onclick = () => {
+  if (vue==='accueil') choixAjout();
+  else if (vue==='parcelles') formulaire('parcelles');
+  else if (vue==='cultures') formulaire('cultures');
+  else if (vue==='planning') formulaire('taches');
+  else formulaire(sousOnglet.stock==='stock'?'stock':'materiel');
+};
+function choixAjout(){
+  ouvrirFeuille('Ajouter', `<div class="btns" style="flex-direction:column">
+      <button class="btn vert" data-a="recoltes">${IC.panier} Une récolte</button>
+      <button class="btn" data-a="taches">${IC.cal} Une tâche</button>
+      <button class="btn second" data-a="cultures">${IC.plante} Une culture</button>
+      <button class="btn second" data-a="parcelles">${IC.parcelle} Une parcelle</button>
+      <button class="btn second" data-a="stock">${IC.boite} Un article en stock</button>
+      <button class="btn second" data-a="materiel">${IC.outil} Du matériel</button></div>`);
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { fermerFeuille(); ajouter(b.dataset.a); });
+}
+function ajouter(col, pre){
+  if (col==='recoltes'){
+    const enCours = D.cultures.filter(c=>c.statut!=='Terminée');
+    if (!enCours.length){ toast('Ajoutez d\'abord la culture à récolter'); formulaire('cultures'); return; }
+    pre = Object.assign({}, pre);
+    if (!pre.cultureId){
+      if (enCours.length===1) pre.cultureId = enCours[0].id;
+      else { const der = D.recoltes.slice().reverse().find(r=>enCours.some(c=>c.id===r.cultureId)); if (der) pre.cultureId = der.cultureId; }
+    }
+  }
+  if (col==='cultures' && D.parcelles.length===1 && !(pre&&pre.parcelleId)) pre = Object.assign({parcelleId:D.parcelles[0].id}, pre);
+  formulaire(col, null, pre);
+}
+
+const TITRES = { accueil:'Faʻaʻapu', parcelles:'Parcelles', cultures:'Cultures et récoltes', planning:'Planning', stock:'Stock et matériel' };
+function rendre(){
+  document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('on', b.dataset.v===vue); b.setAttribute('aria-current', b.dataset.v===vue?'page':'false'); });
+  $('#titreTexte').textContent = TITRES[vue];
+  $('#sousTitre').textContent = vue==='accueil' ? dateFr(auj()) : '';
+  ({accueil:vAccueil, parcelles:vParcelles, cultures:vCultures, planning:vPlanning, stock:vStock})[vue]();
+  accessibles($('#vue'));
+}
+function accessibles(racine){
+  racine.querySelectorAll('[data-id]:not(button), [data-r], [data-c]').forEach(el => {
+    if (el.tagName==='BUTTON') return;
+    el.setAttribute('role','button'); el.tabIndex = 0;
+    el.onkeydown = e => { if (e.key==='Enter' || e.key===' '){ e.preventDefault(); el.click(); } };
+  });
+}
+function vide(icone, texte, bouton, fn){
+  setTimeout(()=>{ const b = $('#videBtn'); if (b) b.onclick = fn; });
+  return `<div class="vide">${icone}<p>${esc(texte)}</p>${bouton?`<button class="btn" id="videBtn">${esc(bouton)}</button>`:''}</div>`;
+}
+function onglets(cle, choix){
+  setTimeout(()=>document.querySelectorAll('.onglets button').forEach(b=>b.onclick=()=>{ sousOnglet[cle]=b.dataset.o; rendre(); }));
+  return `<div class="onglets" role="tablist">${choix.map(([k,l])=>`<button role="tab" aria-selected="${sousOnglet[cle]===k}" data-o="${k}" class="${sousOnglet[cle]===k?'on':''}">${esc(l)}</button>`).join('')}</div>`;
+}
+function lier(sel, fn, racine){ (racine||document).querySelectorAll(sel).forEach(el => el.onclick = e => fn(el.dataset.id, e, el)); }
+
+/* ---------- Accueil ---------- */
+const BANDEAU = `<div class="bandeau"><img src="img/accueil.webp" alt="Île haute, lagon, motu et fa'a'apu" width="1200" height="400"></div>`;
+function vAccueil(){
+  const a = auj(), dans7 = auj(7), dans14 = auj(14), mois = a.slice(0,7);
+  const aFaire = D.taches.filter(t=>!t.fait && t.date<=a).sort((x,y)=>x.date.localeCompare(y.date));
+  const stockBas = D.stock.filter(s=>nombre(s.seuil)!=null && (nombre(s.quantite)||0) <= nombre(s.seuil));
+  const mat = D.materiel.filter(m=>m.etat==='En panne' || (m.entretien && m.entretien<=dans7));
+  const proches = D.cultures.filter(c=>c.statut!=='Terminée' && c.dateRecolte && c.dateRecolte<=dans14 && !(c.dateFin && c.dateFin<a)).sort((x,y)=>x.dateRecolte.localeCompare(y.dateRecolte));
+  const recMois = D.recoltes.filter(r=>(r.date||'').startsWith(mois));
+  const ventes = recMois.reduce((s,r)=>s+(nombre(r.prix)||0),0);
+  const enCours = D.cultures.filter(c=>c.statut!=='Terminée').length;
+  const rien = !D.parcelles.length && !D.cultures.length && !D.taches.length && !D.stock.length && !D.materiel.length;
+
+  let h = BANDEAU;
+  if (rien){
+    h += `<div class="carte"><div class="titre">Pour commencer</div>
+      <p style="margin:6px 0 0">1. Ajoutez vos parcelles.<br>2. Ajoutez ce que vous cultivez dessus.<br>3. Notez vos tâches et vos récoltes au fil des jours.</p>
+      <div class="btns"><button class="btn vert" id="go1">${IC.parcelle} Ajouter une parcelle</button></div>
+      <div class="btns"><button class="btn second" id="go2">Essayer avec un exemple</button><button class="btn second" id="go3">Revoir le tutoriel</button></div></div>`;
+    $('#vue').innerHTML = h; $('#go1').onclick = () => formulaire('parcelles'); $('#go2').onclick = chargerExemple; $('#go3').onclick = intro; return;
+  }
+  if (D.reglages.exemple) h += `<div class="carte" style="border:2px dashed var(--orange)"><div class="titre">Vous regardez un exemple</div><div class="doux">Ces données sont inventées pour découvrir l'app. Quand vous êtes prêt, effacez-les pour commencer avec les vôtres.</div><div class="btns"><button class="btn second" id="vEx">Effacer l'exemple et commencer</button></div></div>`;
+  h += `<div class="btns" style="margin-top:0"><button class="btn vert" id="vRec">${IC.panier} Noter une récolte</button><button class="btn second" id="vTac">${IC.cal} Nouvelle tâche</button></div>
+    <div class="stats">
+      <button class="stat" id="sV"><b>${xpf(ventes)}</b><span>vendus ce mois</span></button>
+      <button class="stat" id="sC"><b>${enCours}</b><span>${enCours>1?'cultures en cours':'culture en cours'}</span></button>
+      <button class="stat" id="sT"><b>${aFaire.length}</b><span>${aFaire.length>1?'tâches à faire':'tâche à faire'}</span></button></div>`;
+
+  const derniere = D.reglages.sauvegarde;
+  if (!D.reglages.exemple && (!derniere || derniere < auj(-30))){
+    h += `<div class="carte ligne"><div class="grow"><div class="titre">Pensez à sauvegarder</div><div class="doux">${derniere?'Dernière sauvegarde le '+dateFr(derniere,1):'Aucune sauvegarde pour l\'instant'}. Si le téléphone se casse, les données sont perdues.</div></div></div>
+      <div class="btns" style="margin:-4px 0 10px"><button class="btn second" id="vSav">${IC.disque} Faire une sauvegarde</button></div>`;
+  }
+  h += `<h2>À faire aujourd'hui</h2>`;
+  if (!aFaire.length) h += `<div class="carte doux">Rien en attente.</div>`;
+  else h += aFaire.slice(0,8).map(carteTache).join('') + (aFaire.length>8?`<div class="doux">… et ${aFaire.length-8} autres dans le planning</div>`:'');
+
+  if (stockBas.length) h += `<h2>Stock bas</h2>` + stockBas.map(s=>`<div class="carte clic ligne" data-id="${s.id}" data-k="stock"><div class="grow"><div class="titre">${esc(s.nom)}</div><div class="doux">Il reste ${esc(fmtU(nombre(s.quantite)||0, s.unite))}</div></div><span class="pastille rouge">À racheter</span></div>`).join('');
+  if (mat.length) h += `<h2>Matériel</h2>` + mat.map(m=>`<div class="carte clic ligne" data-id="${m.id}" data-k="materiel"><div class="grow"><div class="titre">${esc(m.nom)}</div><div class="doux">${m.etat==='En panne'?'En panne':'Entretien prévu le '+dateFr(m.entretien,1)}</div></div><span class="pastille ${m.etat==='En panne'?'rouge':'orange'}">${m.etat==='En panne'?'En panne':'Entretien'}</span></div>`).join('');
+  if (proches.length) h += `<h2>Récoltes prévues bientôt</h2>` + proches.map(c=>`<div class="carte clic ligne" data-id="${c.id}" data-k="cultures"><div class="grow"><div class="titre">${esc(nomCulture(c))}</div><div class="doux">${esc(nomParcelle(c.parcelleId)||'Sans parcelle')}</div></div>${c.dateRecolte>=a ? `<span class="pastille vert">${dateFr(c.dateRecolte,1)}</span>` : c.dateFin ? '<span class="pastille vert">En récolte</span>' : '<span class="pastille orange">Date passée</span>'}</div>`).join('');
+
+  $('#vue').innerHTML = h;
+  $('#vRec').onclick = () => ajouter('recoltes');
+  $('#vTac').onclick = () => formulaire('taches');
+  $('#sV').onclick = () => aller('cultures', {cultures:'prod'});
+  $('#sC').onclick = () => aller('cultures', {cultures:'en'});
+  $('#sT').onclick = () => aller('planning', {planning:'avenir'});
+  if ($('#vSav')) $('#vSav').onclick = reglages;
+  if ($('#vEx')) $('#vEx').onclick = effacerExemple;
+  lierTaches();
+  lier('[data-k="stock"]', id=>ficheStock(id));
+  lier('[data-k="materiel"]', id=>ficheMateriel(id));
+  lier('[data-k="cultures"]', id=>ficheCulture(id));
+}
+
+/* ---------- Parcelles ---------- */
+function vParcelles(){
+  if (!D.parcelles.length){ $('#vue').innerHTML = vide(IC.parcelle,'Aucune parcelle pour l\'instant. Ajoutez vos terrains pour suivre ce qui pousse dessus.','Ajouter une parcelle',()=>formulaire('parcelles')); return; }
+  const total = D.parcelles.reduce((s,p)=>s+(nombre(p.surface)||0),0);
+  let h = `<div class="doux" style="margin:0 2px 10px">${esc(pl(D.parcelles.length,'parcelle'))} · ${fmt(total,0)} m² au total${total>=10000?' ('+fmt(total/10000,2)+' ha)':''}</div>`;
+  h += D.parcelles.slice().sort((a,b)=>a.nom.localeCompare(b.nom)).map(p=>{
+    const cs = D.cultures.filter(c=>c.parcelleId===p.id && c.statut!=='Terminée');
+    return `<div class="carte clic" data-id="${p.id}"><div class="ligne"><div class="grow"><div class="titre">${esc(p.nom)}</div>
+      <div class="doux">${p.surface?fmt(nombre(p.surface),0)+' m²':'Surface non renseignée'}${p.lieu?' · '+esc(p.lieu):''}</div></div>
+      <span class="pastille ${cs.length?'vert':''}">${cs.length?esc(pl(cs.length,'culture')):'Libre'}</span></div>
+      ${cs.length?`<div class="doux" style="margin-top:6px">${cs.map(c=>esc(nomCulture(c))).join(', ')}</div>`:''}</div>`;
+  }).join('');
+  $('#vue').innerHTML = h;
+  lier('.carte[data-id]', id=>ficheParcelle(id));
+}
+function ficheParcelle(id){
+  const p = trouve('parcelles',id); if (!p) return fermerFeuille();
+  const cs = D.cultures.filter(c=>c.parcelleId===id);
+  const an = annee();
+  const recs = D.recoltes.filter(r=>cs.some(c=>c.id===r.cultureId) && (r.date||'').startsWith(an) && !perdu(r));
+  let h = `<div class="carte">
+    ${p.surface?`<div><b>Surface :</b> ${fmt(nombre(p.surface),0)} m²</div>`:''}
+    ${p.lieu?`<div><b>Lieu :</b> ${esc(p.lieu)}</div>`:''}
+    ${p.sol?`<div><b>Sol et arrosage :</b> ${esc(p.sol)}</div>`:''}
+    <div><b>Récolté en ${an} :</b> ${esc(fmtTotaux(totaux(recs)))}</div>
+    ${p.notes?`<div class="doux" style="margin-top:6px;white-space:pre-wrap">${esc(p.notes)}</div>`:''}</div>
+    <h2>Cultures sur cette parcelle</h2>
+    ${cs.length ? cs.map(c=>`<div class="carte clic ligne" data-c="${c.id}"><div class="grow"><div class="titre">${esc(nomCulture(c))}</div><div class="doux">${c.dateSemis?'Planté le '+dateFr(c.dateSemis,1)+' · ':''}${esc(fmtU(totalC(c.id), uniteDe(c)))}</div></div><span class="pastille ${c.statut==='Terminée'?'':'vert'}">${esc(c.statut)}</span></div>`).join('') : '<div class="doux">Aucune culture.</div>'}
+    <div class="btns"><button class="btn" id="fpC">${IC.plante} Nouvelle culture ici</button></div>
+    <div class="btns"><button class="btn second" id="fpM">Modifier la parcelle</button></div>
+    <div class="zone-danger"><button class="btn danger plein" id="fpS">Supprimer la parcelle</button></div>`;
+  ouvrirFeuille(p.nom, h, () => ficheParcelle(id));
+  document.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>ficheCulture(el.dataset.c));
+  $('#fpC').onclick = () => formulaire('cultures', null, {parcelleId:id});
+  $('#fpM').onclick = () => formulaire('parcelles', p);
+  $('#fpS').onclick = () => supprimer('parcelles', id, 'Parcelle');
+}
+
+/* ---------- Cultures, récoltes, production ---------- */
+function vCultures(){
+  if (!D.cultures.length){ $('#vue').innerHTML = vide(IC.plante,'Aucune culture. Notez ce que vous plantez pour suivre vos récoltes et votre rendement.','Ajouter une culture',()=>ajouter('cultures')); return; }
+  let h = onglets('cultures', [['en','En cours'],['fini','Terminées'],['prod','Production']]);
+  if (sousOnglet.cultures==='prod'){ $('#vue').innerHTML = h + vProduction(); const b = $('#prodRec'); if (b) b.onclick = () => ajouter('recoltes'); return; }
+  const liste = D.cultures.filter(c => sousOnglet.cultures==='en' ? c.statut!=='Terminée' : c.statut==='Terminée')
+    .sort((a,b)=>(b.dateSemis||'').localeCompare(a.dateSemis||''));
+  if (!liste.length){
+    if (sousOnglet.cultures==='en') h += vide(IC.plante, 'Aucune culture en cours.', 'Ajouter une culture', ()=>ajouter('cultures'));
+    else h += `<div class="vide"><p>Aucune culture terminée. Quand une culture est finie, ouvrez-la et touchez « Marquer terminée ».</p></div>`;
+  }
+  h += liste.map(c=>{
+    const per = estPerenne(c), u = uniteDe(c);
+    const kg = per ? totalC(c.id, annee()) : totalC(c.id), prevu = nombre(c.prevu);
+    const pc = prevu ? Math.min(100, kg/prevu*100) : 0, rd = rendement(c);
+    return `<div class="carte clic" data-id="${c.id}"><div class="ligne"><div class="grow"><div class="titre">${esc(nomCulture(c))}</div>
+      <div class="doux">${esc(nomParcelle(c.parcelleId)||'Sans parcelle')}${per?' · pérenne':''}</div></div>
+      <div style="text-align:right"><b style="white-space:nowrap">${esc(fmtU(kg,u))}</b><div class="doux">${per?'en '+annee():''}${prevu?(per?' · ':'')+'sur '+esc(fmtU(prevu,u)):''}</div></div></div>
+      ${prevu?`<div class="barre"><i style="width:${pc}%"></i></div>`:''}
+      ${rd?`<div class="doux" style="margin-top:4px">Rendement : ${esc(rd)}</div>`:''}</div>`;
+  }).join('');
+  $('#vue').innerHTML = h;
+  lier('.carte[data-id]', id=>ficheCulture(id));
+}
+function vProduction(){
+  const an = annee();
+  const recAn = D.recoltes.filter(r=>(r.date||'').startsWith(an));
+  if (!recAn.length) return `<div class="vide">${IC.panier}<p>Aucune récolte notée en ${an}. Les totaux apparaîtront ici.</p><button class="btn vert" id="prodRec">Noter une récolte</button></div>`;
+  const bons = recAn.filter(r=>!perdu(r)), pertes = recAn.filter(perdu);
+  const ventes = recAn.reduce((s,r)=>s+(nombre(r.prix)||0),0);
+  const parMois = Array(12).fill(0); let sansPoids = 0;
+  bons.forEach(r=>{ const k = kgDe(r); if (k==null) sansPoids++; else parMois[Number(r.date.slice(5,7))-1] += k; });
+  const maxM = Math.max(...parMois)||1; const moisN = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  const grp = {};
+  bons.forEach(r=>{ const c = trouve('cultures',r.cultureId); const cle = (c?c.espece:'Autre')+'|'+uniteDe(c); grp[cle] = (grp[cle]||0) + qte(r); });
+  const lignes = Object.entries(grp).map(([k,v])=>{ const [e,u] = k.split('|'); return {e,u,v}; });
+  const maxU = {}; lignes.forEach(l=>{ maxU[l.u] = Math.max(maxU[l.u]||0, l.v); });
+  lignes.sort((a,b)=>a.u.localeCompare(b.u) || b.v-a.v);
+  return `<div class="stats" style="margin-top:0">
+      <div class="stat" style="cursor:default"><b>${xpf(ventes)}</b><span>vendus en ${an}</span></div>
+      <div class="stat" style="cursor:default"><b>${fmt(parMois.reduce((s,x)=>s+x,0),0)}</b><span>kg récoltés</span></div>
+      <div class="stat" style="cursor:default"><b>${pertes.length}</b><span>${pertes.length>1?'pertes notées':'perte notée'}</span></div></div>
+    <div class="carte"><div class="doux">Récolté en ${an} (hors pertes)</div><div class="titre" style="font-size:1.1em">${esc(fmtTotaux(totaux(bons)))}</div>
+      ${pertes.length?`<div class="doux" style="margin-top:4px">Pertes : ${esc(fmtTotaux(totaux(pertes)))}</div>`:''}</div>
+    <div class="carte"><div class="titre" style="margin-bottom:8px">Par mois (en kg)</div>
+      <div class="mois">${parMois.map((v,i)=>`<div><i style="height:${v/maxM*100}%;min-height:${v?3:0}px" title="${fmt(v)} kg"></i><span>${moisN[i]}</span></div>`).join('')}</div>
+      ${sansPoids?`<div class="aide">${esc(pl(sansPoids,'récolte'))} sans poids moyen ne ${sansPoids>1?'sont':'est'} pas comptée${sansPoids>1?'s':''} ici. Indiquez le poids moyen d'une unité dans la culture.</div>`:''}</div>
+    <div class="carte barres-esp"><div class="titre" style="margin-bottom:4px">Par plante</div>
+      ${lignes.map(l=>`<div class="l"><span>${esc(l.e)}</span><div class="barre"><i style="width:${l.v/maxU[l.u]*100}%"></i></div><b>${esc(fmtU(l.v,l.u))}</b></div>`).join('')}</div>`;
+}
+function ficheCulture(id){
+  const c = trouve('cultures',id); if (!c) return fermerFeuille();
+  const recs = recoltesDe(id).sort((a,b)=>b.date.localeCompare(a.date));
+  const per = estPerenne(c), u = uniteDe(c), prevu = nombre(c.prevu);
+  const tot = per ? totalC(id, annee()) : totalC(id), perte = per ? perteC(id, annee()) : perteC(id);
+  const vente = recs.reduce((s,r)=>s+(nombre(r.prix)||0),0), rd = rendement(c);
+  let h = `<div class="carte">
+    <div><b>Parcelle :</b> ${esc(nomParcelle(c.parcelleId)||'Aucune')}</div>
+    <div><b>Type :</b> ${per?'pérenne':'annuelle'}${per&&c.nbPieds?' · '+esc(pl(nombre(c.nbPieds),'pied')):''}</div>
+    ${c.dateSemis?`<div><b>Planté le :</b> ${dateFr(c.dateSemis)}</div>`:''}
+    ${c.dateRecolte?`<div><b>${per?'Prochaine récolte':'Récolte prévue'} :</b> ${dateFr(c.dateRecolte,1)}${c.dateFin&&!per?' au '+dateFr(c.dateFin,1):''}</div>`:''}
+    <div><b>Récolté${per?' en '+annee():''} :</b> ${esc(fmtU(tot,u))}${prevu?` sur ${esc(fmtU(prevu,u))} prévus (${fmt(tot/prevu*100,0)} %)`:''}</div>
+    ${perte?`<div><b>Pertes :</b> ${esc(fmtU(perte,u))}</div>`:''}
+    ${vente?`<div><b>Ventes :</b> ${xpf(vente)}</div>`:''}
+    ${rd?`<div><b>Rendement :</b> ${esc(rd)}</div>`:''}
+    <div><b>Statut :</b> ${esc(c.statut)}</div>
+    ${c.notes?`<div class="doux" style="margin-top:6px;white-space:pre-wrap">${esc(c.notes)}</div>`:''}</div>
+    <div class="btns"><button class="btn vert" id="fcR">${IC.panier} Noter une récolte</button></div>
+    <h2>Récoltes (${recs.length})</h2>
+    ${recs.length?`<div class="carte"><ul class="liste-mini">${recs.slice(0,40).map(r=>`<li data-r="${r.id}" class="clic"><span>${dateFr(r.date,1)} · ${esc(r.destination||'—')}${r.prix?' · '+xpf(nombre(r.prix)):''}</span><b style="white-space:nowrap">${esc(fmtU(qte(r),u))}</b></li>`).join('')}</ul></div>`:'<div class="doux">Aucune récolte notée.</div>'}
+    <div class="btns"><button class="btn second" id="fcT">${c.statut==='Terminée'?'Remettre en cours':'Marquer terminée'}</button><button class="btn second" id="fcM">Modifier</button></div>
+    <div class="zone-danger"><button class="btn danger plein" id="fcS">Supprimer la culture</button></div>`;
+  ouvrirFeuille(nomCulture(c), h, () => ficheCulture(id));
+  $('#fcR').onclick = () => formulaire('recoltes', null, {cultureId:id});
+  $('#fcT').onclick = () => { c.statut = c.statut==='Terminée'?'En cours':'Terminée'; sauver(); rendre(); ficheCulture(id); toast(c.statut==='Terminée'?'Culture terminée':'Culture remise en cours'); };
+  $('#fcM').onclick = () => formulaire('cultures', c);
+  $('#fcS').onclick = () => supprimer('cultures', id, 'Culture');
+  document.querySelectorAll('[data-r]').forEach(el=>el.onclick=()=>ficheRecolte(el.dataset.r));
+}
+function ficheRecolte(id){
+  const r = trouve('recoltes',id); if (!r) return retourFeuille(true);
+  const c = trouve('cultures', r.cultureId);
+  ouvrirFeuille('Récolte du '+dateFr(r.date,1), `<div class="carte"><div><b>Culture :</b> ${esc(nomCulture(c))}</div><div><b>Quantité :</b> ${esc(fmtU(qte(r),uniteDe(c)))}</div>
+    <div><b>Destination :</b> ${esc(r.destination||r.qualite||'–')}</div>${r.prix?`<div><b>Prix :</b> ${xpf(nombre(r.prix))}${r.ou?' · '+esc(r.ou):''}</div>`:''}
+    ${r.notes?`<div class="doux" style="white-space:pre-wrap">${esc(r.notes)}</div>`:''}</div>
+    <div class="btns"><button class="btn second" id="frM">Modifier</button></div>
+    <div class="zone-danger"><button class="btn danger plein" id="frS">Supprimer la récolte</button></div>`, () => ficheRecolte(id));
+  $('#frM').onclick = () => formulaire('recoltes', r);
+  $('#frS').onclick = () => supprimer('recoltes', id, 'Récolte');
+}
+
+/* ---------- Planning ---------- */
+function carteTache(t){
+  const extra = [t.type&&t.type!=='Autre'&&t.type!==t.titre?t.type:'', nomParcelle(t.parcelleId), t.qui?'par '+t.qui:'', t.repeter&&t.repeter!=='Non'?t.repeter.toLowerCase():''].filter(Boolean).join(' · ');
+  const retard = !t.fait && t.date < auj();
+  return `<div class="carte ligne ${t.fait?'fait':''}"><button class="coche ${t.fait?'ok':''}" data-id="${t.id}" data-coche="1" aria-label="${esc(t.titre)} : ${t.fait?'remettre à faire':'marquer fait'}">${t.fait?IC.check:''}</button>
+    <div class="grow clic" data-id="${t.id}" data-ouvrir="1"><div class="titre">${esc(t.titre)}</div><div class="doux">${retard?'<span style="color:var(--rouge);font-weight:700">En retard</span>'+(extra?' · ':''):''}${esc(extra)}</div></div></div>`;
+}
+function lierTaches(){ lier('[data-coche]', id=>basculerTache(id)); lier('[data-ouvrir]', id=>ficheTache(id)); }
+function prochaineDate(d, rep){
+  const pas = {'Chaque jour':1,'Tous les 2 jours':2,'Tous les 3 jours':3,'Chaque semaine':7,'Tous les 10 jours':10,'Toutes les 2 semaines':14}[rep];
+  if (pas) return plusJours(d, pas);
+  if (rep==='Chaque mois'){
+    const x = enDate(d), j = x.getDate();
+    const fin = new Date(x.getFullYear(), x.getMonth()+2, 0).getDate();
+    return iso(new Date(x.getFullYear(), x.getMonth()+1, Math.min(j, fin)));
+  }
+  return null;
+}
+function basculerTache(id){
+  const t = trouve('taches',id); if (!t) return;
+  const avant = JSON.stringify(D);
+  t.fait = !t.fait; t.faitLe = t.fait ? auj() : '';
+  let msg = t.fait ? 'Tâche faite' : 'Tâche remise à faire';
+  if (t.fait && t.repeter && t.repeter!=='Non' && !t.suiteId){
+    let nd = prochaineDate(t.date > auj() ? t.date : auj(), t.repeter);
+    if (nd){ const n = Object.assign({}, t, {id:uid(), date:nd, fait:false, faitLe:'', suiteId:''}); t.suiteId = n.id; D.taches.push(n); msg += ' · prochaine le '+dateFr(nd,1); }
+  }
+  sauver(); rendre();
+  toast(msg, 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); });
+}
+function vPlanning(){
+  if (!D.taches.length){ $('#vue').innerHTML = vide(IC.cal,'Aucune tâche. Notez ce qu\'il faut faire : arrosage, traitement, pollinisation de la vanille, récolte…','Ajouter une tâche',()=>formulaire('taches')); return; }
+  let h = onglets('planning', [['avenir','À faire'],['fait','Fait']]);
+  const a = auj(), dem = auj(1);
+  if (sousOnglet.planning==='avenir'){
+    const ts = D.taches.filter(t=>!t.fait).sort((x,y)=>x.date.localeCompare(y.date));
+    if (!ts.length) h += vide(IC.check.replace('class="i"','class="i"'), 'Tout est fait.', 'Ajouter une tâche', ()=>formulaire('taches'));
+    let groupe = null;
+    for (const t of ts){
+      const g = t.date<a ? 'En retard' : t.date===a ? 'Aujourd\'hui' : t.date===dem ? 'Demain' : dateFr(t.date);
+      if (g!==groupe){ h += `<div class="groupe-date ${t.date<a?'retard':''}">${esc(g)}</div>`; groupe = g; }
+      h += carteTache(t);
+    }
+  } else {
+    const ts = D.taches.filter(t=>t.fait).sort((x,y)=>(y.faitLe||y.date).localeCompare(x.faitLe||x.date)).slice(0,60);
+    if (!ts.length) h += `<div class="vide"><p>Aucune tâche terminée.</p></div>`;
+    h += ts.map(carteTache).join('');
+  }
+  $('#vue').innerHTML = h; lierTaches();
+}
+function ficheTache(id){
+  const t = trouve('taches',id); if (!t) return fermerFeuille();
+  const c = trouve('cultures', t.cultureId);
+  ouvrirFeuille(t.titre, `<div class="carte">
+    <div><b>Date :</b> ${dateFr(t.date)}</div>
+    ${t.type&&t.type!=='Autre'?`<div><b>Type :</b> ${esc(t.type)}</div>`:''}
+    ${t.parcelleId?`<div><b>Parcelle :</b> ${esc(nomParcelle(t.parcelleId))}</div>`:''}
+    ${c?`<div><b>Culture :</b> ${esc(nomCulture(c))}</div>`:''}
+    ${t.qui?`<div><b>Qui :</b> ${esc(t.qui)}</div>`:''}
+    ${t.repeter&&t.repeter!=='Non'?`<div><b>Répéter :</b> ${esc(t.repeter)}</div>`:''}
+    <div><b>État :</b> ${t.fait?'Fait'+(t.faitLe?' le '+dateFr(t.faitLe,1):''):'À faire'}</div>
+    ${t.notes?`<div class="doux" style="white-space:pre-wrap;margin-top:6px">${esc(t.notes)}</div>`:''}</div>
+    <div class="btns"><button class="btn vert" id="ftF">${IC.check} ${t.fait?'Remettre à faire':'Marquer fait'}</button></div>
+    <div class="btns"><button class="btn second" id="ftM">Modifier</button></div>
+    <div class="zone-danger"><button class="btn danger plein" id="ftS">Supprimer la tâche</button></div>`, () => ficheTache(id));
+  $('#ftF').onclick = () => { fermerFeuille(); basculerTache(id); };
+  $('#ftM').onclick = () => formulaire('taches', t);
+  $('#ftS').onclick = () => supprimer('taches', id, 'Tâche');
+}
+
+/* ---------- Stock et matériel ---------- */
+function vStock(){
+  let h = onglets('stock', [['stock','Stock'],['mat','Matériel']]);
+  if (sousOnglet.stock==='stock'){
+    if (!D.stock.length){ $('#vue').innerHTML = h + vide(IC.boite,'Aucun article. Ajoutez vos semences, engrais, traitements, emballages, carburant…','Ajouter un article',()=>formulaire('stock')); return; }
+    const cats = {}; D.stock.forEach(s=>{ (cats[s.categorie||'Autre'] = cats[s.categorie||'Autre']||[]).push(s); });
+    for (const [cat, items] of Object.entries(cats).sort()){
+      h += `<div class="groupe-date">${esc(cat)}</div>`;
+      h += items.sort((a,b)=>a.nom.localeCompare(b.nom)).map(s=>{
+        const q = nombre(s.quantite)||0, se = nombre(s.seuil), bas = se!=null && q<=se;
+        return `<div class="carte clic ligne" data-id="${s.id}"><div class="grow"><div class="titre">${esc(s.nom)}</div>${bas?'<div style="color:var(--rouge);font-weight:700">Stock bas</div>':''}</div><span class="pastille ${bas?'rouge':''}">${esc(fmtU(q, s.unite))}</span></div>`;
+      }).join('');
+    }
+    $('#vue').innerHTML = h; lier('.carte[data-id]', id=>ficheStock(id));
+  } else {
+    if (!D.materiel.length){ $('#vue').innerHTML = h + vide(IC.outil,'Aucun matériel. Ajoutez vos outils et machines pour suivre leur entretien.','Ajouter du matériel',()=>formulaire('materiel')); return; }
+    const dans7 = auj(7);
+    h += D.materiel.slice().sort((a,b)=>a.nom.localeCompare(b.nom)).map(m=>{
+      const ent = m.entretien && m.entretien<=dans7;
+      const cl = m.etat==='En panne'?'rouge':(m.etat==='À surveiller'||ent)?'orange':'vert';
+      return `<div class="carte clic ligne" data-id="${m.id}"><div class="grow"><div class="titre">${esc(m.nom)}</div><div class="doux">${m.entretien?'Entretien : '+dateFr(m.entretien,1):'Pas d\'entretien prévu'}</div></div><span class="pastille ${cl}">${esc(ent&&m.etat==='Bon état'?'Entretien':m.etat)}</span></div>`;
+    }).join('');
+    $('#vue').innerHTML = h; lier('.carte[data-id]', id=>ficheMateriel(id));
+  }
+}
+function ficheStock(id){
+  const s = trouve('stock',id); if (!s) return fermerFeuille();
+  const mv = D.mouvements.filter(m=>m.stockId===id).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).slice(0,40);
+  const signe = m => m.type==='entree' ? ['+','var(--vert)'] : m.type==='sortie' ? ['−','var(--rouge)'] : ['=','var(--lagon)'];
+  ouvrirFeuille(s.nom, `<div class="carte" style="text-align:center"><div class="doux">En stock</div><div style="font-size:2em;font-weight:800;color:var(--lagon)">${esc(fmtU(nombre(s.quantite)||0, s.unite))}</div>
+      ${nombre(s.seuil)!=null?`<div class="doux">Alerte sous ${esc(fmtU(nombre(s.seuil), s.unite))}</div>`:''}
+      ${nombre(s.dar)?`<div class="doux">Délai avant récolte : ${fmt(nombre(s.dar),0)} jours</div>`:''}</div>
+    <div class="btns"><button class="btn vert" id="fsE">+ Entrée</button><button class="btn" id="fsS">− Sortie</button></div>
+    <div class="btns"><button class="btn second" id="fsI">Inventaire (corriger la quantité)</button></div>
+    <h2>Mouvements</h2>
+    ${mv.length?`<div class="carte"><ul class="liste-mini">${mv.map(m=>{ const [sg,co] = signe(m); const c = trouve('cultures', m.cultureId);
+      return `<li><span>${dateFr(m.date,1)}${c?' · '+esc(nomCulture(c)):''}${m.note?' · '+esc(m.note):''}</span><b style="color:${co};white-space:nowrap">${sg}${fmt(nombre(m.quantite),2)}</b></li>`; }).join('')}</ul></div>`:'<div class="doux">Aucun mouvement.</div>'}
+    ${s.notes?`<div class="doux" style="white-space:pre-wrap;margin-top:8px">${esc(s.notes)}</div>`:''}
+    <div class="btns"><button class="btn second" id="fsM">Modifier l'article</button></div>
+    <div class="zone-danger"><button class="btn danger plein" id="fsD">Supprimer l'article</button></div>`, () => ficheStock(id));
+  $('#fsE').onclick = () => mouvement(s,'entree');
+  $('#fsS').onclick = () => mouvement(s,'sortie');
+  $('#fsI').onclick = () => mouvement(s,'inventaire');
+  $('#fsM').onclick = () => formulaire('stock', s);
+  $('#fsD').onclick = () => supprimer('stock', id, 'Article');
+}
+function mouvement(s, type){
+  const titres = {entree:'Entrée', sortie:'Sortie', inventaire:'Inventaire'};
+  const cultures = D.cultures.filter(c=>c.statut!=='Terminée');
+  ouvrirFeuille(titres[type]+' : '+s.nom, `<form id="fmv" novalidate>
+    <label class="champ" for="mq">${type==='inventaire'?'Quantité réellement comptée':'Quantité'} (${esc(uP(s.unite,2))}) <span class="oblig">(obligatoire)</span></label><input class="f" id="mq" inputmode="decimal" autocomplete="off">
+    ${type==='inventaire'?`<div class="aide">Actuellement noté : ${esc(fmtU(nombre(s.quantite)||0, s.unite))}</div>`:''}
+    <label class="champ" for="md">Date</label><input class="f" id="md" type="date" value="${auj()}">
+    ${type==='sortie'?`<label class="champ" for="mc">Utilisé sur quelle culture ?</label><select class="f" id="mc"><option value="">— Aucune —</option>${cultures.map(c=>`<option value="${c.id}">${esc(nomCulture(c))}${c.parcelleId?' – '+esc(nomParcelle(c.parcelleId)):''}</option>`).join('')}</select>`:''}
+    <label class="champ" for="mn">${type==='entree'?'Provenance (fournisseur, achat…)':'Note'}</label><input class="f" id="mn" autocomplete="off">
+    <div class="erreur" id="erreur"></div><div class="btns"><button class="btn vert plein" type="submit">${IC.check} Valider</button></div></form>`);
+  $('#fmv').addEventListener('input', () => { sale = true; });
+  setTimeout(()=>{ try{ $('#mq').focus(); }catch(e){} }, 280);
+  $('#fmv').onsubmit = e => {
+    e.preventDefault();
+    const q = nombre($('#mq').value), actuel = nombre(s.quantite)||0;
+    if (q==null || q<0 || (q===0 && type!=='inventaire')) { $('#erreur').textContent = 'Indiquez une quantité valable.'; return; }
+    if (type==='sortie' && q>actuel) { $('#erreur').textContent = `Il n'y a que ${fmtU(actuel, s.unite)} en stock. Faites d'abord un inventaire si le chiffre est faux.`; return; }
+    const nv = type==='entree' ? actuel+q : type==='sortie' ? actuel-q : q;
+    s.quantite = String(+nv.toFixed(3));
+    D.mouvements.push({id:uid(), stockId:s.id, type, quantite:String(type==='inventaire'?q:q), date:$('#md').value||auj(), cultureId:type==='sortie'?$('#mc').value:'', note:$('#mn').value.trim() || (type==='inventaire'?'avant : '+fmt(actuel,2):'')});
+    sale = false; sauver(); rendre(); retourFeuille(true);
+    const se = nombre(s.seuil);
+    toast(se!=null && nv<=se ? 'Stock mis à jour · attention, stock bas' : 'Stock mis à jour : ' + fmtU(nv, s.unite));
+  };
+}
+function ficheMateriel(id){
+  const m = trouve('materiel',id); if (!m) return fermerFeuille();
+  ouvrirFeuille(m.nom, `<div class="carte"><div><b>État :</b> ${esc(m.etat)}</div>
+    ${m.dateAchat?`<div><b>Acheté le :</b> ${dateFr(m.dateAchat)}</div>`:''}
+    <div><b>Prochain entretien :</b> ${m.entretien?dateFr(m.entretien):'non prévu'}</div>
+    ${m.notes?`<div class="doux" style="white-space:pre-wrap;margin-top:6px">${esc(m.notes)}</div>`:''}</div>
+    <div class="btns"><button class="btn" id="fmT">${IC.cal} Ajouter l'entretien au planning</button></div>
+    <div class="btns"><button class="btn second" id="fmM">Modifier</button></div>
+    <div class="zone-danger"><button class="btn danger plein" id="fmS">Supprimer le matériel</button></div>`, () => ficheMateriel(id));
+  $('#fmT').onclick = () => formulaire('taches', null, {titre:'Entretien : '+m.nom, type:'Entretien', date:m.entretien||auj()});
+  $('#fmM').onclick = () => formulaire('materiel', m);
+  $('#fmS').onclick = () => supprimer('materiel', id, 'Matériel');
+}
+
+/* ---------- Réglages ---------- */
+$('#btnReglages').onclick = reglages;
+function interrupteur(id, titre, aide, on){
+  return `<button class="reglage" role="switch" aria-checked="${!!on}" id="${id}"><span class="grow">${esc(titre)}${aide?`<span class="doux" style="display:block">${esc(aide)}</span>`:''}</span><span class="inter" aria-hidden="true"></span></button>`;
+}
+function reglages(){
+  const R = D.reglages;
+  ouvrirFeuille('Réglages', `
+    <div class="carte">
+      ${interrupteur('rG','Texte plus grand','',R.grand)}
+      ${interrupteur('rL','Plein soleil','Texte plus foncé, plus de contraste',R.soleil)}
+      ${interrupteur('rN','Mode nuit','Fond noir, économise la batterie',R.nuit)}
+    </div>
+    <h2>Sauvegarde</h2>
+    <div class="carte"><p style="margin-top:0">Toutes les données restent dans ce téléphone. Faites une sauvegarde régulièrement et gardez-la ailleurs (WhatsApp, e-mail, ordinateur).</p>
+      <div class="doux">${R.sauvegarde?'Dernière sauvegarde : '+dateFr(R.sauvegarde):'Aucune sauvegarde pour l\'instant.'}</div>
+      <div class="btns" style="flex-direction:column">
+        ${NATIF && P.Share ? `<button class="btn vert" id="rP">${IC.disque} Envoyer la sauvegarde (WhatsApp, e-mail…)</button>` : ''}
+        <button class="btn ${NATIF&&P.Share?'second':'vert'}" id="rS">Enregistrer une sauvegarde dans le téléphone</button>
+        <button class="btn second" id="rR">Restaurer une sauvegarde</button>
+      </div>
+      ${NATIF?'':'<div class="aide">Ensuite, envoyez le fichier téléchargé par WhatsApp ou par e-mail pour le garder en sécurité.</div>'}</div>
+    <h2>Application</h2>
+    <div class="carte">
+      <div class="doux">Faʻaʻapu, version ${esc(VERSION)}</div>
+      <div class="btns" style="flex-direction:column">
+        <button class="btn" id="rU">Vérifier les mises à jour</button>
+        <button class="btn second" id="rI">Revoir le tutoriel</button>
+      </div><div id="rMsg" role="status" style="margin-top:8px"></div>
+      <div class="zone-danger"><button class="btn danger plein" id="rE">Effacer toutes les données</button></div></div>`, reglages);
+  const bascule = (id, cle) => { $('#'+id).onclick = () => { R[cle] = !R[cle]; if (cle==='nuit' && R.nuit) R.soleil = false; if (cle==='soleil' && R.soleil) R.nuit = false; appliquerReglages(); sauver(); reglages(); }; };
+  bascule('rG','grand'); bascule('rL','soleil'); bascule('rN','nuit');
+  $('#rS').onclick = exporter;
+  if ($('#rP')) $('#rP').onclick = partager;
+  $('#rR').onclick = () => $('#fichierImport').click();
+  $('#rU').onclick = verifierMAJ;
+  $('#rI').onclick = () => { fermerFeuille(); intro(); };
+  $('#rE').onclick = () => {
+    ouvrirFeuille('Tout effacer ?', `<div class="carte"><p style="margin-top:0">Toutes les parcelles, cultures, récoltes, tâches, le stock et le matériel seront effacés de ce téléphone.</p><p class="doux">Faites une sauvegarde avant.</p>
+      <div class="btns"><button class="btn second" id="eNon">Non, garder</button><button class="btn danger" id="eOui">Oui, tout effacer</button></div></div>`);
+    $('#eNon').onclick = () => retourFeuille(true);
+    $('#eOui').onclick = () => { const avant = JSON.stringify(D); const r = D.reglages; D = VIDE(); D.reglages = r; sauver(); fermerFeuille(); rendre();
+      toast('Données effacées', 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); }); };
+  };
+}
+function appliquerReglages(){
+  document.body.classList.toggle('grand', !!D.reglages.grand);
+  document.body.classList.toggle('nuit', !!D.reglages.nuit);
+  document.body.classList.toggle('soleil', !!D.reglages.soleil);
+}
+function nomSauvegarde(){ const d = new Date(); return 'faaapu-sauvegarde-' + auj() + '-' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '.json'; }
+function contenuSauvegarde(){ return JSON.stringify(Object.assign({app:'faaapu', version:VERSION, date:new Date().toISOString()}, D)); }
+function sauvegardeFaite(){ D.reglages.sauvegarde = auj(); sauver(); sauverMaintenant(); }
+async function exporter(){
+  const json = contenuSauvegarde(), nom = nomSauvegarde(), msg = $('#rMsg');
+  if (NATIF && P.Filesystem){
+    try{
+      await P.Filesystem.writeFile({ path:'Faaapu/'+nom, data:json, directory:'DOCUMENTS', encoding:'utf8', recursive:true });
+      sauvegardeFaite(); reglages(); $('#rMsg').textContent = 'Sauvegarde enregistrée dans Documents/Faaapu/' + nom; toast('Sauvegarde enregistrée'); return;
+    }catch(e){ if (msg) msg.textContent = 'Impossible d\'écrire dans Documents. Utilisez « Envoyer la sauvegarde ».'; return; }
+  }
+  try{
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json],{type:'application/json'}));
+    a.download = nom; document.body.appendChild(a); a.click(); a.remove();
+    sauvegardeFaite(); toast('Sauvegarde téléchargée');
+  }catch(e){ toast('Téléchargement impossible ici'); }
+}
+async function partager(){
+  try{
+    const r = await P.Filesystem.writeFile({ path:nomSauvegarde(), data:contenuSauvegarde(), directory:'CACHE', encoding:'utf8' });
+    await P.Share.share({ title:'Sauvegarde Faʻaʻapu', text:'Sauvegarde Faʻaʻapu du '+dateFr(auj(),1), url:r.uri, dialogTitle:'Envoyer la sauvegarde' });
+    sauvegardeFaite(); reglages();
+  }catch(e){ if (!/cancel/i.test(String(e&&e.message))) toast('Envoi impossible'); }
+}
+$('#fichierImport').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (f.size > 20*1024*1024){ toast('Fichier trop gros pour une sauvegarde'); return; }
+  const lec = new FileReader();
+  lec.onload = () => {
+    let o; try{ o = JSON.parse(lec.result); }catch(err){ toast('Ce fichier n\'est pas une sauvegarde valide'); return; }
+    if (!o || o.app!=='faaapu'){ toast('Ce fichier n\'est pas une sauvegarde Faʻaʻapu'); return; }
+    const n = normaliser(o);
+    const dt = typeof o.date==='string' ? o.date.slice(0,10) : '';
+    ouvrirFeuille('Restaurer ?', `<div class="carte"><p style="margin-top:0">Sauvegarde du ${esc(dateFr(dt)||'(date inconnue)')} :<br>${esc(pl(n.parcelles.length,'parcelle'))}, ${esc(pl(n.cultures.length,'culture'))}, ${esc(pl(n.recoltes.length,'récolte'))}, ${esc(pl(n.taches.length,'tâche'))}, ${esc(pl(n.stock.length,'article'))}.</p>
+      <p class="doux">Les données actuelles seront remplacées.</p><div class="btns"><button class="btn second" id="iNon">Annuler</button><button class="btn" id="iOui">Restaurer</button></div></div>`);
+    $('#iNon').onclick = () => retourFeuille(true);
+    $('#iOui').onclick = () => { const avant = JSON.stringify(D); const r = D.reglages; D = n; D.reglages = r; sauver(); fermerFeuille(); rendre();
+      toast('Sauvegarde restaurée', 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); }); };
+  };
+  lec.readAsText(f);
+};
+async function verifierMAJ(){
+  const msg = $('#rMsg'); msg.textContent = 'Vérification…';
+  try{
+    const r = await fetch('https://api.github.com/repos/'+DEPOT+'/releases/latest', {cache:'no-store', headers:{'Accept':'application/vnd.github+json'}});
+    if (r.status===404){ msg.textContent = 'Aucune version publiée pour l\'instant.'; return; }
+    if (r.status===403 || r.status===429){ msg.textContent = 'Trop de vérifications depuis ce réseau. Réessayez dans une heure.'; return; }
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); const tag = String(j.tag_name||'').replace(/^v/,'');
+    if (!/^\d+\.\d+\.\d+$/.test(tag)){ msg.textContent = 'Aucune version publiée pour l\'instant.'; return; }
+    if (compVersions(tag, VERSION) <= 0){ msg.textContent = 'Vous avez la dernière version (' + VERSION + ').'; return; }
+    const apk = (j.assets||[]).find(a=>/\.apk$/i.test(a.name||''));
+    const url = apk ? apk.browser_download_url : j.html_url;
+    if (!/^https:\/\/github\.com\//.test(String(url))){ msg.textContent = 'Lien de mise à jour inattendu.'; return; }
+    msg.innerHTML = `<b>Nouvelle version ${esc(tag)} disponible.</b><div class="aide">Après le téléchargement, ouvrez le fichier pour installer. Vos données sont conservées.</div>`;
+    const b = document.createElement('button'); b.className='btn vert plein'; b.style.marginTop='8px'; b.textContent='Télécharger la mise à jour';
+    b.onclick = () => { if (P.Browser) P.Browser.open({url}); else window.open(url, '_blank'); };
+    msg.appendChild(b);
+  }catch(e){ msg.textContent = 'Pas de connexion internet. Réessayez plus tard.'; }
+}
+function compVersions(a,b){ const x=a.split('.').map(Number), y=b.split('.').map(Number); for(let i=0;i<3;i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d; } return 0; }
+
+/* ---------- Tutoriel ---------- */
+const grandIc = k => IC[k];
+const TUTO = [
+  { titre:'Ia ora na !', illus:'<img src="img/tiare.webp" alt="">',
+    texte:'Faʻaʻapu vous aide à gérer votre exploitation : parcelles, cultures, récoltes, ventes, tâches et stock. Ce petit tutoriel vous montre comment l\'utiliser, en une minute.' },
+  { titre:'L\'écran d\'accueil', nav:'accueil', illus:grandIc('cal'),
+    liste:['Ce qu\'il faut faire aujourd\'hui','Le stock à racheter et le matériel à entretenir','Les ventes du mois','Deux gros boutons : <b>Noter une récolte</b> et <b>Nouvelle tâche</b>'] },
+  { titre:'1. Vos parcelles', nav:'parcelles', illus:grandIc('parcelle'),
+    texte:'Commencez par ajouter vos terrains avec le bouton vert <b>+</b> : un nom (ex. « Parcelle du bas ») et la surface si vous la connaissez.' },
+  { titre:'2. Vos cultures', nav:'cultures', illus:grandIc('plante'),
+    liste:['Ajoutez ce que vous plantez sur chaque parcelle','Choisissez comment vous comptez la récolte : <b>kg, régime, pièce, botte…</b>','Bananiers, vanille, arbres : choisissez <b>Pérenne</b>','L\'onglet <b>Production</b> montre les totaux et les ventes'] },
+  { titre:'3. Noter une récolte', nav:'accueil',
+    illus:`<div class="maquette" aria-hidden="true"><b>Noter une récolte</b>
+      <div class="m-l">Culture : Banane – Parcelle du bas</div><div class="m-l">Quantité (régimes) : 12</div>
+      <div><span class="m-c">Vendu</span><span class="m-c" style="background:#fff;border-color:#d8d2c4;color:#1c2726">Consommé</span></div>
+      <div class="m-l">Prix de vente : 6 000 F</div><div class="m-b">✓ Enregistrer</div></div>`,
+    texte:'Touchez <b>Noter une récolte</b>, choisissez la culture, tapez la quantité, dites si c\'est vendu et à quel prix, puis <b>Enregistrer</b>.' },
+  { titre:'4. Le planning', nav:'planning', illus:grandIc('check'),
+    liste:['Notez ce qu\'il faut faire : arrosage, traitement, pollinisation de la vanille…','Touchez le <b>carré</b> à gauche quand c\'est fait','Une tâche répétée revient toute seule à la bonne date'] },
+  { titre:'5. Le stock et le matériel', nav:'stock', illus:grandIc('boite'),
+    liste:['<b>Entrée</b> quand vous achetez, <b>Sortie</b> quand vous utilisez','L\'app prévient quand il faut racheter','Après un traitement, elle rappelle le délai avant de récolter','Onglet <b>Matériel</b> : pannes et entretiens'] },
+  { titre:'Les boutons à connaître', illus:grandIc('outil'),
+    liste:['<b>+ vert</b> en bas à droite : ajouter','<b>←</b> en haut d\'une fenêtre : revenir','<b>Annuler</b> apparaît après une suppression ou une erreur','<b>Engrenage</b> en haut : texte plus grand, plein soleil, mode nuit'] },
+  { titre:'Pensez à la sauvegarde', illus:grandIc('disque'), fin:true,
+    texte:'Tout reste dans le téléphone, sans internet. De temps en temps, envoyez-vous une sauvegarde par WhatsApp (Réglages). Vous pouvez commencer vide, ou essayer d\'abord avec un exemple.' }
+];
+let etape = 0;
+function intro(){ etape = 0; document.body.classList.add('tuto'); montrerEtape(); $('#intro').classList.add('on'); }
+function montrerEtape(){
+  const e = TUTO[etape];
+  $('#tutoEtape').textContent = 'Étape ' + (etape+1) + ' sur ' + TUTO.length;
+  $('#introCorps').innerHTML = `<div class="${/maquette/.test(e.illus)?'':'illus'}">${e.illus}</div><h2 id="tutoTitre">${esc(e.titre)}</h2>`
+    + (e.texte ? `<p>${e.texte}</p>` : '') + (e.liste ? `<ul>${e.liste.map(x=>`<li>${x}</li>`).join('')}</ul>` : '');
+  $('#introPoints').innerHTML = TUTO.map((_,k)=>`<i class="${k===etape?'on':''}"></i>`).join('');
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('surligne', b.dataset.v===e.nav));
+  const prec = etape ? '<button class="btn second" id="tPrec">Précédent</button>' : '';
+  $('#introBoutons').innerHTML = e.fin
+    ? `${prec}<button class="btn second" id="tEx">Essayer avec un exemple</button><button class="btn" id="tGo">Commencer</button>`
+    : `${prec}<button class="btn" id="tSuiv">Suivant</button>`;
+  if ($('#tPrec')) $('#tPrec').onclick = () => { etape--; montrerEtape(); };
+  if ($('#tSuiv')) $('#tSuiv').onclick = () => { etape++; montrerEtape(); };
+  if ($('#tGo')) $('#tGo').onclick = finIntro;
+  if ($('#tEx')) $('#tEx').onclick = () => { finIntro(); chargerExemple(); };
+  $('#intro').scrollTop = 0;
+}
+function finIntro(){
+  $('#intro').classList.remove('on'); document.body.classList.remove('tuto');
+  document.querySelectorAll('#nav button').forEach(b => b.classList.remove('surligne'));
+  D.reglages.intro = true; sauver();
+}
+$('#introPasser').onclick = finIntro;
+
+/* ---------- Données d'exemple (fictives) ---------- */
+function chargerExemple(){
+  const rien = !COLLECTIONS.some(k => D[k].length);
+  if (!rien){ toast('Il y a déjà des données : l\'exemple n\'a pas été ajouté'); return; }
+  const j = n => auj(n), id = () => uid();
+  const p1 = id(), p2 = id(), cT = id(), cB = id(), cV = id(), sE = id(), sI = id();
+  D.parcelles.push({id:p1, nom:'Parcelle du bas', surface:'1500', lieu:'côté mer', sol:'goutte-à-goutte'},
+                   {id:p2, nom:'Fa\'a\'apu de la vallée', surface:'4000', lieu:'côté montagne'});
+  D.cultures.push({id:cT, espece:'Tomate', type:TYPES_CULT[0], parcelleId:p1, unite:'kg', surface:'300', dateSemis:j(-75), dateRecolte:j(-5), dateFin:j(20), prevu:'600', statut:'En cours'},
+                  {id:cB, espece:'Banane', type:TYPES_CULT[1], parcelleId:p2, unite:'régime', poids:'15', nbPieds:'60', dateRecolte:j(4), prevu:'120', statut:'En cours'},
+                  {id:cV, espece:'Vanille', type:TYPES_CULT[1], parcelleId:p2, unite:'kg', nbPieds:'300', statut:'En cours'});
+  D.recoltes.push({id:id(), cultureId:cT, quantite:'35', date:j(-4), destination:'Vendu', prix:'14000', ou:'Bord de route'},
+                  {id:id(), cultureId:cT, quantite:'28', date:j(-1), destination:'Vendu', prix:'11200', ou:'Marché'},
+                  {id:id(), cultureId:cT, quantite:'4', date:j(-1), destination:'Perdu ou abîmé', notes:'Mouche des fruits'},
+                  {id:id(), cultureId:cB, quantite:'6', date:j(-10), destination:'Vendu', prix:'9000', ou:'Coopérative'},
+                  {id:id(), cultureId:cB, quantite:'2', date:j(-10), destination:'Consommé ou donné'});
+  D.taches.push({id:id(), titre:'Arroser les tomates', type:'Arrosage', date:j(0), repeter:'Tous les 2 jours', parcelleId:p1, cultureId:cT},
+                {id:id(), titre:'Pollinisation vanille', type:'Pollinisation vanille', date:j(0), repeter:'Chaque jour', parcelleId:p2, cultureId:cV},
+                {id:id(), titre:'Désherber la vallée', type:'Désherbage', date:j(-1), parcelleId:p2},
+                {id:id(), titre:'Livrer la coopérative', type:'Livraison', date:j(3)});
+  D.stock.push({id:sE, nom:'Engrais NPK', categorie:'Engrais', unite:'kg', quantite:'8', seuil:'10'},
+               {id:sI, nom:'Insecticide (exemple)', categorie:'Traitements', unite:'mL', quantite:'400', seuil:'100', dar:'3'},
+               {id:id(), nom:'Cagettes', categorie:'Emballages', unite:'pièce', quantite:'40', seuil:'10'});
+  D.mouvements.push({id:id(), stockId:sE, type:'entree', quantite:'25', date:j(-30), note:'achat'},
+                    {id:id(), stockId:sE, type:'sortie', quantite:'17', date:j(-12), cultureId:cT},
+                    {id:id(), stockId:sI, type:'sortie', quantite:'100', date:j(-1), cultureId:cT});
+  D.materiel.push({id:id(), nom:'Débroussailleuse', etat:'Bon état', entretien:j(3)},
+                  {id:id(), nom:'Motopompe', etat:'À surveiller'});
+  D.reglages.exemple = true;
+  sauver(); aller('accueil'); toast('Exemple chargé : ce sont des données inventées');
+}
+function effacerExemple(){
+  const avant = JSON.stringify(D); const r = D.reglages; D = VIDE(); D.reglages = r; D.reglages.exemple = false;
+  sauver(); rendre(); toast('Exemple effacé, à vous de jouer', 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); });
+}
+
+/* ---------- Démarrage ---------- */
+(async function(){
+  await charger();
+  appliquerReglages();
+  rendre();
+  if (!D.reglages.intro) intro();
+  if (NATIF && P.App){
+    try{
+      P.App.addListener('pause', () => { sauverMaintenant(); });
+      P.App.addListener('backButton', () => {
+        if ($('#toast').classList.contains('on') && $('#toastTexte').textContent==='Abandonner la saisie ?'){ $('#toast').classList.remove('on'); return retourFeuille(true); }
+        if ($('#intro').classList.contains('on')){ if (etape>0){ etape--; montrerEtape(); return; } return finIntro(); }
+        if ($('#feuille').classList.contains('on')) return retourFeuille();
+        if (vue!=='accueil'){ aller('accueil'); return; }
+        sauverMaintenant().then(() => P.App.exitApp());
+      });
+    }catch(e){}
+  }
+  if (!NATIF && 'serviceWorker' in navigator && location.protocol==='https:'){
+    try{ navigator.serviceWorker.register('sw.js'); }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>

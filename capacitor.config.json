@@ -1,0 +1,6 @@
+{
+  "appId": "pf.faaapu.app",
+  "appName": "Faʻaʻapu",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
