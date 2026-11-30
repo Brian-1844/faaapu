@@ -1,0 +1,93 @@
+name: Construire l'APK (build)
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Numéro de version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V="0.0.$GITHUB_RUN_NUMBER"; fi
+          if ! [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::Le tag doit ressembler à v0.1.0"; exit 1; fi
+          echo "VERSION=$V" >> $GITHUB_ENV
+          sed -i "s/const VERSION = '[^']*'/const VERSION = '$V'/" www/index.html
+          sed -i "s/faaapu-v[0-9.]*/faaapu-v$V/" www/sw.js
+          grep -n "const VERSION" www/index.html
+
+      - name: Installer Capacitor
+        run: |
+          npm ci
+          npx cap add android
+          npx cap sync android
+
+      - name: Icône de l'app (tiare)
+        run: |
+          cp -r resources/android/res/. android/app/src/main/res/
+          ls android/app/src/main/res/mipmap-xxxhdpi
+
+      - name: Version et permissions Android
+        run: |
+          G=android/app/build.gradle
+          # Tags : 1.2.3 -> 1002003 (toujours croissant). Builds manuels de test : numéro du lancement (plus petit, ne pas distribuer).
+          IFS=. read A B C <<< "$VERSION"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VC=$((A*1000000 + B*1000 + C)); else VC=$GITHUB_RUN_NUMBER; fi
+          grep -q "versionCode [0-9]" $G || { echo "::error::versionCode introuvable dans build.gradle"; exit 1; }
+          sed -i "s/versionCode [0-9]*/versionCode $VC/" $G
+          sed -i "s/versionName \"[^\"]*\"/versionName \"$VERSION\"/" $G
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET" />' $M || { echo "::error::Modèle AndroidManifest inattendu"; exit 1; }
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />#' $M
+          sed -i 's#<application#<application android:requestLegacyExternalStorage="true"#' $M
+          grep -n "permission\|versionCode\|Legacy" $M $G
+
+      - name: Construire
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Signer
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Secrets de signature manquants (voir README)"; exit 1; fi
+          echo "$KEYSTORE_BASE64" | base64 -d > cle.jks
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          IN=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          $BT/zipalign -p -f 4 $IN aligne.apk
+          $BT/apksigner sign --ks cle.jks --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEYSTORE_PASSWORD --out Faaapu-$VERSION.apk aligne.apk
+          $BT/apksigner verify Faaapu-$VERSION.apk
+          rm -f cle.jks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Faaapu-${{ env.VERSION }}
+          path: Faaapu-${{ env.VERSION }}.apk
+
+      - name: Publier la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Faaapu-${{ env.VERSION }}.apk
+          name: Faʻaʻapu ${{ env.VERSION }}
