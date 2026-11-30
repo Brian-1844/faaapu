@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b6e75">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Faʻaʻapu – gestion de l'exploitation</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png" type="image/png">
@@ -77,7 +78,7 @@ body.nuit .btn{color:#000}
 .coche svg{width:26px;height:26px}
 .fait .titre{text-decoration:line-through;color:var(--doux)}
 nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--carte);border-top:1px solid var(--bord);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav.bas button{flex:1;min-height:64px;border:0;background:transparent;color:var(--doux);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:max(14px,.78em);font-weight:700;cursor:pointer;padding:0 2px}
+nav.bas button{flex:1;min-width:0;min-height:64px;border:0;background:transparent;color:var(--doux);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:max(13.5px,.74em);font-weight:700;cursor:pointer;padding:0 1px;letter-spacing:-.2px}
 nav.bas button.on{color:var(--lagon)}
 nav.bas button.on svg{stroke-width:2.6}
 .fab{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;width:64px;height:64px;border-radius:20px;border:0;background:var(--vert);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -101,7 +102,7 @@ input.f:focus,select.f:focus,textarea.f:focus{outline:none;border-color:var(--la
 .choix button.on{border-color:var(--lagon);background:var(--lagon-clair);color:var(--lagon)}
 .erreur{color:var(--rouge);font-weight:700;margin-top:10px}
 .avert{background:var(--orange-clair);color:var(--orange);border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:600}
-.toast{position:fixed;left:12px;right:12px;top:calc(76px + env(safe-area-inset-top));z-index:30;background:#1c2726;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:none;align-items:center;gap:10px;max-width:600px;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;background:#1c2726;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:none;align-items:center;gap:10px;max-width:600px;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 body.nuit .toast{background:#e9f2f1;color:#000}
 .toast.on{display:flex}
 .toast span{flex:1}
@@ -155,6 +156,65 @@ body.nuit .bandeau img{filter:brightness(.8)}
 .barres-esp .l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0;font-size:.95em}
 .barres-esp .l .barre{margin:0}
 .barres-esp .l b{text-align:right;white-space:nowrap}
+.dicton{margin:-8px 4px 14px;font-style:italic;color:var(--doux);font-size:.95em;line-height:1.35}
+.salut{font-size:1.12em;font-weight:700;color:var(--lagon);margin:2px 4px 12px;line-height:1.35;text-wrap:balance}
+.plante{width:52px;height:52px;flex:none;object-fit:contain}
+.plante.mini{width:30px;height:30px}
+.plante.grande{width:96px;height:96px;display:block;margin:0 auto 4px}
+.grille-plantes{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:6px}
+.grille-plantes button{min-height:96px;border:2px solid var(--bord);background:var(--carte);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.82em;font-weight:600;cursor:pointer;padding:4px}
+.grille-plantes button img{width:54px;height:54px}
+.grille-plantes button.on{border-color:var(--lagon);background:var(--lagon-clair)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.photos button{aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--lagon-clair);cursor:pointer;position:relative}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.72em;padding:2px 4px}
+.photo-grande{width:100%;border-radius:12px;display:block;background:#000}
+a.btn{text-decoration:none}
+.puces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 12px}
+.puces button{min-height:48px;padding:6px 4px;border-radius:999px;border:2px solid var(--bord);background:var(--carte);font-weight:700;color:var(--doux);cursor:pointer;scroll-snap-align:center}
+.puces button.on{background:var(--lagon);border-color:var(--lagon);color:#fff}
+body.nuit .puces button.on{color:#000}
+.mois2{display:flex;align-items:flex-end;gap:4px;height:130px}
+.mois2>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.mois2 .b2{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px}
+.mois2 i{display:block;width:45%;border-radius:3px 3px 0 0;min-height:0}
+.mois2 span:last-child{font-size:.85em;color:var(--doux)}
+i.rec{background:var(--vert)} i.dep{background:var(--orange)}
+.legende{display:flex;gap:14px;font-size:.88em;color:var(--doux);margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table.tab{width:100%;border-collapse:collapse;font-size:.88em}
+table.tab th,table.tab td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--bord);white-space:nowrap}
+table.tab th{font-size:.85em;color:var(--doux);white-space:normal;vertical-align:bottom}
+table.tab td:first-child,table.tab th:first-child{text-align:left}
+table.tab tfoot td{font-weight:800;border-bottom:0}
+table.tab td.ok{color:var(--vert);font-weight:700} table.tab td.ko{color:var(--rouge);font-weight:700}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.deux>div{min-width:0}
+.deux input.f{min-width:0;padding:8px}
+.ligne-doc{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:8px;margin-bottom:8px}
+.ld-bas{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:6px;margin-top:6px}
+.mini-l{display:block;font-size:.85em;font-weight:700;color:var(--doux)}
+.mini-l .f{margin-top:2px;color:var(--texte);font-weight:400;font-size:1.15em}
+.ld-pied{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.sous-total{font-weight:800;color:var(--lagon)}
+.btn-lien{border:0;background:none;color:var(--rouge);font-weight:700;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline;font-size:.92em}
+.avert .btn-lien{color:inherit}
+.dialogue{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.dialogue.on{display:flex}
+.dialogue .boite{background:var(--sable);color:var(--texte);border-radius:18px;padding:18px;max-width:440px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dialogue p{margin:0 0 6px;font-size:1.08em;font-weight:600}
+@media (max-width:375px){nav.bas button{font-size:12.5px} nav.bas svg.i{width:24px;height:24px}}
+.ld-bas .f{min-width:0;padding:8px}
+.apercu{background:#fff;color:#1c2726;border:1px solid var(--bord);border-radius:12px;padding:14px;font-size:.88em;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.apercu .doux{color:#46534f}
+.ap-tete{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #0b6e75;padding-bottom:8px;margin-bottom:8px}
+.ap-tete>div:last-child b{color:#0b6e75;font-size:1.2em}
+.ap-client{margin-bottom:8px}
+.ap-tab th{background:#0b6e75;color:#fff !important}
+.ap-tab td{white-space:normal !important}
+.ap-tot{text-align:right;margin:8px 0}
 .mois{display:flex;align-items:flex-end;gap:4px;height:120px}
 .mois div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .mois i{width:100%;background:var(--vert);border-radius:4px 4px 0 0}
@@ -182,6 +242,7 @@ body.nuit .bandeau img{filter:brightness(.8)}
   <button data-v="cultures"><svg class="i" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2-6-7-6 0 4 2 7 7 6z"/></svg>Cultures</button>
   <button data-v="planning"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Planning</button>
   <button data-v="stock"><svg class="i" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Stock</button>
+  <button data-v="gestion"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="14.5" r="1.6"/></svg>Gestion</button>
 </nav>
 
 <div class="voile" id="voile"></div>
@@ -193,6 +254,7 @@ body.nuit .bandeau img{filter:brightness(.8)}
   <div id="feuilleCorps"></div>
 </div>
 
+<div class="dialogue" id="dialogue" role="alertdialog" aria-modal="true" aria-labelledby="dlgTexte"><div class="boite"><p id="dlgTexte"></p><div class="btns" style="flex-direction:column"><button class="btn danger" id="dlgOui"></button><button class="btn" id="dlgNon"></button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTexte"></span><button id="toastAction">Annuler</button></div>
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="tutoTitre">
@@ -203,6 +265,8 @@ body.nuit .bandeau img{filter:brightness(.8)}
 </div>
 
 <input type="file" id="fichierImport" accept="*/*" hidden>
+<input type="file" id="photoCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="photoGal" accept="image/*" multiple hidden>
 
 <script>
 'use strict';
@@ -220,32 +284,43 @@ const IC = {
   boite:'<svg class="i" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
   outil:'<svg class="i" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2z"/></svg>',
   panier:'<svg class="i" viewBox="0 0 24 24"><path d="M4 10h16l-2 10H6z"/><path d="M9 10l3-6 3 6"/></svg>',
+  billet:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="14.5" r="1.6"/></svg>',
+  doc:'<svg class="i" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/></svg>',
   disque:'<svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>',
   soleil:'<svg class="i grand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
 };
 
 /* ---------- Données ---------- */
-const COLLECTIONS = ['parcelles','cultures','recoltes','taches','stock','mouvements','materiel'];
-const VIDE = () => ({ parcelles:[], cultures:[], recoltes:[], taches:[], stock:[], mouvements:[], materiel:[], maj:0,
-  reglages:{ grand:false, nuit:false, soleil:false, intro:false, exemple:false, sauvegarde:'' } });
+const COLLECTIONS = ['parcelles','cultures','recoltes','taches','stock','mouvements','materiel','photos','tiers','documents','charges','previsions'];
+const VIDE = () => ({ parcelles:[], cultures:[], recoltes:[], taches:[], stock:[], mouvements:[], materiel:[], photos:[], tiers:[], documents:[], charges:[], previsions:[], entreprise:{}, maj:0,
+  reglages:{ grand:false, nuit:false, soleil:false, intro:false, exemple:false, avecPhotos:true, blagues:true, sauvegarde:'', prenom:'Hiro', compteurs:{} } });
 let D = VIDE();
 
 const idb = {
   db:null,
   ouvrir(){ return new Promise((ok,ko)=>{ try{
-    const r = indexedDB.open('faaapu',1);
-    r.onupgradeneeded = () => r.result.createObjectStore('kv');
-    r.onsuccess = () => { this.db = r.result; ok(); };
+    const r = indexedDB.open('faaapu',2);
+    r.onupgradeneeded = () => { const db = r.result;
+      if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+      if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos'); };
+    r.onblocked = () => ko(new Error('bloque'));
+    r.onsuccess = () => { this.db = r.result; this.db.onversionchange = () => { try{ this.db.close(); }catch(e){} }; ok(); };
     r.onerror = () => ko(r.error);
   }catch(e){ ko(e); } }); },
-  lire(k){ return new Promise(ok=>{ try{
-    const r = this.db.transaction('kv').objectStore('kv').get(k);
+  lire(k, st='kv'){ return new Promise(ok=>{ try{
+    const r = this.db.transaction(st).objectStore(st).get(k);
     r.onsuccess = () => ok(r.result); r.onerror = () => ok(null);
   }catch(e){ ok(null); } }); },
-  ecrire(k,v){ return new Promise(ok=>{ try{
-    const t = this.db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k);
-    t.oncomplete = () => ok(true); t.onerror = () => ok(false);
-  }catch(e){ ok(false); } }); }
+  ecrire(k,v,st='kv'){ return new Promise(ok=>{ try{
+    const t = this.db.transaction(st,'readwrite'); t.objectStore(st).put(v,k);
+    t.oncomplete = () => ok(true); t.onerror = () => ok(false); t.onabort = () => ok(false);
+  }catch(e){ ok(false); } }); },
+  effacer(k, st){ return new Promise(ok=>{ try{
+    const t = this.db.transaction(st,'readwrite'); t.objectStore(st).delete(k); t.oncomplete = () => ok(true); t.onerror = () => ok(false);
+  }catch(e){ ok(false); } }); },
+  cles(st){ return new Promise(ok=>{ try{
+    const r = this.db.transaction(st).objectStore(st).getAllKeys(); r.onsuccess = () => ok(r.result||[]); r.onerror = () => ok([]);
+  }catch(e){ ok([]); } }); }
 };
 let minuterie = null, aEcrire = false;
 function sauver(){ D.maj = Date.now(); aEcrire = true; clearTimeout(minuterie); minuterie = setTimeout(sauverMaintenant, 120); }
@@ -261,11 +336,12 @@ window.addEventListener('pagehide', sauverMaintenant);
 
 async function charger(){
   const copies = [];
-  try{ await idb.ouvrir(); const a = await idb.lire('etat'); if (a) copies.push(a); }catch(e){}
+  try{ await Promise.race([idb.ouvrir(), new Promise((_,ko)=>setTimeout(()=>ko(new Error('delai')), 4000))]); const a = await idb.lire('etat'); if (a) copies.push(a); }catch(e){ idb.db = idb.db || null; }
   try{ const b = localStorage.getItem('faaapu-etat'); if (b) copies.push(b); }catch(e){}
   let best = null;
   for (const j of copies){ try{ const o = JSON.parse(j); if (!best || (o.maj||0) > (best.maj||0)) best = o; }catch(e){} }
   D = best ? normaliser(best) : VIDE();
+  return !!best;
 }
 const ID_OK = /^[a-z0-9]{1,24}$/;
 function normaliser(o){
@@ -273,14 +349,25 @@ function normaliser(o){
   for (const k of COLLECTIONS){
     v[k] = (Array.isArray(o[k]) ? o[k] : []).filter(x => x && typeof x==='object' && !Array.isArray(x)).map(x => {
       const y = {};
-      for (const [cle,val] of Object.entries(x)) if (/^[a-zA-Z]{1,30}$/.test(cle) && (typeof val==='string'||typeof val==='boolean'||typeof val==='number')) y[cle] = val;
+      for (const [cle,val] of Object.entries(x)) if (/^[a-zA-Z]{1,30}$/.test(cle) && (typeof val==='string'||typeof val==='boolean'||typeof val==='number')) y[cle] = typeof val==='string' ? val.slice(0,2000) : val;
+      if (k==='documents') y.lignes = (Array.isArray(x.lignes) ? x.lignes : []).slice(0,60).filter(l=>l && typeof l==='object').map(l => ({
+        designation:String(l.designation||'').slice(0,200), quantite:String(l.quantite||'').slice(0,30), unite:String(l.unite||'').slice(0,20), prixU:String(l.prixU||'').slice(0,30) }));
+      if (k==='documents'){
+        for (const cle of ['vendeur','acheteur']) if (x[cle] && typeof x[cle]==='object' && !Array.isArray(x[cle])){ y[cle] = {}; for (const [a,b] of Object.entries(x[cle])) if (/^[a-zA-Z]{1,30}$/.test(a) && typeof b==='string') y[cle][a] = b.slice(0,600); }
+        if (Array.isArray(x.paiements)) y.paiements = x.paiements.slice(0,100).filter(q=>q && typeof q==='object').map(q=>({date:String(q.date||'').slice(0,10), montant:String(q.montant||'').slice(0,20), mode:String(q.mode||'').slice(0,40)}));
+      }
       if (!ID_OK.test(String(y.id||''))) y.id = uid();
-      for (const ref of ['parcelleId','cultureId','stockId','suiteId']) if (y[ref]!=null && !ID_OK.test(String(y[ref]))) y[ref] = '';
+      for (const ref of ['parcelleId','cultureId','stockId','suiteId','refId','tiersId','fournisseurId','docOrigine','mouvementId']) if (y[ref]!=null && !ID_OK.test(String(y[ref]))) y[ref] = '';
       return y;
     });
   }
+  v.photos = v.photos.filter(x => (x.col==='parcelles' || x.col==='cultures') && x.refId);
+  v.documents = v.documents.filter(x => x.type==='devis' || x.type==='facture' || x.type==='avoir');
+  const ent = (o.entreprise && typeof o.entreprise==='object') ? o.entreprise : {};
+  for (const [cle,val] of Object.entries(ent)) if (/^[a-zA-Z]{1,30}$/.test(cle) && typeof val==='string') v.entreprise[cle] = val.slice(0,600);
   const r = (o.reglages && typeof o.reglages==='object') ? o.reglages : {};
   for (const k of Object.keys(v.reglages)) if (r[k]!=null && typeof r[k]===typeof v.reglages[k]) v.reglages[k] = r[k];
+  v.reglages.compteurs = Object.fromEntries(Object.entries(v.reglages.compteurs && typeof v.reglages.compteurs==='object' ? v.reglages.compteurs : {}).filter(([a,b])=>/^[FDA]-\d{4}-$/.test(a) && Number.isInteger(b) && b>=0));
   v.maj = Number(o.maj)||0;
   return v;
 }
@@ -335,6 +422,19 @@ function rendement(c){
   return kg ? fmt(kg/s, 2) + ' kg/m² (' + fmt(kg/s*10, 1) + ' t/ha)' : '';
 }
 
+/* ---------- Images des plantes (Blender) ---------- */
+const IMG_PLANTE = { 'Ananas':'ananas','Aubergine':'aubergine','Banane':'banane','Banane plantain':'banane',
+  'Chou':'chou','Chou chinois':'chou','Citron vert':'citron','Coco / coprah':'coco','Concombre':'concombre','Gingembre':'gingembre',
+  'Giraumon':'giraumon','Laitue':'laitue','Mangue':'mangue','Manioc':'manioc','Papaye':'papaye','Pastèque':'pasteque',
+  'Patate douce':'patate','Piment':'piment','Pomelo (pamplemousse)':'pomelo','Taro':'taro','Feuilles de taro (fāfā)':'taro',
+  'Tomate':'tomate','ʻUru (fruit à pain)':'uru','Vanille':'vanille' };
+const GRILLE = ['Tomate','Banane','Vanille','ʻUru (fruit à pain)','Taro','Ananas','Papaye','Coco / coprah','Citron vert','Pomelo (pamplemousse)','Mangue','Pastèque','Concombre','Laitue','Chou','Piment','Aubergine','Giraumon','Patate douce','Manioc','Gingembre'];
+function imgPlante(c, cls){
+  const f = c && IMG_PLANTE[c.espece||c];
+  if (f) return `<img class="plante ${cls||''}" src="img/plantes/${f}.webp" alt="" width="160" height="160">`;
+  return `<span class="plante ${cls||''}" style="display:flex;align-items:center;justify-content:center;color:var(--vert)" aria-hidden="true">${IC.plante}</span>`;
+}
+
 /* ---------- Listes ---------- */
 const ESPECES = ['Ananas','Aubergine','Avocat','Banane','Banane feʻi','Banane plantain','Basilic','Cacao','Café','Chou','Chou chinois','Citron vert','Coco / coprah','Concombre','Coriandre','Corossol','Courgette','Curcuma','Feuilles de taro (fāfā)','Fruit de la passion','Gingembre','Giraumon','Gombo','Haricot','Haricot long','Igname','Laitue','Maïs','Mandarine','Mangue','Manioc','Melon','Noni','Oignon vert','Orange','Papaye','Pastèque','Patate douce','Persil','Piment','Poivron','Pomelo (pamplemousse)','Ramboutan','Taro','Tiare (fleurs)','Tomate','ʻUru (fruit à pain)','Vanille'];
 const UNITE_DEFAUT = { 'Banane':'régime','Banane feʻi':'régime','Banane plantain':'régime',
@@ -342,7 +442,7 @@ const UNITE_DEFAUT = { 'Banane':'régime','Banane feʻi':'régime','Banane plant
   'Laitue':'pied','Chou':'pied','Chou chinois':'pied',
   'Basilic':'botte','Persil':'botte','Coriandre':'botte','Oignon vert':'botte','Feuilles de taro (fāfā)':'paquet' };
 const PERENNES = ['Ananas','Avocat','Banane','Banane feʻi','Banane plantain','Cacao','Café','Citron vert','Coco / coprah','Corossol','Fruit de la passion','Mandarine','Mangue','Noni','Orange','Papaye','Pomelo (pamplemousse)','Ramboutan','Tiare (fleurs)','ʻUru (fruit à pain)','Vanille'];
-const UNITES_REC = ['kg','régime','pièce','pied','botte','paquet','sac','caisse'];
+const UNITES_REC = ['kg','régime','pièce','pied','tas','botte','paquet','douzaine','cent','sac','caisse'];
 const TYPES_CULT = ['Annuelle (légumes, maraîchage)','Pérenne (arbres, bananiers, vanille…)'];
 
 /* ---------- Schémas des formulaires ---------- */
@@ -372,9 +472,9 @@ const SCHEMAS = {
     {k:'cultureId', l:'Culture', t:'select', src:'cultures', req:1},
     {k:'quantite', l:'Quantité récoltée', t:'num', req:1},
     {k:'date', l:'Date', t:'date', req:1, def:()=>auj()},
-    {k:'destination', l:'Que devient cette récolte ?', t:'boutons', opts:['Vendu','Consommé ou donné','Transformé','Perdu ou abîmé'], def:'Vendu'},
-    {k:'prix', l:'Prix de vente total (F CFP)', t:'num', ph:'ex. 3000'},
-    {k:'ou', l:'Vendu où ?', t:'select', opts:['','Bord de route','Marché','Coopérative','Restaurant ou pension','Particulier','Autre']},
+    {k:'destination', l:'Que devient cette récolte ?', t:'boutons', opts:['Vendu','Consommé ou donné','Échangé','Transformé','Perdu ou abîmé'], def:'Vendu'},
+    {k:'prix', l:'Prix de vente total (F CFP)', t:'num', ph:'ex. 3000', aide:'Si vous faites une facture pour cette vente, laissez vide ici : sinon elle compte deux fois.'},
+    {k:'ou', l:'Vendu où ?', t:'select', opts:['','Bord de route','Marché','Coopérative','Restaurant ou pension','Roulotte ou snack','Bateaux et voiliers','Particulier','Autre']},
     {k:'notes', l:'Notes', t:'area'} ]},
   taches:{ nouv:'Nouvelle tâche', modif:'Modifier la tâche', ok:'Tâche enregistrée', champs:[
     {k:'titre', l:'Que faut-il faire ?', t:'text', req:1, ph:'ex. Arroser les tomates'},
@@ -419,7 +519,7 @@ function formulaire(col, obj, pre, apres){
       h += `<input type="hidden" id="c_${c.k}" value="${esc(val)}"><div class="choix" data-pour="${c.k}">${c.opts.map(o=>`<button type="button" class="${o===val?'on':''}" data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
     } else if (c.t==='select'){
       const opts = c.opts ? c.opts.map(o=>[o, o||'—']) : [['','— Aucune —']].concat(
-        D[c.src].filter(x=> c.src!=='cultures' || x.statut!=='Terminée' || x.id===val)
+        D[c.src].filter(x=> (!c.filtre || c.filtre(x) || x.id===val) && (c.src!=='cultures' || x.statut!=='Terminée' || x.id===val))
           .map(x=>[x.id, c.src==='cultures' ? nomCulture(x)+(x.parcelleId?' – '+nomParcelle(x.parcelleId):'') : x.nom]));
       h += `<select class="f" id="c_${c.k}">${opts.map(([a,b])=>`<option value="${esc(a)}"${a===val?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
     } else {
@@ -462,7 +562,7 @@ function formulaire(col, obj, pre, apres){
     else { cible = Object.assign(obj, res); }
     sale = false; sauver(); rendre();
     if (pile.length) retourFeuille(true); else fermerFeuille();
-    toast(col==='recoltes' ? `Récolte de ${fmtU(nombre(cible.quantite), uniteDe(trouve('cultures',cible.cultureId)))} enregistrée` : S.ok);
+    toast(col==='recoltes' ? `Récolte de ${fmtU(nombre(cible.quantite), uniteDe(trouve('cultures',cible.cultureId)))} enregistrée` + (nouveau ? blague('recolte') : '') : S.ok);
     if (apres) apres(cible);
   };
   function erreur(t){ $('#erreur').textContent = t; return false; }
@@ -471,6 +571,15 @@ function montrer(k, oui){ const b = document.querySelector(`[data-bloc="${k}"]`)
 const PREP = {
   cultures(nouveau){
     const esp = $('#c_espece'), typ = $('#c_type'), uni = $('#c_unite');
+    const g = document.createElement('div'); g.className = 'grille-plantes'; g.setAttribute('role','group'); g.setAttribute('aria-label','Choisir une plante');
+    g.innerHTML = GRILLE.map(e=>`<button type="button" data-esp="${esc(e)}" class="${esp.value===e?'on':''}">${imgPlante(e)}<span>${esc(e.replace(/ \(.*\)/,''))}</span></button>`).join('')
+      + `<button type="button" data-esp=""><span class="plante" style="display:flex;align-items:center;justify-content:center;font-size:1.6em">…</span><span>Autre</span></button>`;
+    document.querySelector('label[for=c_espece]').after(g);
+    g.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
+      if (b.dataset.esp){ esp.value = b.dataset.esp; esp.dispatchEvent(new Event('input')); sale = true; }
+      else { esp.value = ''; esp.focus(); } };
+    esp.placeholder = 'ou tapez le nom ici';
     let touche = {type:!nouveau, unite:!nouveau};
     typ.addEventListener('change', () => { touche.type = true; maj(); });
     uni.addEventListener('change', () => { touche.unite = true; maj(); });
@@ -538,6 +647,8 @@ function supprimer(col, id, libelle, confirme){
   if (col==='parcelles'){ D.cultures.forEach(c=>{ if(c.parcelleId===id) c.parcelleId=''; }); D.taches.forEach(t=>{ if(t.parcelleId===id) t.parcelleId=''; }); }
   if (col==='cultures'){ D.recoltes = D.recoltes.filter(r=>r.cultureId!==id); D.taches.forEach(t=>{ if(t.cultureId===id) t.cultureId=''; }); D.mouvements.forEach(m=>{ if(m.cultureId===id) m.cultureId=''; }); }
   if (col==='stock'){ D.mouvements = D.mouvements.filter(m=>m.stockId!==id); }
+  if (col==='tiers'){ D.documents.forEach(d=>{ if(d.tiersId===id) d.tiersId=''; }); D.charges.forEach(c=>{ if(c.fournisseurId===id) c.fournisseurId=''; }); }
+  if (col==='parcelles' || col==='cultures'){ D.photos = D.photos.filter(ph=>!(ph.col===col && ph.refId===id)); }
   sauver(); fermerFeuille(); rendre();
   toast((libelle||'Élément') + ' supprimé', 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); toast('Suppression annulée'); });
 }
@@ -557,7 +668,7 @@ function ouvrirFeuille(titre, html, refaire){
 }
 function fermerFeuille(){ pile = []; courant = null; sale = false; const fe = $('#feuille'); fe.classList.remove('on'); fe.inert = true; $('#voile').classList.remove('on'); }
 function retourFeuille(force){
-  if (sale && !force){ toast('Abandonner la saisie ?', 'Abandonner', () => retourFeuille(true)); return; }
+  if (sale && !force){ confirmer('Abandonner la saisie ? Ce que vous avez tapé sera perdu.', 'Abandonner', () => retourFeuille(true), 'Continuer la saisie'); return; }
   const prec = pile.pop();
   if (prec){ courant = null; const reste = pile; prec.f(); pile = reste; return; }
   fermerFeuille();
@@ -565,6 +676,12 @@ function retourFeuille(force){
 $('#fermerFeuille').onclick = () => retourFeuille();
 $('#voile').onclick = () => retourFeuille();
 
+function confirmer(texte, oui, fn, non){
+  $('#dlgTexte').textContent = texte; $('#dlgOui').textContent = oui; $('#dlgNon').textContent = non || 'Non, revenir';
+  const fermer = () => $('#dialogue').classList.remove('on');
+  $('#dlgOui').onclick = () => { fermer(); fn(); }; $('#dlgNon').onclick = fermer;
+  $('#dialogue').classList.add('on'); setTimeout(()=>{ try{ $('#dlgNon').focus(); }catch(e){} }, 50);
+}
 let minToast = null;
 function toast(texte, action, fn){
   $('#toastTexte').textContent = texte;
@@ -577,14 +694,15 @@ function toast(texte, action, fn){
 
 /* ---------- Navigation ---------- */
 let vue = 'accueil';
-const sousOnglet = { cultures:'en', planning:'avenir', stock:'stock' };
+const sousOnglet = { cultures:'en', planning:'avenir', stock:'stock', gestion:'resume' };
 function aller(v, o){ vue = v; if (o) Object.assign(sousOnglet, o); rendre(); window.scrollTo(0,0); }
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => aller(b.dataset.v));
 $('#fab').onclick = () => {
   if (vue==='accueil') choixAjout();
   else if (vue==='parcelles') formulaire('parcelles');
-  else if (vue==='cultures') formulaire('cultures');
+  else if (vue==='cultures') ajouter('cultures');
   else if (vue==='planning') formulaire('taches');
+  else if (vue==='gestion') fabGestion();
   else formulaire(sousOnglet.stock==='stock'?'stock':'materiel');
 };
 function choixAjout(){
@@ -611,12 +729,12 @@ function ajouter(col, pre){
   formulaire(col, null, pre);
 }
 
-const TITRES = { accueil:'Faʻaʻapu', parcelles:'Parcelles', cultures:'Cultures et récoltes', planning:'Planning', stock:'Stock et matériel' };
+const TITRES = { accueil:'Faʻaʻapu', parcelles:'Parcelles', cultures:'Cultures et récoltes', planning:'Planning', stock:'Stock et matériel', gestion:'Gestion' };
 function rendre(){
   document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('on', b.dataset.v===vue); b.setAttribute('aria-current', b.dataset.v===vue?'page':'false'); });
   $('#titreTexte').textContent = TITRES[vue];
   $('#sousTitre').textContent = vue==='accueil' ? dateFr(auj()) : '';
-  ({accueil:vAccueil, parcelles:vParcelles, cultures:vCultures, planning:vPlanning, stock:vStock})[vue]();
+  ({accueil:vAccueil, parcelles:vParcelles, cultures:vCultures, planning:vPlanning, stock:vStock, gestion:vGestion})[vue]();
   accessibles($('#vue'));
 }
 function accessibles(racine){
@@ -636,6 +754,48 @@ function onglets(cle, choix){
 }
 function lier(sel, fn, racine){ (racine||document).querySelectorAll(sel).forEach(el => el.onclick = e => fn(el.dataset.id, e, el)); }
 
+/* ---------- Petit mot du jour ---------- */
+const PHRASES = [
+  n => `Ia ora na ${n}, qui murmure à l'oreille des plantes.`,
+  n => `${n}, les tomates ont demandé de tes nouvelles.`,
+  n => `Bonjour ${n} ! Les bananiers ne vont pas se récolter tout seuls.`,
+  n => `Ia ora na ${n}, la star du faʻaʻapu est arrivée.`,
+  n => `${n}, même la vanille dit que tu as la main verte.`,
+  n => `La pluie arrose, le soleil chauffe, ${n} fait tout le reste.`,
+  n => `Ia ora na ${n} ! Les taros t'ont gardé une place à l'ombre.`,
+  n => `${n}, les fleurs de tiare te disent bonjour.`,
+  n => `${n}, les cocotiers te saluent ce matin.`,
+  n => `Bonjour ${n} ! Les ʻuru t'envoient un sourire.`,
+  n => `${n}, chef d'orchestre des légumes du fenua.`,
+  n => `Ia ora na ${n}. Les papayes mûrissent plus vite quand tu passes.`
+];
+const DICTONS = [
+  'Petit à petit, l\'oiseau fait son nid.',
+  'Après la pluie, le beau temps.',
+  'Chaque chose en son temps.',
+  'Qui sème avec soin récolte avec joie.',
+  'Le meilleur engrais, c\'est le pas du jardinier.',
+  'On ne tire pas sur une plante pour la faire pousser.',
+  'Les petits ruisseaux font les grandes rivières.',
+  'Le meilleur moment pour planter un arbre, c\'était il y a vingt ans. Le deuxième meilleur moment, c\'est maintenant.',
+  'La patience est amère, mais son fruit est doux.',
+  'Qui veut aller loin ménage sa monture.',
+  'On reconnaît l\'arbre à ses fruits.',
+  'Rome ne s\'est pas faite en un jour, ni un faʻaʻapu.',
+  'Planter un arbre, c\'est croire en demain.',
+  'Une graine à la fois, et le champ se remplit.'
+];
+function dictonDuJour(){
+  const d = new Date(), jour = Math.floor((d - new Date(d.getFullYear(),0,0)) / 864e5);
+  return DICTONS[(jour * 7 + 3) % DICTONS.length];
+}
+function motDuJour(){
+  const n = (D.reglages.prenom||'').trim();
+  if (!n) return 'Ia ora na ! Belle journée au faʻaʻapu.';
+  const d = new Date(), jour = Math.floor((d - new Date(d.getFullYear(),0,0)) / 864e5);
+  return PHRASES[(jour + d.getFullYear()) % PHRASES.length](n);
+}
+
 /* ---------- Accueil ---------- */
 const BANDEAU = `<div class="bandeau"><img src="img/accueil.webp" alt="Île haute, lagon, motu et fa'a'apu" width="1200" height="400"></div>`;
 function vAccueil(){
@@ -645,11 +805,11 @@ function vAccueil(){
   const mat = D.materiel.filter(m=>m.etat==='En panne' || (m.entretien && m.entretien<=dans7));
   const proches = D.cultures.filter(c=>c.statut!=='Terminée' && c.dateRecolte && c.dateRecolte<=dans14 && !(c.dateFin && c.dateFin<a)).sort((x,y)=>x.dateRecolte.localeCompare(y.dateRecolte));
   const recMois = D.recoltes.filter(r=>(r.date||'').startsWith(mois));
-  const ventes = recMois.reduce((s,r)=>s+(nombre(r.prix)||0),0);
+  const ventes = encaisse(mois);
   const enCours = D.cultures.filter(c=>c.statut!=='Terminée').length;
   const rien = !D.parcelles.length && !D.cultures.length && !D.taches.length && !D.stock.length && !D.materiel.length;
 
-  let h = BANDEAU;
+  let h = BANDEAU + `<p class="salut">${esc(motDuJour())}</p>` + (D.reglages.blagues === false ? '' : `<p class="dicton">« ${esc(dictonDuJour())} »</p>`);
   if (rien){
     h += `<div class="carte"><div class="titre">Pour commencer</div>
       <p style="margin:6px 0 0">1. Ajoutez vos parcelles.<br>2. Ajoutez ce que vous cultivez dessus.<br>3. Notez vos tâches et vos récoltes au fil des jours.</p>
@@ -660,7 +820,7 @@ function vAccueil(){
   if (D.reglages.exemple) h += `<div class="carte" style="border:2px dashed var(--orange)"><div class="titre">Vous regardez un exemple</div><div class="doux">Ces données sont inventées pour découvrir l'app. Quand vous êtes prêt, effacez-les pour commencer avec les vôtres.</div><div class="btns"><button class="btn second" id="vEx">Effacer l'exemple et commencer</button></div></div>`;
   h += `<div class="btns" style="margin-top:0"><button class="btn vert" id="vRec">${IC.panier} Noter une récolte</button><button class="btn second" id="vTac">${IC.cal} Nouvelle tâche</button></div>
     <div class="stats">
-      <button class="stat" id="sV"><b>${xpf(ventes)}</b><span>vendus ce mois</span></button>
+      <button class="stat" id="sV"><b>${xpf(ventes)}</b><span>encaissés ce mois</span></button>
       <button class="stat" id="sC"><b>${enCours}</b><span>${enCours>1?'cultures en cours':'culture en cours'}</span></button>
       <button class="stat" id="sT"><b>${aFaire.length}</b><span>${aFaire.length>1?'tâches à faire':'tâche à faire'}</span></button></div>`;
 
@@ -669,13 +829,18 @@ function vAccueil(){
     h += `<div class="carte ligne"><div class="grow"><div class="titre">Pensez à sauvegarder</div><div class="doux">${derniere?'Dernière sauvegarde le '+dateFr(derniere,1):'Aucune sauvegarde pour l\'instant'}. Si le téléphone se casse, les données sont perdues.</div></div></div>
       <div class="btns" style="margin:-4px 0 10px"><button class="btn second" id="vSav">${IC.disque} Faire une sauvegarde</button></div>`;
   }
+  const imp = facturesImpayees();
+  if (imp.length){
+    const ret = imp.filter(f=>f.echeance && f.echeance<a);
+    h += `<div class="carte clic ligne" id="vFac"><div class="grow"><div class="titre">${esc(pl(imp.length,'facture'))} à encaisser</div><div class="doux">${xpf(imp.reduce((s2,f)=>s2+totauxDoc(f).ttc,0))}${ret.length?` · <span style="color:var(--rouge);font-weight:700">${ret.length} en retard</span>`:''}</div></div><span class="pastille ${ret.length?'rouge':'orange'}">Voir</span></div>`;
+  }
   h += `<h2>À faire aujourd'hui</h2>`;
-  if (!aFaire.length) h += `<div class="carte doux">Rien en attente.</div>`;
+  if (!aFaire.length) h += `<div class="carte doux">Rien en attente. Pause café autorisée.</div>`;
   else h += aFaire.slice(0,8).map(carteTache).join('') + (aFaire.length>8?`<div class="doux">… et ${aFaire.length-8} autres dans le planning</div>`:'');
 
   if (stockBas.length) h += `<h2>Stock bas</h2>` + stockBas.map(s=>`<div class="carte clic ligne" data-id="${s.id}" data-k="stock"><div class="grow"><div class="titre">${esc(s.nom)}</div><div class="doux">Il reste ${esc(fmtU(nombre(s.quantite)||0, s.unite))}</div></div><span class="pastille rouge">À racheter</span></div>`).join('');
   if (mat.length) h += `<h2>Matériel</h2>` + mat.map(m=>`<div class="carte clic ligne" data-id="${m.id}" data-k="materiel"><div class="grow"><div class="titre">${esc(m.nom)}</div><div class="doux">${m.etat==='En panne'?'En panne':'Entretien prévu le '+dateFr(m.entretien,1)}</div></div><span class="pastille ${m.etat==='En panne'?'rouge':'orange'}">${m.etat==='En panne'?'En panne':'Entretien'}</span></div>`).join('');
-  if (proches.length) h += `<h2>Récoltes prévues bientôt</h2>` + proches.map(c=>`<div class="carte clic ligne" data-id="${c.id}" data-k="cultures"><div class="grow"><div class="titre">${esc(nomCulture(c))}</div><div class="doux">${esc(nomParcelle(c.parcelleId)||'Sans parcelle')}</div></div>${c.dateRecolte>=a ? `<span class="pastille vert">${dateFr(c.dateRecolte,1)}</span>` : c.dateFin ? '<span class="pastille vert">En récolte</span>' : '<span class="pastille orange">Date passée</span>'}</div>`).join('');
+  if (proches.length) h += `<h2>Récoltes prévues bientôt</h2>` + proches.map(c=>`<div class="carte clic ligne" data-id="${c.id}" data-k="cultures">${imgPlante(c,'mini')}<div class="grow"><div class="titre">${esc(nomCulture(c))}</div><div class="doux">${esc(nomParcelle(c.parcelleId)||'Sans parcelle')}</div></div>${c.dateRecolte>=a ? `<span class="pastille vert">${dateFr(c.dateRecolte,1)}</span>` : c.dateFin ? '<span class="pastille vert">En récolte</span>' : '<span class="pastille orange">Date passée</span>'}</div>`).join('');
 
   $('#vue').innerHTML = h;
   $('#vRec').onclick = () => ajouter('recoltes');
@@ -685,6 +850,7 @@ function vAccueil(){
   $('#sT').onclick = () => aller('planning', {planning:'avenir'});
   if ($('#vSav')) $('#vSav').onclick = reglages;
   if ($('#vEx')) $('#vEx').onclick = effacerExemple;
+  if ($('#vFac')) $('#vFac').onclick = () => aller('gestion', {gestion:'factures'});
   lierTaches();
   lier('[data-k="stock"]', id=>ficheStock(id));
   lier('[data-k="materiel"]', id=>ficheMateriel(id));
@@ -718,8 +884,9 @@ function ficheParcelle(id){
     <div><b>Récolté en ${an} :</b> ${esc(fmtTotaux(totaux(recs)))}</div>
     ${p.notes?`<div class="doux" style="margin-top:6px;white-space:pre-wrap">${esc(p.notes)}</div>`:''}</div>
     <h2>Cultures sur cette parcelle</h2>
-    ${cs.length ? cs.map(c=>`<div class="carte clic ligne" data-c="${c.id}"><div class="grow"><div class="titre">${esc(nomCulture(c))}</div><div class="doux">${c.dateSemis?'Planté le '+dateFr(c.dateSemis,1)+' · ':''}${esc(fmtU(totalC(c.id), uniteDe(c)))}</div></div><span class="pastille ${c.statut==='Terminée'?'':'vert'}">${esc(c.statut)}</span></div>`).join('') : '<div class="doux">Aucune culture.</div>'}
+    ${cs.length ? cs.map(c=>`<div class="carte clic ligne" data-c="${c.id}">${imgPlante(c,'mini')}<div class="grow"><div class="titre">${esc(nomCulture(c))}</div><div class="doux">${c.dateSemis?'Planté le '+dateFr(c.dateSemis,1)+' · ':''}${esc(fmtU(totalC(c.id), uniteDe(c)))}</div></div><span class="pastille ${c.statut==='Terminée'?'':'vert'}">${esc(c.statut)}</span></div>`).join('') : '<div class="doux">Aucune culture.</div>'}
     <div class="btns"><button class="btn" id="fpC">${IC.plante} Nouvelle culture ici</button></div>
+    ${blocPhotos('parcelles', id)}
     <div class="btns"><button class="btn second" id="fpM">Modifier la parcelle</button></div>
     <div class="zone-danger"><button class="btn danger plein" id="fpS">Supprimer la parcelle</button></div>`;
   ouvrirFeuille(p.nom, h, () => ficheParcelle(id));
@@ -727,6 +894,7 @@ function ficheParcelle(id){
   $('#fpC').onclick = () => formulaire('cultures', null, {parcelleId:id});
   $('#fpM').onclick = () => formulaire('parcelles', p);
   $('#fpS').onclick = () => supprimer('parcelles', id, 'Parcelle');
+  lierPhotos('parcelles', id);
 }
 
 /* ---------- Cultures, récoltes, production ---------- */
@@ -744,7 +912,7 @@ function vCultures(){
     const per = estPerenne(c), u = uniteDe(c);
     const kg = per ? totalC(c.id, annee()) : totalC(c.id), prevu = nombre(c.prevu);
     const pc = prevu ? Math.min(100, kg/prevu*100) : 0, rd = rendement(c);
-    return `<div class="carte clic" data-id="${c.id}"><div class="ligne"><div class="grow"><div class="titre">${esc(nomCulture(c))}</div>
+    return `<div class="carte clic" data-id="${c.id}"><div class="ligne">${imgPlante(c)}<div class="grow"><div class="titre">${esc(nomCulture(c))}</div>
       <div class="doux">${esc(nomParcelle(c.parcelleId)||'Sans parcelle')}${per?' · pérenne':''}</div></div>
       <div style="text-align:right"><b style="white-space:nowrap">${esc(fmtU(kg,u))}</b><div class="doux">${per?'en '+annee():''}${prevu?(per?' · ':'')+'sur '+esc(fmtU(prevu,u)):''}</div></div></div>
       ${prevu?`<div class="barre"><i style="width:${pc}%"></i></div>`:''}
@@ -777,7 +945,7 @@ function vProduction(){
       <div class="mois">${parMois.map((v,i)=>`<div><i style="height:${v/maxM*100}%;min-height:${v?3:0}px" title="${fmt(v)} kg"></i><span>${moisN[i]}</span></div>`).join('')}</div>
       ${sansPoids?`<div class="aide">${esc(pl(sansPoids,'récolte'))} sans poids moyen ne ${sansPoids>1?'sont':'est'} pas comptée${sansPoids>1?'s':''} ici. Indiquez le poids moyen d'une unité dans la culture.</div>`:''}</div>
     <div class="carte barres-esp"><div class="titre" style="margin-bottom:4px">Par plante</div>
-      ${lignes.map(l=>`<div class="l"><span>${esc(l.e)}</span><div class="barre"><i style="width:${l.v/maxU[l.u]*100}%"></i></div><b>${esc(fmtU(l.v,l.u))}</b></div>`).join('')}</div>`;
+      ${lignes.map(l=>`<div class="l"><span class="ligne" style="gap:6px">${imgPlante(l.e,'mini')}${esc(l.e)}</span><div class="barre"><i style="width:${l.v/maxU[l.u]*100}%"></i></div><b>${esc(fmtU(l.v,l.u))}</b></div>`).join('')}</div>`;
 }
 function ficheCulture(id){
   const c = trouve('cultures',id); if (!c) return fermerFeuille();
@@ -785,7 +953,7 @@ function ficheCulture(id){
   const per = estPerenne(c), u = uniteDe(c), prevu = nombre(c.prevu);
   const tot = per ? totalC(id, annee()) : totalC(id), perte = per ? perteC(id, annee()) : perteC(id);
   const vente = recs.reduce((s,r)=>s+(nombre(r.prix)||0),0), rd = rendement(c);
-  let h = `<div class="carte">
+  let h = `${IMG_PLANTE[c.espece]?imgPlante(c,'grande'):''}<div class="carte">
     <div><b>Parcelle :</b> ${esc(nomParcelle(c.parcelleId)||'Aucune')}</div>
     <div><b>Type :</b> ${per?'pérenne':'annuelle'}${per&&c.nbPieds?' · '+esc(pl(nombre(c.nbPieds),'pied')):''}</div>
     ${c.dateSemis?`<div><b>Planté le :</b> ${dateFr(c.dateSemis)}</div>`:''}
@@ -799,6 +967,7 @@ function ficheCulture(id){
     <div class="btns"><button class="btn vert" id="fcR">${IC.panier} Noter une récolte</button></div>
     <h2>Récoltes (${recs.length})</h2>
     ${recs.length?`<div class="carte"><ul class="liste-mini">${recs.slice(0,40).map(r=>`<li data-r="${r.id}" class="clic"><span>${dateFr(r.date,1)} · ${esc(r.destination||'—')}${r.prix?' · '+xpf(nombre(r.prix)):''}</span><b style="white-space:nowrap">${esc(fmtU(qte(r),u))}</b></li>`).join('')}</ul></div>`:'<div class="doux">Aucune récolte notée.</div>'}
+    ${blocPhotos('cultures', id)}
     <div class="btns"><button class="btn second" id="fcT">${c.statut==='Terminée'?'Remettre en cours':'Marquer terminée'}</button><button class="btn second" id="fcM">Modifier</button></div>
     <div class="zone-danger"><button class="btn danger plein" id="fcS">Supprimer la culture</button></div>`;
   ouvrirFeuille(nomCulture(c), h, () => ficheCulture(id));
@@ -807,6 +976,7 @@ function ficheCulture(id){
   $('#fcM').onclick = () => formulaire('cultures', c);
   $('#fcS').onclick = () => supprimer('cultures', id, 'Culture');
   document.querySelectorAll('[data-r]').forEach(el=>el.onclick=()=>ficheRecolte(el.dataset.r));
+  lierPhotos('cultures', id);
 }
 function ficheRecolte(id){
   const r = trouve('recoltes',id); if (!r) return retourFeuille(true);
@@ -814,10 +984,634 @@ function ficheRecolte(id){
   ouvrirFeuille('Récolte du '+dateFr(r.date,1), `<div class="carte"><div><b>Culture :</b> ${esc(nomCulture(c))}</div><div><b>Quantité :</b> ${esc(fmtU(qte(r),uniteDe(c)))}</div>
     <div><b>Destination :</b> ${esc(r.destination||r.qualite||'–')}</div>${r.prix?`<div><b>Prix :</b> ${xpf(nombre(r.prix))}${r.ou?' · '+esc(r.ou):''}</div>`:''}
     ${r.notes?`<div class="doux" style="white-space:pre-wrap">${esc(r.notes)}</div>`:''}</div>
+    ${r.factureId && trouve('documents', r.factureId) ? '<div class="btns"><button class="btn second" id="frF">Voir la facture</button></div>' : (r.destination==='Vendu' ? `<div class="btns"><button class="btn" id="frFac">${IC.doc} Faire une facture pour cette vente</button></div>` : '')}
     <div class="btns"><button class="btn second" id="frM">Modifier</button></div>
     <div class="zone-danger"><button class="btn danger plein" id="frS">Supprimer la récolte</button></div>`, () => ficheRecolte(id));
   $('#frM').onclick = () => formulaire('recoltes', r);
+  if ($('#frF')) $('#frF').onclick = () => ficheDoc(r.factureId);
+  if ($('#frFac')) $('#frFac').onclick = () => facturerRecolte(r);
   $('#frS').onclick = () => supprimer('recoltes', id, 'Récolte');
+}
+
+/* ---------- Petites blagues (côté agricole seulement, désactivables dans les réglages) ---------- */
+const BLAGUES = {
+  recolte: ['Belle récolte !', 'Même les poules applaudissent.', 'Le panier dit māuruuru.', 'Encore un peu et il faudra un plus grand pick-up.', 'Le panier sent bon le fenua.'],
+  tache: ['Une de moins !', 'Le jardin dit māuruuru.', 'Le café t\'attend.', 'Le soleil approuve.', 'Les plantes ont vu, elles sont fières.']
+};
+function blague(cle){
+  const l = BLAGUES[cle]; if (!l || D.reglages.blagues === false || Math.random() < 0.5) return '';
+  return ' · ' + l[Math.floor(Math.random()*l.length)];
+}
+
+/* ---------- Gestion : contacts, devis, factures, avoirs, dépenses, budget ---------- */
+const CAT_CHARGES = ['Semences et plants','Engrais et traitements','Carburant','Matériel et outils','Réparations','Eau et électricité',
+  'Main-d\'œuvre payée','Aide familiale ou entraide','Fret bateau (goélette, cargo)','Navette ou transport vers le marché','Transport routier et livraison',
+  'Glace et conservation','Emballages','Téléphone','Location de terrain','Assurances','Cotisations (CPS, Chambre d\'agriculture…)','Impôts et taxes','Autre'];
+const CAT_STOCK = { 'Semences et plants':'Semences et plants', 'Engrais':'Engrais et traitements', 'Traitements':'Engrais et traitements', 'Emballages':'Emballages', 'Carburant (essence, mélange 2 temps)':'Carburant' };
+const TVA_OPTS = [['na','Pas de TVA (non assujetti)'],['0','0 % (produit exonéré ou PPN)'],['5','5 % (taux réduit)'],['13','13 % (services)'],['16','16 % (taux normal)'],
+  ['1','1 % : seulement hors archipel de la Société (pas Raiatea ni Tahaa), à vérifier avec la DICP']];
+const UNITES_DOC = ['kg','régime','pièce','pied','tas','botte','paquet','douzaine','cent','filet','sac','caisse','heure','jour','forfait'];
+const MOIS_NOMS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const MODES_PAIEMENT = ['Espèces','Virement','Chèque','Carte','Échange / troc','Autre'];
+const LIB_DOC = { facture:'Facture', devis:'Devis', avoir:'Avoir' };
+
+Object.assign(SCHEMAS, {
+  tiers:{ nouv:'Nouveau contact', modif:'Modifier le contact', ok:'Contact enregistré', champs:[
+    {k:'type', l:'C\'est un', t:'boutons', opts:['Client','Fournisseur'], def:'Client'},
+    {k:'nom', l:'Nom', t:'text', req:1, ph:'ex. Restaurant, magasin, particulier…'},
+    {k:'tel', l:'Téléphone', t:'text', ph:'ex. 87 00 00 00'},
+    {k:'email', l:'E-mail', t:'text'},
+    {k:'adresse', l:'Adresse ou île', t:'area'},
+    {k:'numeroTahiti', l:'N° TAHITI (si entreprise)', t:'text'},
+    {k:'notes', l:'Notes', t:'area'} ]},
+  charges:{ nouv:'Nouvelle dépense', modif:'Modifier la dépense', ok:'Dépense enregistrée', champs:[
+    {k:'libelle', l:'Quoi ?', t:'text', req:1, ph:'ex. Engrais NPK 25 kg'},
+    {k:'montant', l:'Montant payé (F CFP)', t:'num', req:1, aide:'Pour l\'entraide non payée, mettez 0 : la journée est notée sans changer vos comptes.'},
+    {k:'date', l:'Date', t:'date', req:1, def:()=>auj()},
+    {k:'categorie', l:'Catégorie', t:'select', opts:CAT_CHARGES, def:'Autre'},
+    {k:'fournisseurId', l:'Fournisseur', t:'select', src:'tiers', filtre:x=>x.type==='Fournisseur'},
+    {k:'parcelleId', l:'Pour quelle parcelle ?', t:'select', src:'parcelles', plus:1},
+    {k:'cultureId', l:'Pour quelle culture ?', t:'select', src:'cultures', plus:1},
+    {k:'notes', l:'Notes', t:'area', plus:1} ]},
+  previsions:{ nouv:'Nouvelle ligne du budget', modif:'Modifier la ligne du budget', ok:'Budget mis à jour', champs:[
+    {k:'sens', l:'C\'est', t:'boutons', opts:['Recette','Dépense'], def:'Recette'},
+    {k:'libelle', l:'Quoi ?', t:'text', req:1, ph:'ex. Ventes de bananes, carburant…'},
+    {k:'montant', l:'Montant prévu (F CFP)', t:'num', req:1},
+    {k:'mois', l:'Pour quel mois ?', t:'select', opts:['Tous les mois'].concat(MOIS_NOMS), def:'Tous les mois', aide:'« Tous les mois » : le montant compte pour chaque mois de l\'année.'},
+    {k:'annee', l:'Année', t:'select', opts:[0,1,2].map(i=>String(new Date().getFullYear()-1+i)), def:()=>annee(), req:1} ]}
+});
+
+/* calculs */
+const sensCharge = s => s==='Charge' || s==='Dépense';
+function totauxDoc(d){
+  let ht = 0;
+  for (const l of (d.lignes||[])) ht += Math.round((nombre(l.quantite)||0) * (nombre(l.prixU)||0));
+  const taux = nombre(d.tva)||0, tva = Math.round(ht * taux / 100);
+  return { ht, tva, ttc: ht + tva, taux, sansTva: d.tva==='na' || !d.tva };
+}
+function paiementsDe(d){
+  if (Array.isArray(d.paiements) && d.paiements.length) return d.paiements;
+  if (d.statut==='Payée' && d.datePaiement) return [{date:d.datePaiement, montant:String(totauxDoc(d).ttc), mode:d.modePaiement||''}];
+  return [];
+}
+const dejaPaye = d => paiementsDe(d).reduce((s,p)=>s+(nombre(p.montant)||0),0);
+const resteDu = d => Math.max(0, totauxDoc(d).ttc - dejaPaye(d));
+const facturesImpayees = () => D.documents.filter(d=>d.type==='facture' && d.statut==='À payer');
+function encaisse(prefixe){
+  let s = D.recoltes.filter(x=>!x.factureId && (x.date||'').startsWith(prefixe)).reduce((t,x)=>t+(nombre(x.prix)||0),0);
+  for (const d of D.documents) if (d.type==='facture') for (const p of paiementsDe(d)) if ((p.date||'').startsWith(prefixe)) s += nombre(p.montant)||0;
+  return s;
+}
+function tvaEncaissee(prefixe){
+  let s = 0;
+  for (const d of D.documents){ if (d.type!=='facture') continue; const t = totauxDoc(d); if (!t.tva || !t.ttc) continue;
+    for (const p of paiementsDe(d)) if ((p.date||'').startsWith(prefixe)) s += (nombre(p.montant)||0) * t.tva / t.ttc; }
+  return Math.round(s);
+}
+const depense = prefixe => D.charges.filter(c=>(c.date||'').startsWith(prefixe)).reduce((s,c)=>s+(nombre(c.montant)||0),0);
+function prevu(an, m, sens){
+  return D.previsions.filter(p=>p.annee===an && (sens==='Recette' ? p.sens==='Recette' : sensCharge(p.sens)) && (p.mois==='Tous les mois' || p.mois===MOIS_NOMS[m]))
+    .reduce((s,p)=>s+(nombre(p.montant)||0),0);
+}
+function premierMois(){
+  const dates = [].concat(D.recoltes.map(x=>x.date), D.charges.map(x=>x.date), D.documents.map(x=>x.date), D.cultures.map(x=>x.cree), D.parcelles.map(x=>x.cree)).filter(x=>/^\d{4}-\d{2}/.test(x||''));
+  return dates.length ? dates.sort()[0].slice(0,7) : auj().slice(0,7);
+}
+function prochainNumero(type, date){
+  const an = (date||auj()).slice(0,4), pref = {facture:'F-',devis:'D-',avoir:'A-'}[type] + an + '-';
+  const exist = D.documents.filter(d=>(d.numero||'').startsWith(pref)).map(d=>parseInt(d.numero.slice(pref.length),10)||0);
+  const cpt = D.reglages.compteurs || (D.reglages.compteurs = {});
+  const n = Math.max(exist.length ? Math.max(...exist) : 0, Number(cpt[pref])||0) + 1;
+  cpt[pref] = n;
+  return pref + String(n).padStart(3,'0');
+}
+const nomTiers = id => { const t = trouve('tiers',id); return t ? t.nom : ''; };
+const nomDoc = d => d.numero || 'Brouillon';
+const acheteurDe = d => d.acheteur || trouve('tiers', d.tiersId) || {};
+const vendeurDe = d => d.vendeur || D.entreprise || {};
+function infosManquantes(){
+  const e = D.entreprise||{}, m = [];
+  if (!e.nom) m.push('nom de l\'exploitation'); if (!e.adresse) m.push('adresse'); if (!e.numeroTahiti) m.push('N° TAHITI');
+  return m;
+}
+function validerFacture(d){
+  if (d.statut!=='Brouillon') return;
+  const t = trouve('tiers', d.tiersId) || {};
+  d.numero = prochainNumero('facture', d.date);
+  d.statut = 'À payer'; d.valideLe = auj();
+  d.vendeur = Object.fromEntries(['nom','adresse','tel','email','numeroTahiti','banque','mentions'].map(k=>[k, (D.entreprise||{})[k]||'']));
+  d.acheteur = Object.fromEntries(['nom','adresse','tel','numeroTahiti'].map(k=>[k, t[k]||'']));
+}
+
+/* vues */
+const ONGLETS_G = [['resume','Résumé'],['factures','Factures'],['devis','Devis'],['charges','Dépenses'],['prevu','Budget'],['contacts','Contacts']];
+function vGestion(){
+  let h = `<div class="puces" role="tablist">${ONGLETS_G.map(([k,l])=>`<button role="tab" aria-selected="${sousOnglet.gestion===k}" class="${sousOnglet.gestion===k?'on':''}" data-g="${k}">${l}</button>`).join('')}</div>`;
+  h += ({resume:gResume, factures:()=>gDocs('facture'), devis:()=>gDocs('devis'), charges:gCharges, prevu:gPrevu, contacts:gContacts})[sousOnglet.gestion]();
+  $('#vue').innerHTML = h;
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ sousOnglet.gestion = b.dataset.g; rendre(); });
+  lier('[data-doc]', (id,e,el)=>ficheDoc(el.dataset.doc));
+  lier('[data-charge]', (id,e,el)=>formulaire('charges', trouve('charges', el.dataset.charge)));
+  lier('[data-prev]', (id,e,el)=>formulaire('previsions', trouve('previsions', el.dataset.prev)));
+  lier('[data-tiers]', (id,e,el)=>ficheTiers(el.dataset.tiers));
+  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>({
+    facture:()=>editeurDoc('facture'), devis:()=>editeurDoc('devis'), charge:()=>formulaire('charges'), prev:()=>formulaire('previsions'),
+    client:()=>formulaire('tiers', null, {type:'Client'}), fourn:()=>formulaire('tiers', null, {type:'Fournisseur'}), ent:ficheEntreprise
+  })[b.dataset.act]());
+  accessibles($('#vue'));
+}
+function fabGestion(){
+  ({resume:()=>choixGestion(), factures:()=>editeurDoc('facture'), devis:()=>editeurDoc('devis'), charges:()=>formulaire('charges'),
+    prevu:()=>formulaire('previsions'), contacts:()=>formulaire('tiers')})[sousOnglet.gestion]();
+}
+function choixGestion(){
+  ouvrirFeuille('Ajouter', `<div class="btns" style="flex-direction:column">
+    <button class="btn" data-x="facture">${IC.doc} Une facture</button>
+    <button class="btn second" data-x="devis">${IC.doc} Un devis</button>
+    <button class="btn second" data-x="charge">${IC.billet} Une dépense</button>
+    <button class="btn second" data-x="tiers">Un client ou un fournisseur</button></div>`);
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ fermerFeuille(); ({facture:()=>editeurDoc('facture'), devis:()=>editeurDoc('devis'), charge:()=>formulaire('charges'), tiers:()=>formulaire('tiers')})[b.dataset.x](); });
+}
+function barresMois(an){
+  const rec = MOIS_NOMS.map((_,m)=>encaisse(an+'-'+String(m+1).padStart(2,'0')));
+  const dep = MOIS_NOMS.map((_,m)=>depense(an+'-'+String(m+1).padStart(2,'0')));
+  const max = Math.max(1, ...rec, ...dep);
+  return `<div class="mois2">${MOIS_NOMS.map((n,m)=>`<div title="${esc(n)} : ${xpf(rec[m])} rentrés, ${xpf(dep[m])} sortis"><span class="b2"><i class="rec" style="height:${rec[m]/max*100}%"></i><i class="dep" style="height:${dep[m]/max*100}%"></i></span><span>${n[0]}</span></div>`).join('')}</div>
+    <div class="legende"><span><i class="rec"></i>Rentré</span><span><i class="dep"></i>Sorti</span></div>`;
+}
+function gResume(){
+  const an = annee(), mois = auj().slice(0,7);
+  const recA = encaisse(an), depA = depense(an), recM = encaisse(mois), depM = depense(mois), tvaA = tvaEncaissee(an);
+  const imp = facturesImpayees(), totImp = imp.reduce((s,f)=>s+resteDu(f),0), ret = imp.filter(f=>f.echeance && f.echeance<auj());
+  const parCat = {}; D.charges.filter(c=>(c.date||'').startsWith(an)).forEach(c=>{ parCat[c.categorie||'Autre'] = (parCat[c.categorie||'Autre']||0) + (nombre(c.montant)||0); });
+  const cats = Object.entries(parCat).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]), maxC = cats.length ? cats[0][1] : 1;
+  const manque = infosManquantes();
+  let h = '';
+  if (manque.length) h += `<div class="carte ligne" style="border:2px dashed var(--orange)"><div class="grow"><div class="titre">Vos informations pour les factures</div><div class="doux">Il manque : ${esc(manque.join(', '))}.</div></div></div><div class="btns" style="margin:-4px 0 10px"><button class="btn second" data-act="ent">Remplir mes informations</button></div>`;
+  h += `<div class="stats" style="margin-top:0">
+    <div class="stat" style="cursor:default"><b>${xpf(recM)}</b><span>rentré ce mois</span></div>
+    <div class="stat" style="cursor:default"><b>${xpf(depM)}</b><span>sorti ce mois</span></div>
+    <div class="stat" style="cursor:default"><b style="color:${recM-depM<0?'var(--rouge)':'var(--vert)'}">${xpf(recM-depM)}</b><span>reste ce mois</span></div></div>
+  <div class="carte"><div class="titre">Année ${an}</div>
+    <div class="ligne"><span class="grow">Rentré (ventes et paiements de factures)</span><b>${xpf(recA)}</b></div>
+    ${tvaA?`<div class="ligne doux"><span class="grow">dont TVA à reverser</span><span>${xpf(tvaA)}</span></div>`:''}
+    <div class="ligne"><span class="grow">Sorti (dépenses)</span><b>${xpf(depA)}</b></div>
+    <div class="ligne" style="border-top:1px solid var(--bord);margin-top:6px;padding-top:6px"><span class="grow"><b>Reste dans la caisse</b>${tvaA?' (hors TVA)':''}</span><b style="color:${recA-tvaA-depA<0?'var(--rouge)':'var(--vert)'}">${xpf(recA-tvaA-depA)}</b></div>
+    <div class="aide">C'est un suivi de caisse simple : il ne remplace pas une comptabilité.</div></div>`;
+  if (imp.length) h += `<div class="carte clic ligne" data-g="factures"><div class="grow"><div class="titre">À encaisser : ${xpf(totImp)}</div><div class="doux">${esc(pl(imp.length,'facture'))} non payée${imp.length>1?'s':''}${ret.length?` · <span style="color:var(--rouge);font-weight:700">${ret.length} en retard</span>`:''}</div></div><span class="pastille ${ret.length?'rouge':'orange'}">Voir</span></div>`;
+  h += `<div class="carte"><div class="titre" style="margin-bottom:8px">Mois par mois</div>${barresMois(an)}</div>`;
+  if (cats.length) h += `<div class="carte barres-esp"><div class="titre" style="margin-bottom:4px">Dépenses par catégorie</div>${cats.map(([c,v])=>`<div class="l"><span>${esc(c)}</span><div class="barre"><i style="width:${v/maxC*100}%;background:var(--orange)"></i></div><b>${xpf(v)}</b></div>`).join('')}</div>`;
+  h += `<div class="btns"><button class="btn second" data-act="ent">Mes informations (factures)</button></div>`;
+  return h;
+}
+function carteDoc(d){
+  const t = totauxDoc(d), retard = d.type==='facture' && d.statut==='À payer' && d.echeance && d.echeance<auj();
+  const cl = {'Payée':'vert','À payer':retard?'rouge':'orange','Brouillon':'','Annulée':'','Émis':'','Envoyé':'orange','Accepté':'vert','Refusé':'rouge','Facturé':'vert'}[d.statut]||'';
+  const reste = d.type==='facture' && d.statut==='À payer' ? resteDu(d) : 0;
+  return `<div class="carte clic ligne" data-doc="${d.id}"><div class="grow"><div class="titre">${esc(nomDoc(d))} · ${esc(acheteurDe(d).nom||'Sans client')}</div>
+    <div class="doux">${d.type==='avoir'?'Avoir · ':''}${dateFr(d.date,1)}${reste && reste<t.ttc?' · reste '+xpf(reste):''}${d.type==='facture'&&d.statut==='À payer'&&d.echeance?' · échéance '+dateFr(d.echeance,1):''}</div></div>
+    <div style="text-align:right"><b style="white-space:nowrap">${d.type==='avoir'?'−':''}${xpf(t.ttc)}</b><div><span class="pastille ${cl}">${esc(retard?'En retard':d.statut)}</span></div></div></div>`;
+}
+function gDocs(type){
+  const docs = D.documents.filter(d=>d.type===type).sort((a,b)=>(b.date+(b.numero||'z')).localeCompare(a.date+(a.numero||'z')));
+  let h = `<div class="btns" style="margin-top:0"><button class="btn" data-act="${type}">${IC.doc} Nouve${type==='facture'?'lle facture':'au devis'}</button></div>`;
+  if (!docs.length) return h + `<div class="vide">${IC.doc}<p>Aucun${type==='facture'?'e facture':' devis'} pour l'instant.${type==='facture'?' Une facture se fait en 1 minute et part en PDF par WhatsApp.':' Un devis peut ensuite être transformé en facture.'}</p></div>`;
+  if (type==='facture'){
+    const groupes = [['Brouillons (pas encore envoyés)', docs.filter(d=>d.statut==='Brouillon')],
+      ['À encaisser · '+xpf(docs.filter(d=>d.statut==='À payer').reduce((s,d)=>s+resteDu(d),0)), docs.filter(d=>d.statut==='À payer')],
+      ['Payées et annulées', docs.filter(d=>d.statut==='Payée'||d.statut==='Annulée')]];
+    for (const [t,l] of groupes) if (l.length) h += `<div class="groupe-date">${esc(t)}</div>` + l.slice(0,80).map(carteDoc).join('');
+    const av = D.documents.filter(d=>d.type==='avoir').sort((a,b)=>b.date.localeCompare(a.date));
+    if (av.length) h += `<div class="groupe-date">Avoirs</div>` + av.map(carteDoc).join('');
+  } else h += docs.slice(0,80).map(carteDoc).join('');
+  return h;
+}
+function gCharges(){
+  const ch = D.charges.slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+  let h = `<div class="btns" style="margin-top:0"><button class="btn" data-act="charge">${IC.billet} Nouvelle dépense</button></div>`;
+  if (!ch.length) return h + `<div class="vide">${IC.billet}<p>Aucune dépense. Notez ce que vous payez : engrais, essence, fret, main-d'œuvre… Les achats de stock avec un prix s'ajoutent tout seuls.</p></div>`;
+  let mois = null;
+  for (const c of ch.slice(0,150)){
+    const m = (c.date||'').slice(0,7);
+    if (m!==mois){ mois = m; const [y,mm] = m.split('-'); h += `<div class="groupe-date">${esc(MOIS_NOMS[Number(mm)-1]||'')} ${esc(y||'')} · ${xpf(depense(m))}</div>`; }
+    h += `<div class="carte clic ligne" data-charge="${c.id}"><div class="grow"><div class="titre">${esc(c.libelle)}</div><div class="doux">${dateFr(c.date,1)} · ${esc(c.categorie||'Autre')}${c.fournisseurId?' · '+esc(nomTiers(c.fournisseurId)):''}</div></div><b style="white-space:nowrap">${xpf(nombre(c.montant)||0)}</b></div>`;
+  }
+  return h;
+}
+function gPrevu(){
+  const an = annee(), lignes = D.previsions.filter(p=>p.annee===an).sort((a,b)=>a.sens.localeCompare(b.sens)||a.libelle.localeCompare(b.libelle));
+  let h = `<div class="btns" style="margin-top:0"><button class="btn" data-act="prev">+ Ligne du budget</button></div>`;
+  if (!lignes.length) return h + `<div class="vide">${IC.cal}<p>Votre budget ${an} est vide. Ajoutez ce que vous pensez vendre et dépenser : l'app compare ensuite avec ce qui se passe vraiment.</p></div>`;
+  const debut = premierMois(), cemois = auj().slice(0,7);
+  let totPR = 0, totPC = 0;
+  const cartes = MOIS_NOMS.map((n,m)=>{
+    const k = an+'-'+String(m+1).padStart(2,'0');
+    const pr = prevu(an,m,'Recette'), pc = prevu(an,m,'Dépense'); totPR += pr; totPC += pc;
+    if (k < debut) return '';
+    const suivi = k >= debut && k <= cemois, enCours = k===cemois;
+    const rr = encaisse(k), rc = depense(k);
+    const coul = (bon) => !suivi || enCours ? '' : bon ? 'color:var(--vert);font-weight:700' : 'color:var(--rouge);font-weight:700';
+    const barre = (v, p, cls) => p ? `<div class="barre" style="margin:2px 0 6px"><i class="${cls}" style="width:${Math.min(100, v/p*100)}%"></i></div>` : '';
+    return `<div class="carte mois-carte"><div class="titre">${esc(n)}${enCours?' <span class="pastille">en cours</span>':''}</div>
+      <div class="ligne"><span class="grow" style="min-width:4.2em">Rentré</span><span style="${coul(rr>=pr)}">${suivi?xpf(rr):'·'}</span><span class="doux">&nbsp;/ prévu ${xpf(pr)}</span></div>${suivi?barre(rr,pr,'rec'):''}
+      <div class="ligne"><span class="grow" style="min-width:4.2em">Sorti</span><span style="${coul(rc<=pc)}">${suivi?xpf(rc):'·'}</span><span class="doux">&nbsp;/ prévu ${xpf(pc)}</span></div>${suivi?barre(rc,pc,'dep'):''}</div>`;
+  });
+  h += `<div class="carte"><div class="ligne"><span class="grow">Recettes prévues sur l'année</span><b>${xpf(totPR)}</b></div><div class="ligne"><span class="grow">Dépenses prévues</span><b>${xpf(totPC)}</b></div>
+    <div class="ligne" style="border-top:1px solid var(--bord);margin-top:6px;padding-top:6px"><span class="grow"><b>Il devrait rester</b></span><b>${xpf(totPR-totPC)}</b></div>
+    <div class="aide">Les mois d'avant vos premières notes ne sont pas affichés.</div></div>
+    <h2>Mois par mois</h2>${cartes.join('')}<h2>Lignes du budget ${an}</h2>`;
+  h += lignes.map(p=>`<div class="carte clic ligne" data-prev="${p.id}"><div class="grow"><div class="titre">${esc(p.libelle)}</div><div class="doux">${esc(sensCharge(p.sens)?'Dépense':'Recette')} · ${esc(p.mois)}</div></div><b style="white-space:nowrap;color:${p.sens==='Recette'?'var(--vert)':'var(--orange)'}">${p.sens==='Recette'?'+':'−'}${xpf(nombre(p.montant)||0)}</b></div>`).join('');
+  return h;
+}
+function gContacts(){
+  let h = `<div class="btns" style="margin-top:0"><button class="btn" data-act="client">+ Client</button><button class="btn second" data-act="fourn">+ Fournisseur</button></div>`;
+  if (!D.tiers.length) return h + `<div class="vide"><p>Aucun contact. Ajoutez vos clients (restaurants, pensions, magasins, particuliers) et vos fournisseurs.</p></div>`;
+  for (const [type, titre] of [['Client','Clients'],['Fournisseur','Fournisseurs']]){
+    const l = D.tiers.filter(t=>t.type===type).sort((a,b)=>a.nom.localeCompare(b.nom));
+    if (!l.length) continue;
+    h += `<div class="groupe-date">${titre}</div>` + l.map(t=>`<div class="carte clic ligne" data-tiers="${t.id}"><div class="grow"><div class="titre">${esc(t.nom)}</div><div class="doux">${esc(t.tel||t.adresse||'')}</div></div></div>`).join('');
+  }
+  return h;
+}
+
+/* fiches */
+function ficheTiers(id){
+  const t = trouve('tiers',id); if (!t) return fermerFeuille();
+  const docs = D.documents.filter(d=>d.tiersId===id).sort((a,b)=>b.date.localeCompare(a.date));
+  const ch = D.charges.filter(c=>c.fournisseurId===id);
+  const tel = String(t.tel||'').replace(/[^\d+]/g,'');
+  const bloque = docs.some(d=>d.numero && d.type!=='devis');
+  ouvrirFeuille(t.nom, `<div class="carte"><div><b>${esc(t.type)}</b></div>
+      ${t.tel?`<div><b>Téléphone :</b> ${esc(t.tel)}</div>`:''}${t.email?`<div><b>E-mail :</b> ${esc(t.email)}</div>`:''}
+      ${t.adresse?`<div style="white-space:pre-wrap"><b>Adresse :</b> ${esc(t.adresse)}</div>`:''}${t.numeroTahiti?`<div><b>N° TAHITI :</b> ${esc(t.numeroTahiti)}</div>`:''}
+      ${t.notes?`<div class="doux" style="white-space:pre-wrap">${esc(t.notes)}</div>`:''}</div>
+    ${tel?`<div class="btns"><a class="btn vert" href="tel:${esc(tel)}">Appeler</a></div>`:''}
+    ${t.type==='Client'?`<div class="btns"><button class="btn" id="ftF">${IC.doc} Nouvelle facture</button><button class="btn second" id="ftD">Nouveau devis</button></div>
+      <h2>Factures et devis (${docs.length})</h2>${docs.length?docs.slice(0,30).map(carteDoc).join(''):'<div class="doux">Aucun.</div>'}`
+      :`<h2>Achats (${ch.length})</h2><div class="doux">Total : ${xpf(ch.reduce((s,c)=>s+(nombre(c.montant)||0),0))}</div>`}
+    <div class="btns"><button class="btn second" id="ftM">Modifier</button></div>
+    <div class="zone-danger">${bloque?'<div class="aide">Ce contact a des factures : il ne peut pas être supprimé.</div>':'<button class="btn danger plein" id="ftS">Supprimer le contact</button>'}</div>`, () => ficheTiers(id));
+  if ($('#ftF')) $('#ftF').onclick = () => editeurDoc('facture', null, {tiersId:id});
+  if ($('#ftD')) $('#ftD').onclick = () => editeurDoc('devis', null, {tiersId:id});
+  document.querySelectorAll('#feuilleCorps [data-doc]').forEach(el=>el.onclick=()=>ficheDoc(el.dataset.doc));
+  $('#ftM').onclick = () => formulaire('tiers', t);
+  if ($('#ftS')) $('#ftS').onclick = () => supprimer('tiers', id, 'Contact');
+}
+function ficheEntreprise(){
+  const e = D.entreprise;
+  const champs = [['nom','Nom de l\'exploitation ou votre nom','ex. Faʻaʻapu de Hiro'],['adresse','Adresse','ex. Tahaa, PK 12'],['tel','Téléphone',''],['email','E-mail',''],
+    ['numeroTahiti','N° TAHITI',''],['banque','Coordonnées bancaires (pour être payé)','Banque, IBAN ou RIB'],['mentions','Mentions en bas des factures','ex. conditions de paiement, mentions demandées par votre comptable']];
+  ouvrirFeuille('Mes informations', `<form id="fent" novalidate>
+    <p class="doux" style="margin-top:0">Ces informations apparaissent sur les factures et les devis. Elles restent dans ce téléphone.</p>
+    ${champs.map(([k,l,ph])=>`<label class="champ" for="e_${k}">${esc(l)}</label>${k==='mentions'||k==='adresse'||k==='banque'?`<textarea class="f" id="e_${k}" placeholder="${esc(ph)}">${esc(e[k]||'')}</textarea>`:`<input class="f" id="e_${k}" value="${esc(e[k]||'')}" placeholder="${esc(ph)}" autocomplete="off">`}`).join('')}
+    <label class="champ" for="e_tva">TVA</label><select class="f" id="e_tva">${TVA_OPTS.map(([v,l])=>`<option value="${v}"${(e.tva||'na')===v?' selected':''}>${esc(l)}</option>`).join('')}</select>
+    <div class="aide">Pas sûr ? Renseignez-vous auprès de la DICP ou de votre comptable avant de facturer de la TVA. Avec « Pas de TVA », la question n'est plus posée sur chaque facture.</div>
+    <div class="btns"><button class="btn vert plein" type="submit">${IC.check} Enregistrer</button></div></form>`, ficheEntreprise);
+  $('#fent').addEventListener('input', () => { sale = true; });
+  $('#fent').onsubmit = ev => { ev.preventDefault();
+    for (const [k] of champs) e[k] = $('#e_'+k).value.trim().slice(0,600);
+    e.tva = $('#e_tva').value; sale = false; sauver(); rendre(); retourFeuille(true); toast('Informations enregistrées'); };
+}
+
+/* éditeur de devis / facture (brouillon) */
+function editeurDoc(type, doc, pre){
+  const nouveau = !doc, e = D.entreprise||{};
+  const tvaDef = e.tva || 'na';
+  const d = doc ? JSON.parse(JSON.stringify(doc)) : Object.assign({type, date:auj(), echeance:auj(30), tva:tvaDef, lignes:[{designation:'', quantite:'', unite:'kg', prixU:''}]}, pre||{});
+  const recolteId = pre && pre.recolteId; delete d.recolteId;
+  const clients = D.tiers.filter(t=>t.type==='Client');
+  const especes = Array.from(new Set(D.cultures.map(c=>c.espece).concat(GRILLE)));
+  const montrerTva = tvaDef!=='na' || (d.tva && d.tva!=='na');
+  const ligneHtml = (l,i) => `<div class="ligne-doc" data-i="${i}">
+      <label class="mini-l">Produit ou service<input class="f" data-k="designation" value="${esc(l.designation)}" placeholder="ex. Tomates" list="l_desig"></label>
+      <div class="ld-bas">
+        <label class="mini-l">Quantité<input class="f" data-k="quantite" value="${esc(l.quantite)}" inputmode="decimal"></label>
+        <label class="mini-l">Unité<select class="f" data-k="unite">${UNITES_DOC.map(u=>`<option${u===l.unite?' selected':''}>${esc(u)}</option>`).join('')}</select></label>
+        <label class="mini-l">Prix pour 1<input class="f" data-k="prixU" value="${esc(l.prixU)}" inputmode="decimal"></label></div>
+      <div class="ld-pied"><span class="sous-total"></span><button type="button" class="btn-lien sup-l">Retirer la ligne</button></div></div>`;
+  const titre = nouveau ? (type==='facture'?'Nouvelle facture':'Nouveau devis') : 'Modifier ' + (type==='facture'?'la facture':'le devis');
+  ouvrirFeuille(titre, `<form id="fdoc" novalidate>
+    ${type==='facture'?'<div class="aide" style="margin-top:0">La facture est d\'abord enregistrée en brouillon : vous la vérifiez avant de l\'envoyer.</div>':''}
+    <label class="champ" for="d_cl">Client <span class="oblig">(obligatoire)</span></label>
+    <select class="f" id="d_cl"><option value="">— Choisir —</option>${clients.map(t=>`<option value="${t.id}"${t.id===d.tiersId?' selected':''}>${esc(t.nom)}</option>`).join('')}<option value="__nouveau">+ Nouveau client…</option></select>
+    <div class="bloc" id="blocNouveauClient" hidden><label class="champ" for="d_ncl">Nom du nouveau client</label><input class="f" id="d_ncl" autocomplete="off"></div>
+    <div class="deux"><div><label class="champ" for="d_date">Date</label><input class="f" id="d_date" type="date" value="${esc(d.date)}"></div>
+      <div><label class="champ" for="d_ech">${type==='facture'?'À payer avant le':'Valable jusqu\'au'}</label><input class="f" id="d_ech" type="date" value="${esc(d.echeance||'')}"></div></div>
+    <h2>Ce que vous vendez</h2><div id="lignesDoc">${d.lignes.map(ligneHtml).join('')}</div>
+    <datalist id="l_desig">${especes.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+    <div class="btns" style="margin-top:6px"><button type="button" class="btn second" id="d_add">+ Ajouter une ligne</button></div>
+    <div class="bloc"${montrerTva?'':' hidden'}><label class="champ" for="d_tva">TVA</label><select class="f" id="d_tva">${TVA_OPTS.map(([v,l])=>`<option value="${v}"${(d.tva||'na')===v?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
+    <div class="carte" id="d_tot" style="margin-top:12px"></div>
+    <label class="champ" for="d_notes">Note sur le document</label><textarea class="f" id="d_notes" placeholder="ex. livraison au quai mardi">${esc(d.notes||'')}</textarea>
+    <div class="erreur" id="erreur" role="alert"></div>
+    <div class="btns"><button class="btn vert plein" type="submit">${IC.check} Enregistrer</button></div></form>`);
+  const f = $('#fdoc');
+  const lire = () => Array.from(document.querySelectorAll('.ligne-doc')).map(el => {
+    const o = {}; el.querySelectorAll('[data-k]').forEach(x=>o[x.dataset.k] = x.value.trim()); return o; });
+  const recalc = () => {
+    document.querySelectorAll('.ligne-doc').forEach(el => { const q = nombre(el.querySelector('[data-k=quantite]').value), pu = nombre(el.querySelector('[data-k=prixU]').value);
+      el.querySelector('.sous-total').textContent = q!=null && pu!=null ? '= ' + xpf(Math.round(q*pu)) : ''; });
+    const t = totauxDoc({lignes:lire(), tva:$('#d_tva').value});
+    $('#d_tot').innerHTML = t.taux ? `<div class="ligne"><span class="grow">Sans TVA</span><b>${xpf(t.ht)}</b></div><div class="ligne"><span class="grow">TVA ${fmt(t.taux,0)} %</span><b>${xpf(t.tva)}</b></div><div class="ligne" style="font-size:1.15em"><span class="grow"><b>Total à payer</b></span><b>${xpf(t.ttc)}</b></div>`
+      : `<div class="ligne" style="font-size:1.15em"><span class="grow"><b>Total à payer</b></span><b>${xpf(t.ttc)}</b></div>`; };
+  const lierLignes = () => document.querySelectorAll('.sup-l').forEach(b=>b.onclick=()=>{
+    if (document.querySelectorAll('.ligne-doc').length<=1){ toast('Il faut au moins une ligne'); return; }
+    const el = b.closest('.ligne-doc'), suiv = el.nextSibling, parent = el.parentNode; el.remove(); recalc(); sale = true;
+    toast('Ligne retirée', 'Annuler', () => { parent.insertBefore(el, suiv); recalc(); }); });
+  f.addEventListener('input', () => { sale = true; recalc(); });
+  f.addEventListener('change', () => { sale = true; recalc(); });
+  $('#d_cl').onchange = () => { sale = true; $('#blocNouveauClient').hidden = $('#d_cl').value!=='__nouveau'; if (!$('#blocNouveauClient').hidden) $('#d_ncl').focus(); };
+  $('#d_add').onclick = () => { const n = document.querySelectorAll('.ligne-doc').length; $('#lignesDoc').insertAdjacentHTML('beforeend', ligneHtml({designation:'',quantite:'',unite:'kg',prixU:''}, n)); lierLignes(); recalc(); sale = true; };
+  lierLignes(); recalc(); sale = false;
+  f.onsubmit = ev => {
+    ev.preventDefault();
+    const err = t => { $('#erreur').textContent = t; };
+    let tiersId = $('#d_cl').value;
+    if (tiersId==='__nouveau'){ if (!$('#d_ncl').value.trim()) return err('Indiquez le nom du nouveau client.'); }
+    else if (!tiersId) return err('Choisissez le client.');
+    const lignes = lire().filter(l=>l.designation || l.quantite || l.prixU);
+    if (!lignes.length) return err('Ajoutez au moins une ligne.');
+    for (const l of lignes){
+      if (!l.designation) return err('Chaque ligne doit avoir un produit ou un service.');
+      const q = nombre(l.quantite), pu = nombre(l.prixU);
+      if (q==null || q<=0) return err(`Quantité manquante pour « ${l.designation} ».`);
+      if (pu==null || pu<0) return err(`Prix manquant pour « ${l.designation} ».`);
+      l.quantite = String(q); l.prixU = String(pu);
+    }
+    if (tiersId==='__nouveau'){ tiersId = uid(); D.tiers.push({id:tiersId, type:'Client', nom:$('#d_ncl').value.trim().slice(0,200)}); }
+    Object.assign(d, { tiersId, date:$('#d_date').value||auj(), echeance:$('#d_ech').value, tva:$('#d_tva').value, lignes, notes:$('#d_notes').value.trim() });
+    let cible;
+    if (nouveau){
+      d.id = uid();
+      if (type==='facture'){ d.numero = ''; d.statut = 'Brouillon'; }
+      else { d.numero = prochainNumero('devis', d.date); d.statut = 'Envoyé'; }
+      D.documents.push(d); cible = d;
+      if (recolteId){ const r = trouve('recoltes', recolteId); if (r) r.factureId = d.id; }
+    } else { cible = Object.assign(doc, d); }
+    sale = false; sauver(); rendre();
+    fermerFeuille(); ficheDoc(cible.id);
+    toast(type==='facture' ? 'Brouillon de facture enregistré' : 'Devis ' + cible.numero + ' enregistré');
+  };
+}
+function apercuDoc(d){
+  const e = vendeurDe(d), t = totauxDoc(d), cl = acheteurDe(d), orig = d.docOrigine ? trouve('documents', d.docOrigine) : null;
+  return `<div class="apercu">
+    <div class="ap-tete"><div><b>${esc(e.nom||'Votre exploitation')}</b>${e.adresse?`<div style="white-space:pre-wrap">${esc(e.adresse)}</div>`:''}${e.tel?`<div>${esc(e.tel)}</div>`:''}${e.numeroTahiti?`<div>N° TAHITI ${esc(e.numeroTahiti)}</div>`:''}</div>
+      <div style="text-align:right"><b>${{facture:'FACTURE',devis:'DEVIS',avoir:'AVOIR'}[d.type]}</b><div>${esc(nomDoc(d))}</div><div>${esc(dateDoc(d.date))}</div></div></div>
+    ${d.type==='avoir'&&orig?`<div style="margin-bottom:6px"><b>Annule la facture ${esc(orig.numero)}</b></div>`:''}
+    <div class="ap-client"><span class="doux">${d.type==='devis'?'Pour':'Client'}</span><div><b>${esc(cl.nom||'')}</b></div>${cl.adresse?`<div style="white-space:pre-wrap">${esc(cl.adresse)}</div>`:''}</div>
+    <table class="tab ap-tab"><thead><tr><th style="text-align:left">Produit</th><th>Qté</th><th>Prix</th><th>Total</th></tr></thead><tbody>
+    ${d.lignes.map(l=>`<tr><td style="text-align:left">${esc(l.designation)}</td><td>${fmt(nombre(l.quantite),2)} ${esc(uP(l.unite,nombre(l.quantite)))}</td><td>${fmt(nombre(l.prixU),0)}</td><td>${fmt(Math.round((nombre(l.quantite)||0)*(nombre(l.prixU)||0)),0)}</td></tr>`).join('')}</tbody></table>
+    <div class="ap-tot">${t.taux?`<div>Sans TVA : <b>${xpf(t.ht)}</b></div><div>TVA ${fmt(t.taux,0)} % : <b>${xpf(t.tva)}</b></div>`:''}<div style="font-size:1.15em">${d.type==='avoir'?'Montant de l\'avoir':'Total à payer'} : <b>${xpf(t.ttc)}</b></div></div>
+    ${d.type==='facture'&&d.echeance?`<div class="doux">À payer avant le ${esc(dateDoc(d.echeance))}</div>`:''}
+    ${d.notes?`<div style="white-space:pre-wrap;margin-top:6px">${esc(d.notes)}</div>`:''}
+  </div>`;
+}
+function ficheDoc(id){
+  const d = trouve('documents', id); if (!d) return fermerFeuille();
+  const fac = d.type==='facture', brouillon = d.statut==='Brouillon';
+  const paies = paiementsDe(d), reste = fac ? resteDu(d) : 0, manque = infosManquantes();
+  let h = apercuDoc(d) + `<div class="doux" style="margin:8px 2px">État : <b>${esc(d.statut)}</b>${fac&&d.statut==='À payer'&&paies.length?' · reste à payer '+xpf(reste):''}</div>`;
+  if (brouillon){
+    if (manque.length) h += `<div class="avert">Il manque sur la facture : ${esc(manque.join(', '))}. <button class="btn-lien" id="dEnt">Compléter</button></div>`;
+    h += `<div class="btns"><button class="btn vert" id="dValEnv">${IC.doc} Valider et ${NATIF?'envoyer':'télécharger'} le PDF</button></div>
+      <div class="btns"><button class="btn second" id="dVal">Valider sans envoyer</button><button class="btn second" id="dMod">Modifier</button></div>
+      <div class="aide">Une fois validée, la facture reçoit son numéro et ne peut plus être modifiée.</div>
+      <div class="zone-danger"><button class="btn danger plein" id="dSup">Supprimer le brouillon</button></div>`;
+  } else {
+    h += `<div class="btns"><button class="btn" id="dPdf">${IC.doc} ${NATIF?'Envoyer le PDF (WhatsApp…)':'Télécharger le PDF'}</button></div>`;
+    if (NATIF) h += '<div class="btns"><button class="btn second" id="dPdfS">Enregistrer le PDF dans le téléphone</button></div>';
+    if (fac && d.statut==='À payer') h += `<div class="btns"><button class="btn vert" id="dPaye">${IC.check} Noter un paiement</button></div>`;
+    if (fac && paies.length) h += `<h2>Paiements</h2><div class="carte"><ul class="liste-mini">${paies.map(p=>`<li><span>${dateFr(p.date,1)}${p.mode?' · '+esc(p.mode):''}</span><b>${xpf(nombre(p.montant)||0)}</b></li>`).join('')}</ul></div>`;
+    if (d.type==='devis' && d.statut!=='Facturé') h += `<div class="btns"><button class="btn vert" id="dFac">Transformer en facture</button></div>
+      <div class="btns"><button class="btn second" id="dAcc">${d.statut==='Accepté'?'✓ Accepté':'Accepté'}</button><button class="btn second" id="dRef">${d.statut==='Refusé'?'✓ Refusé':'Refusé'}</button></div>
+      <div class="btns"><button class="btn second" id="dMod">Modifier</button></div>`;
+    if (fac && d.statut==='Annulée' && d.avoirId) { const av = trouve('documents', d.avoirId); if (av) h += `<div class="btns"><button class="btn second" data-voir="${av.id}">Voir l'avoir ${esc(av.numero)}</button></div>`; }
+    if (fac && d.statut==='À payer' && !paies.length) h += `<div class="zone-danger"><button class="btn danger plein" id="dAnn">Annuler par un avoir</button><div class="aide">Une facture ne s'efface pas : un avoir numéroté l'annule.</div></div>`;
+    if (fac && paies.length) h += `<div class="zone-danger"><button class="btn second plein" id="dPayeAnn">Retirer le dernier paiement</button>${d.statut==='Payée'?'<div class="aide">Pour annuler une facture déjà payée, voyez votre comptable.</div>':''}</div>`;
+    if (d.type==='devis') h += `<div class="zone-danger"><button class="btn danger plein" id="dSup">Supprimer le devis</button></div>`;
+  }
+  ouvrirFeuille(LIB_DOC[d.type] + ' ' + nomDoc(d), h, () => ficheDoc(id));
+  const maj = (fn, msg) => { const avant = JSON.stringify(D); fn(); sauver(); rendre(); ficheDoc(id); toast(msg, 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); fermerFeuille(); }); };
+  const on = (sel, fn) => { const b = $(sel); if (b) b.onclick = fn; };
+  on('#dEnt', ficheEntreprise);
+  on('#dMod', () => editeurDoc(d.type, d));
+  on('#dVal', () => { validerFacture(d); sauver(); rendre(); fermerFeuille(); ficheDoc(id); toast('Facture ' + d.numero + ' validée'); });
+  on('#dValEnv', async () => { validerFacture(d); sauver(); rendre(); fermerFeuille(); ficheDoc(id); await pdfDoc(d, NATIF ? 'partager' : 'telecharger'); });
+  on('#dPdf', () => pdfDoc(d, NATIF ? 'partager' : 'telecharger'));
+  on('#dPdfS', () => pdfDoc(d, 'enregistrer'));
+  on('#dPaye', () => paiement(d));
+  on('#dPayeAnn', () => maj(()=>{ d.paiements = paiementsDe(d).slice(0,-1); d.datePaiement = ''; d.modePaiement = ''; d.statut = 'À payer'; }, 'Paiement retiré'));
+  on('#dAcc', () => maj(()=>{ d.statut='Accepté'; }, 'Devis accepté'));
+  on('#dRef', () => maj(()=>{ d.statut='Refusé'; }, 'Devis refusé'));
+  on('#dFac', () => {
+    const f = {id:uid(), type:'facture', numero:'', date:auj(), echeance:auj(30), tiersId:d.tiersId, tva:d.tva, lignes:JSON.parse(JSON.stringify(d.lignes)), notes:d.notes||'', statut:'Brouillon', docOrigine:d.id};
+    D.documents.push(f); d.statut = 'Facturé'; sauver(); rendre(); fermerFeuille(); ficheDoc(f.id); toast('Brouillon de facture créé à partir du devis');
+  });
+  on('#dAnn', () => confirmer(`Annuler la facture ${d.numero} ? Un avoir du même montant sera créé.`, 'Oui, annuler la facture', () => {
+    const av = {id:uid(), type:'avoir', numero:prochainNumero('avoir', auj()), date:auj(), tiersId:d.tiersId, tva:d.tva, lignes:JSON.parse(JSON.stringify(d.lignes)),
+      statut:'Émis', docOrigine:d.id, vendeur:d.vendeur, acheteur:d.acheteur, notes:''};
+    D.documents.push(av); d.statut = 'Annulée'; d.avoirId = av.id;
+    const dv = D.documents.find(x=>x.id===d.docOrigine && x.type==='devis'); if (dv) dv.statut = 'Accepté';
+    sauver(); rendre(); fermerFeuille(); ficheDoc(av.id); toast('Avoir ' + av.numero + ' créé');
+  }));
+  on('#dSup', () => supprimer('documents', id, d.type==='devis'?'Devis':'Brouillon'));
+  document.querySelectorAll('[data-voir]').forEach(b=>b.onclick=()=>ficheDoc(b.dataset.voir));
+}
+function paiement(d){
+  const reste = resteDu(d);
+  ouvrirFeuille('Paiement ' + d.numero, `<form id="fpay" novalidate>
+    <div class="carte"><div class="ligne"><span class="grow">Reste à payer</span><b>${xpf(reste)}</b></div></div>
+    <label class="champ" for="p_mt">Montant reçu (F CFP)</label><input class="f" id="p_mt" inputmode="decimal" value="${reste}">
+    <div class="aide">Si le client paie en plusieurs fois, notez ce qu'il donne aujourd'hui.</div>
+    <label class="champ" for="p_date">Reçu le</label><input class="f" id="p_date" type="date" value="${auj()}">
+    <label class="champ">Comment ?</label><input type="hidden" id="p_mode" value="Espèces"><div class="choix" id="p_choix">${MODES_PAIEMENT.map((m,i)=>`<button type="button" class="${i===0?'on':''}" data-val="${esc(m)}">${esc(m)}</button>`).join('')}</div>
+    <div class="erreur" id="erreur"></div>
+    <div class="btns"><button class="btn vert plein" type="submit">${IC.check} Valider le paiement</button></div></form>`);
+  $('#p_choix').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#p_choix').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); $('#p_mode').value = b.dataset.val; };
+  $('#fpay').onsubmit = e => { e.preventDefault();
+    const mt = nombre($('#p_mt').value);
+    if (mt==null || mt<=0) { $('#erreur').textContent = 'Indiquez le montant reçu.'; return; }
+    if (mt > reste + 0.5) { $('#erreur').textContent = 'Le montant dépasse ce qui reste à payer (' + xpf(reste) + ').'; return; }
+    const avant = JSON.stringify(D);
+    d.paiements = paiementsDe(d).concat([{date:$('#p_date').value||auj(), montant:String(Math.round(mt)), mode:$('#p_mode').value}]);
+    if (resteDu(d) <= 0.5){ d.statut = 'Payée'; d.datePaiement = d.paiements[d.paiements.length-1].date; d.modePaiement = $('#p_mode').value; }
+    sauver(); rendre(); retourFeuille(true);
+    toast(d.statut==='Payée' ? 'Facture ' + d.numero + ' payée' : 'Paiement noté · reste ' + xpf(resteDu(d)), 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); fermerFeuille(); }); };
+}
+function facturerRecolte(r){
+  const c = trouve('cultures', r.cultureId), q = nombre(r.quantite)||0, prix = nombre(r.prix);
+  editeurDoc('facture', null, { recolteId:r.id, date:r.date||auj(),
+    lignes:[{designation:c?c.espece:'', quantite:String(q), unite:UNITES_DOC.includes(uniteDe(c))?uniteDe(c):'pièce', prixU: prix && q ? String(Math.round(prix/q)) : ''}] });
+}
+
+/* PDF (jsPDF, fichier local www/lib, chargé seulement quand on en a besoin) */
+let jspdfPromesse = null;
+function chargerJsPDF(){
+  if (window.jspdf) return Promise.resolve(window.jspdf);
+  if (!jspdfPromesse) jspdfPromesse = new Promise((ok, ko) => {
+    const sc = document.createElement('script'); sc.src = 'lib/jspdf.umd.min.js';
+    sc.onload = () => window.jspdf ? ok(window.jspdf) : ko(new Error('jspdf'));
+    sc.onerror = () => { jspdfPromesse = null; ko(new Error('jspdf')); };
+    document.head.appendChild(sc);
+  });
+  return jspdfPromesse;
+}
+const dateDoc = s => /^\d{4}-\d{2}-\d{2}$/.test(s||'') ? enDate(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}) : '';
+const pdfTxt = s => String(s==null?'':s).replace(/[  ]/g,' ').replace(/[ʻ‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,'-').replace(/…/g,'...').replace(/œ/g,'oe').replace(/[^\x20-\x7E\xA0-\xFF\n]/g,'');
+const pdfNb = (n, dec=0) => pdfTxt(fmt(n, dec));
+async function construirePDF(d){
+  const { jsPDF } = await chargerJsPDF();
+  const pdf = new jsPDF({unit:'mm', format:'a4'});
+  const e = vendeurDe(d), cl = acheteurDe(d), t = totauxDoc(d), orig = d.docOrigine ? trouve('documents', d.docOrigine) : null;
+  const W = 210, M = 16; let y = 20;
+  pdf.setFont('helvetica','bold'); pdf.setFontSize(15); pdf.text(pdfTxt(e.nom||'Votre exploitation'), M, y);
+  pdf.setFont('helvetica','normal'); pdf.setFontSize(10);
+  const infos = [e.adresse, e.tel?'Tél. '+e.tel:'', e.email, e.numeroTahiti?'N° TAHITI '+e.numeroTahiti:''].filter(Boolean).join('\n');
+  pdf.text(pdf.splitTextToSize(pdfTxt(infos), 95), M, y+6);
+  pdf.setFont('helvetica','bold'); pdf.setFontSize(18); pdf.setTextColor(11,110,117);
+  pdf.text({facture:'FACTURE',devis:'DEVIS',avoir:'AVOIR'}[d.type], W-M, y, {align:'right'}); pdf.setTextColor(0,0,0);
+  pdf.setFontSize(11); pdf.text(pdfTxt('N° '+nomDoc(d)), W-M, y+7, {align:'right'});
+  pdf.setFont('helvetica','normal'); pdf.setFontSize(10);
+  pdf.text(pdfTxt('Date : '+dateDoc(d.date)), W-M, y+13, {align:'right'});
+  if (d.echeance && d.type!=='avoir') pdf.text(pdfTxt((d.type==='facture'?'À payer avant le ':'Valable jusqu\'au ')+dateDoc(d.echeance)), W-M, y+19, {align:'right'});
+  if (d.type==='avoir' && orig) { pdf.setFont('helvetica','bold'); pdf.text(pdfTxt('Annule la facture N° '+orig.numero+' du '+dateDoc(orig.date)), W-M, y+19, {align:'right'}); pdf.setFont('helvetica','normal'); }
+  y = 58;
+  pdf.setDrawColor(200); pdf.roundedRect(W-M-85, y-6, 85, 30, 2, 2);
+  pdf.setFontSize(9); pdf.setTextColor(90); pdf.text(d.type==='devis'?'Pour':'Client', W-M-81, y); pdf.setTextColor(0);
+  pdf.setFontSize(11); pdf.setFont('helvetica','bold'); pdf.text(pdfTxt(cl.nom||''), W-M-81, y+6);
+  pdf.setFont('helvetica','normal'); pdf.setFontSize(10);
+  pdf.text(pdf.splitTextToSize(pdfTxt([cl.adresse, cl.tel, cl.numeroTahiti?'N° TAHITI '+cl.numeroTahiti:''].filter(Boolean).join('\n')), 78), W-M-81, y+12);
+  y = 98;
+  const cols = [M, 112, 140, 168, W-M];
+  pdf.setFillColor(11,110,117); pdf.rect(M, y-6, W-2*M, 9, 'F'); pdf.setTextColor(255); pdf.setFont('helvetica','bold');
+  pdf.text('Désignation', cols[0]+2, y); pdf.text('Quantité', cols[2]-2, y, {align:'right'}); pdf.text('Prix unit.', cols[3]-2, y, {align:'right'}); pdf.text('Total', cols[4]-2, y, {align:'right'});
+  pdf.setTextColor(0); pdf.setFont('helvetica','normal'); y += 9;
+  for (const l of d.lignes){
+    const q = nombre(l.quantite)||0, pu = nombre(l.prixU)||0, desig = pdf.splitTextToSize(pdfTxt(l.designation), 90);
+    if (y + desig.length*5 > 260){ pdf.addPage(); y = 20; }
+    pdf.text(desig, cols[0]+2, y);
+    pdf.text(pdfTxt(fmt(q,2)+' '+uP(l.unite,q)), cols[2]-2, y, {align:'right'});
+    pdf.text(pdfNb(pu), cols[3]-2, y, {align:'right'});
+    pdf.text(pdfNb(Math.round(q*pu)), cols[4]-2, y, {align:'right'});
+    y += Math.max(1, desig.length)*5 + 3; pdf.setDrawColor(225); pdf.line(M, y-4, W-M, y-4);
+  }
+  if (y > 235){ pdf.addPage(); y = 20; }
+  y += 4; pdf.setFontSize(11);
+  const tot = (lib, val, gras) => { pdf.setFont('helvetica', gras?'bold':'normal'); pdf.text(pdfTxt(lib), 150, y, {align:'right'}); pdf.text(pdfTxt(xpf(val)), W-M-2, y, {align:'right'}); y += 7; };
+  if (!t.sansTva){ tot('Total HT', t.ht); tot('TVA '+fmt(t.taux,0)+' %', t.tva); }
+  tot((d.type==='avoir' ? 'Montant de l\'avoir' : d.type==='facture' ? 'Total à payer' : 'Total') + (t.sansTva?'':' TTC'), t.ttc, true);
+  pdf.setFont('helvetica','normal'); pdf.setFontSize(10);
+  const paies = d.type==='facture' ? paiementsDe(d) : [];
+  if (d.statut==='Payée'){ pdf.setTextColor(43,110,47); pdf.setFont('helvetica','bold'); pdf.text(pdfTxt('PAYÉE le '+dateDoc(d.datePaiement)+(d.modePaiement?' ('+d.modePaiement+')':'')), M, y); pdf.setTextColor(0); pdf.setFont('helvetica','normal'); y += 8; }
+  else if (paies.length){ pdf.text(pdfTxt('Déjà payé : '+xpf(dejaPaye(d))+' · Reste à payer : '+xpf(resteDu(d))), M, y); y += 7; }
+  if (d.statut==='Annulée'){ pdf.setTextColor(179,38,30); pdf.setFont('helvetica','bold'); pdf.text('FACTURE ANNULÉE PAR AVOIR', M, y); pdf.setTextColor(0); pdf.setFont('helvetica','normal'); y += 8; }
+  if (d.notes){ const n = pdf.splitTextToSize(pdfTxt(d.notes), W-2*M); pdf.text(n, M, y); y += n.length*5 + 3; }
+  if (d.type==='facture' && e.banque){ const b = pdf.splitTextToSize(pdfTxt('Paiement par virement : '+e.banque), W-2*M); pdf.text(b, M, y); y += b.length*5 + 3; }
+  if (e.mentions){ pdf.setFontSize(8.5); pdf.setTextColor(90); pdf.text(pdf.splitTextToSize(pdfTxt(e.mentions), W-2*M), M, 282); pdf.setTextColor(0); }
+  return pdf;
+}
+let pdfEnCours = false;
+async function pdfDoc(d, mode){
+  if (pdfEnCours) return; pdfEnCours = true;
+  try{
+    let pdf;
+    try{ toast('Préparation du PDF…'); pdf = await construirePDF(d); }
+    catch(e){ toast('Impossible de créer le PDF'); return; }
+    const nom = nomDoc(d).replace(/[^\w-]/g,'_') + '.pdf';
+    if (NATIF && P.Filesystem){
+      const b64 = pdf.output('datauristring').split(',')[1];
+      try{
+        if (mode==='enregistrer'){
+          const h = new Date(); const suffixe = '-' + String(h.getHours()).padStart(2,'0') + String(h.getMinutes()).padStart(2,'0');
+          await P.Filesystem.writeFile({ path:'Faaapu/'+nom.replace('.pdf', suffixe+'.pdf'), data:b64, directory:'DOCUMENTS', recursive:true });
+          toast('PDF enregistré dans Documents/Faaapu');
+        } else {
+          const r = await P.Filesystem.writeFile({ path:nom, data:b64, directory:'CACHE' });
+          await P.Share.share({ title:nom, text:LIB_DOC[d.type]+' '+nomDoc(d), url:r.uri, dialogTitle:'Envoyer le PDF' });
+        }
+      }catch(e){ if (!/cancel/i.test(String(e&&e.message))) toast('Envoi ou enregistrement impossible'); }
+      return;
+    }
+    try{ pdf.save(nom); toast('PDF téléchargé'); }catch(e){ toast('Téléchargement impossible ici'); }
+  } finally { pdfEnCours = false; }
+}
+
+/* ---------- Journal photo ---------- */
+const miniCache = new Map();
+let ciblePhoto = null;
+const DATA_IMG = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+function blocPhotos(col, id){
+  const ph = D.photos.filter(p=>p.col===col && p.refId===id).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+  return `<h2>Photos (${ph.length})</h2>
+    ${ph.length ? `<div class="photos">${ph.slice(0,30).map(p=>`<button data-photo="${p.id}" aria-label="Photo du ${esc(dateFr(p.date,1))}${p.legende?' : '+esc(p.legende):''}"><img alt="" data-mini="${p.id}"><span>${esc(dateFr(p.date,1))}</span></button>`).join('')}</div>`
+      : '<div class="doux">Prenez des photos pour suivre l\'état des plantes, une maladie, des dégâts après un coup de vent…</div>'}
+    <div class="btns"><button class="btn second" id="phCam">Prendre une photo</button><button class="btn second" id="phGal">Depuis la galerie</button></div>`;
+}
+function lierPhotos(col, id){
+  $('#phCam').onclick = () => { ciblePhoto = {col, id}; $('#photoCam').click(); };
+  $('#phGal').onclick = () => { ciblePhoto = {col, id}; $('#photoGal').click(); };
+  document.querySelectorAll('[data-photo]').forEach(b => b.onclick = () => fichePhoto(b.dataset.photo));
+  document.querySelectorAll('img[data-mini]').forEach(async img => {
+    const k = img.dataset.mini; let src = miniCache.get(k);
+    if (!src && idb.db){ src = await idb.lire(k+'|m','photos'); if (src) miniCache.set(k, src); }
+    if (src && DATA_IMG.test(src)) img.src = src;
+  });
+}
+function chargerImage(fichier){
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(fichier), img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); ko(new Error('image')); };
+    img.src = url;
+  });
+}
+function reduire(img, cote, qualite){
+  const r = Math.min(1, cote / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth*r); c.height = Math.round(img.naturalHeight*r);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', qualite);
+}
+async function recevoirPhotos(e){
+  const fichiers = Array.from(e.target.files||[]).slice(0, 10); e.target.value = '';
+  if (!fichiers.length || !ciblePhoto) return;
+  if (!idb.db){ toast('Stockage des photos indisponible sur ce téléphone'); return; }
+  toast('Préparation de la photo…');
+  let n = 0;
+  for (const f of fichiers){
+    try{
+      const img = await chargerImage(f);
+      const grand = reduire(img, 1280, 0.72), mini = reduire(img, 240, 0.6);
+      const id = uid();
+      if (!(await idb.ecrire(id+'|g', grand, 'photos')) || !(await idb.ecrire(id+'|m', mini, 'photos'))) throw new Error('place');
+      miniCache.set(id, mini);
+      D.photos.push({id, col:ciblePhoto.col, refId:ciblePhoto.id, date:auj(), legende:''}); n++;
+    }catch(err){ toast(err.message==='place' ? 'Plus assez de place pour la photo' : 'Cette image n\'a pas pu être lue'); }
+  }
+  if (n){ sauver(); rendre(); if (courant) courant.f(); toast(n>1 ? n+' photos ajoutées' : 'Photo ajoutée'); }
+}
+async function fichePhoto(id){
+  const p = trouve('photos', id); if (!p) return;
+  const grand = idb.db ? await idb.lire(id+'|g','photos') : null;
+  const cible = trouve(p.col, p.refId);
+  ouvrirFeuille('Photo du '+dateFr(p.date,1), `${grand && DATA_IMG.test(grand) ? `<img class="photo-grande" alt="" src="${grand}">` : '<div class="carte doux">Image introuvable sur ce téléphone.</div>'}
+    <div class="doux" style="margin-top:6px">${esc(p.col==='parcelles'?'Parcelle':'Culture')} : ${esc(p.col==='parcelles'?(cible&&cible.nom):nomCulture(cible))}</div>
+    <label class="champ" for="phLeg">Légende</label><input class="f" id="phLeg" value="${esc(p.legende||'')}" placeholder="ex. taches sur les feuilles" autocomplete="off">
+    <label class="champ" for="phDate">Date</label><input class="f" id="phDate" type="date" value="${esc(p.date)}">
+    <div class="btns"><button class="btn vert plein" id="phOk">${IC.check} Enregistrer</button></div>
+    <div class="zone-danger"><button class="btn danger plein" id="phSup">Supprimer la photo</button></div>`, () => fichePhoto(id));
+  $('#phOk').onclick = () => { p.legende = $('#phLeg').value.trim(); p.date = $('#phDate').value || p.date; sauver(); toast('Photo enregistrée'); retourFeuille(true); };
+  $('#phSup').onclick = () => {
+    const avant = JSON.stringify(D); D.photos = D.photos.filter(x=>x.id!==id); sauver(); retourFeuille(true); rendre();
+    toast('Photo supprimée', 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); if (courant) courant.f(); });
+  };
+}
+async function nettoyerPhotos(){
+  if (!idb.db || !D.photos.length) return;
+  for (const k of await idb.cles('photos')){
+    const id = String(k).split('|')[0];
+    if (!D.photos.some(p=>p.id===id)) await idb.effacer(k, 'photos');
+  }
 }
 
 /* ---------- Planning ---------- */
@@ -842,7 +1636,7 @@ function basculerTache(id){
   const t = trouve('taches',id); if (!t) return;
   const avant = JSON.stringify(D);
   t.fait = !t.fait; t.faitLe = t.fait ? auj() : '';
-  let msg = t.fait ? 'Tâche faite' : 'Tâche remise à faire';
+  let msg = t.fait ? 'Tâche faite' + blague('tache') : 'Tâche remise à faire';
   if (t.fait && t.repeter && t.repeter!=='Non' && !t.suiteId){
     let nd = prochaineDate(t.date > auj() ? t.date : auj(), t.repeter);
     if (nd){ const n = Object.assign({}, t, {id:uid(), date:nd, fait:false, faitLe:'', suiteId:''}); t.suiteId = n.id; D.taches.push(n); msg += ' · prochaine le '+dateFr(nd,1); }
@@ -856,7 +1650,7 @@ function vPlanning(){
   const a = auj(), dem = auj(1);
   if (sousOnglet.planning==='avenir'){
     const ts = D.taches.filter(t=>!t.fait).sort((x,y)=>x.date.localeCompare(y.date));
-    if (!ts.length) h += vide(IC.check.replace('class="i"','class="i"'), 'Tout est fait.', 'Ajouter une tâche', ()=>formulaire('taches'));
+    if (!ts.length) h += vide(IC.check, 'Tout est fait. Les plantes poussent toutes seules… presque.', 'Ajouter une tâche', ()=>formulaire('taches'));
     let groupe = null;
     for (const t of ts){
       const g = t.date<a ? 'En retard' : t.date===a ? 'Aujourd\'hui' : t.date===dem ? 'Demain' : dateFr(t.date);
@@ -944,7 +1738,9 @@ function mouvement(s, type){
     ${type==='inventaire'?`<div class="aide">Actuellement noté : ${esc(fmtU(nombre(s.quantite)||0, s.unite))}</div>`:''}
     <label class="champ" for="md">Date</label><input class="f" id="md" type="date" value="${auj()}">
     ${type==='sortie'?`<label class="champ" for="mc">Utilisé sur quelle culture ?</label><select class="f" id="mc"><option value="">— Aucune —</option>${cultures.map(c=>`<option value="${c.id}">${esc(nomCulture(c))}${c.parcelleId?' – '+esc(nomParcelle(c.parcelleId)):''}</option>`).join('')}</select>`:''}
-    <label class="champ" for="mn">${type==='entree'?'Provenance (fournisseur, achat…)':'Note'}</label><input class="f" id="mn" autocomplete="off">
+    ${type==='entree'?`<label class="champ" for="mp">Prix payé (F CFP)</label><input class="f" id="mp" inputmode="decimal" autocomplete="off"><div class="aide">Si vous l'indiquez, la dépense est ajoutée aux charges automatiquement.</div>
+    <label class="champ" for="mf">Fournisseur</label><select class="f" id="mf"><option value="">— Aucun —</option>${D.tiers.filter(t=>t.type==='Fournisseur').map(t=>`<option value="${t.id}">${esc(t.nom)}</option>`).join('')}</select>`:''}
+    <label class="champ" for="mn">Note</label><input class="f" id="mn" autocomplete="off">
     <div class="erreur" id="erreur"></div><div class="btns"><button class="btn vert plein" type="submit">${IC.check} Valider</button></div></form>`);
   $('#fmv').addEventListener('input', () => { sale = true; });
   setTimeout(()=>{ try{ $('#mq').focus(); }catch(e){} }, 280);
@@ -954,8 +1750,13 @@ function mouvement(s, type){
     if (q==null || q<0 || (q===0 && type!=='inventaire')) { $('#erreur').textContent = 'Indiquez une quantité valable.'; return; }
     if (type==='sortie' && q>actuel) { $('#erreur').textContent = `Il n'y a que ${fmtU(actuel, s.unite)} en stock. Faites d'abord un inventaire si le chiffre est faux.`; return; }
     const nv = type==='entree' ? actuel+q : type==='sortie' ? actuel-q : q;
+    if (type==='entree' && $('#mp').value.trim() && (nombre($('#mp').value)==null || nombre($('#mp').value)<0)) { $('#erreur').textContent = 'Le prix doit être un nombre.'; return; }
     s.quantite = String(+nv.toFixed(3));
-    D.mouvements.push({id:uid(), stockId:s.id, type, quantite:String(type==='inventaire'?q:q), date:$('#md').value||auj(), cultureId:type==='sortie'?$('#mc').value:'', note:$('#mn').value.trim() || (type==='inventaire'?'avant : '+fmt(actuel,2):'')});
+    const prixPaye = type==='entree' ? nombre($('#mp').value) : null;
+    if (type==='entree' && $('#mp').value.trim() && (prixPaye==null || prixPaye<0)) { $('#erreur').textContent = 'Le prix doit être un nombre.'; return; }
+    const mvId = uid(), dmv = $('#md').value||auj();
+    D.mouvements.push({id:mvId, stockId:s.id, type, quantite:String(q), date:dmv, cultureId:type==='sortie'?$('#mc').value:'', note:$('#mn').value.trim() || (type==='inventaire'?'avant : '+fmt(actuel,2):'')});
+    if (prixPaye){ D.charges.push({id:uid(), date:dmv, libelle:s.nom+' ('+fmtU(q,s.unite)+')', categorie:CAT_STOCK[s.categorie]||'Autre', montant:String(prixPaye), fournisseurId:$('#mf').value, mouvementId:mvId}); }
     sale = false; sauver(); rendre(); retourFeuille(true);
     const se = nombre(s.seuil);
     toast(se!=null && nv<=se ? 'Stock mis à jour · attention, stock bas' : 'Stock mis à jour : ' + fmtU(nv, s.unite));
@@ -984,13 +1785,20 @@ function reglages(){
   const R = D.reglages;
   ouvrirFeuille('Réglages', `
     <div class="carte">
+      <label class="champ" for="rPre" style="margin-top:0">Votre prénom</label>
+      <input class="f" id="rPre" value="${esc(R.prenom||'')}" placeholder="ex. Hiro" autocomplete="off" maxlength="30">
+      <div class="aide">Pour le petit mot du jour sur l'accueil.</div>
+    </div>
+    <div class="carte">
       ${interrupteur('rG','Texte plus grand','',R.grand)}
       ${interrupteur('rL','Plein soleil','Texte plus foncé, plus de contraste',R.soleil)}
       ${interrupteur('rN','Mode nuit','Fond noir, économise la batterie',R.nuit)}
+      ${interrupteur('rB','Petites blagues','Dans les messages après une récolte ou une tâche',R.blagues!==false)}
     </div>
     <h2>Sauvegarde</h2>
     <div class="carte"><p style="margin-top:0">Toutes les données restent dans ce téléphone. Faites une sauvegarde régulièrement et gardez-la ailleurs (WhatsApp, e-mail, ordinateur).</p>
       <div class="doux">${R.sauvegarde?'Dernière sauvegarde : '+dateFr(R.sauvegarde):'Aucune sauvegarde pour l\'instant.'}</div>
+      ${D.photos.length ? interrupteur('rPh','Inclure les photos', pl(D.photos.length,'photo')+', environ '+fmt(D.photos.length*0.25,1)+' Mo en plus', R.avecPhotos!==false) : ''}
       <div class="btns" style="flex-direction:column">
         ${NATIF && P.Share ? `<button class="btn vert" id="rP">${IC.disque} Envoyer la sauvegarde (WhatsApp, e-mail…)</button>` : ''}
         <button class="btn ${NATIF&&P.Share?'second':'vert'}" id="rS">Enregistrer une sauvegarde dans le téléphone</button>
@@ -1006,7 +1814,9 @@ function reglages(){
       </div><div id="rMsg" role="status" style="margin-top:8px"></div>
       <div class="zone-danger"><button class="btn danger plein" id="rE">Effacer toutes les données</button></div></div>`, reglages);
   const bascule = (id, cle) => { $('#'+id).onclick = () => { R[cle] = !R[cle]; if (cle==='nuit' && R.nuit) R.soleil = false; if (cle==='soleil' && R.soleil) R.nuit = false; appliquerReglages(); sauver(); reglages(); }; };
-  bascule('rG','grand'); bascule('rL','soleil'); bascule('rN','nuit');
+  bascule('rG','grand'); bascule('rL','soleil'); bascule('rN','nuit'); bascule('rB','blagues');
+  $('#rPre').onchange = () => { R.prenom = $('#rPre').value.trim().slice(0,30); sauver(); rendre(); toast('Prénom enregistré'); };
+  if ($('#rPh')) $('#rPh').onclick = () => { R.avecPhotos = R.avecPhotos===false; sauver(); reglages(); };
   $('#rS').onclick = exporter;
   if ($('#rP')) $('#rP').onclick = partager;
   $('#rR').onclick = () => $('#fichierImport').click();
@@ -1026,42 +1836,75 @@ function appliquerReglages(){
   document.body.classList.toggle('soleil', !!D.reglages.soleil);
 }
 function nomSauvegarde(){ const d = new Date(); return 'faaapu-sauvegarde-' + auj() + '-' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '.json'; }
-function contenuSauvegarde(){ return JSON.stringify(Object.assign({app:'faaapu', version:VERSION, date:new Date().toISOString()}, D)); }
-function sauvegardeFaite(){ D.reglages.sauvegarde = auj(); sauver(); sauverMaintenant(); }
-async function exporter(){
-  const json = contenuSauvegarde(), nom = nomSauvegarde(), msg = $('#rMsg');
-  if (NATIF && P.Filesystem){
-    try{
-      await P.Filesystem.writeFile({ path:'Faaapu/'+nom, data:json, directory:'DOCUMENTS', encoding:'utf8', recursive:true });
-      sauvegardeFaite(); reglages(); $('#rMsg').textContent = 'Sauvegarde enregistrée dans Documents/Faaapu/' + nom; toast('Sauvegarde enregistrée'); return;
-    }catch(e){ if (msg) msg.textContent = 'Impossible d\'écrire dans Documents. Utilisez « Envoyer la sauvegarde ».'; return; }
+async function* morceauxSauvegarde(){
+  const base = JSON.stringify(Object.assign({app:'faaapu', version:VERSION, date:new Date().toISOString()}, D));
+  if (!(D.reglages.avecPhotos !== false && D.photos.length && idb.db)){ yield base; return; }
+  yield base.slice(0,-1) + ',"photosData":{';
+  let premier = true;
+  for (const p of D.photos){
+    const g = await idb.lire(p.id+'|g','photos'); if (!g) continue;
+    const m = await idb.lire(p.id+'|m','photos') || '';
+    yield (premier?'':',') + JSON.stringify(p.id) + ':' + JSON.stringify({g, m}); premier = false;
   }
+  yield '}}';
+}
+async function contenuSauvegarde(){ const t = []; for await (const m of morceauxSauvegarde()) t.push(m); return t.join(''); }
+async function ecrireSauvegarde(path, directory){
+  let premier = true;
+  for await (const m of morceauxSauvegarde()){
+    if (premier){ await P.Filesystem.writeFile({ path, directory, data:m, encoding:'utf8', recursive:true }); premier = false; }
+    else await P.Filesystem.appendFile({ path, directory, data:m, encoding:'utf8' });
+  }
+}
+function sauvegardeFaite(){ D.reglages.sauvegarde = auj(); sauver(); sauverMaintenant(); }
+let sauvegardeEnCours = false;
+async function exporter(){
+  if (sauvegardeEnCours) return; sauvegardeEnCours = true;
+  toast('Préparation de la sauvegarde…');
+  const nom = nomSauvegarde();
   try{
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json],{type:'application/json'}));
+    if (NATIF && P.Filesystem){
+      try{ await ecrireSauvegarde('Faaapu/'+nom, 'DOCUMENTS'); sauvegardeFaite(); reglages(); $('#rMsg').textContent = 'Sauvegarde enregistrée dans Documents/Faaapu/' + nom; toast('Sauvegarde enregistrée'); }
+      catch(e){ const m = $('#rMsg'); if (m) m.textContent = 'Impossible d\'écrire dans Documents. Utilisez « Envoyer la sauvegarde ».'; }
+      return;
+    }
+    const morceaux = []; for await (const m of morceauxSauvegarde()) morceaux.push(m);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(morceaux, {type:'application/json'}));
     a.download = nom; document.body.appendChild(a); a.click(); a.remove();
     sauvegardeFaite(); toast('Sauvegarde téléchargée');
-  }catch(e){ toast('Téléchargement impossible ici'); }
+  }catch(e){ toast('Sauvegarde impossible ici'); }
+  finally{ sauvegardeEnCours = false; }
 }
 async function partager(){
+  if (sauvegardeEnCours) return; sauvegardeEnCours = true;
+  toast('Préparation de la sauvegarde…');
   try{
-    const r = await P.Filesystem.writeFile({ path:nomSauvegarde(), data:contenuSauvegarde(), directory:'CACHE', encoding:'utf8' });
+    const nom = nomSauvegarde();
+    await ecrireSauvegarde(nom, 'CACHE');
+    const r = await P.Filesystem.getUri({ path:nom, directory:'CACHE' });
     await P.Share.share({ title:'Sauvegarde Faʻaʻapu', text:'Sauvegarde Faʻaʻapu du '+dateFr(auj(),1), url:r.uri, dialogTitle:'Envoyer la sauvegarde' });
     sauvegardeFaite(); reglages();
   }catch(e){ if (!/cancel/i.test(String(e&&e.message))) toast('Envoi impossible'); }
+  finally{ sauvegardeEnCours = false; }
 }
 $('#fichierImport').onchange = e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  if (f.size > 20*1024*1024){ toast('Fichier trop gros pour une sauvegarde'); return; }
+  if (f.size > 60*1024*1024){ toast('Sauvegarde trop lourde pour ce téléphone (plus de 60 Mo)'); return; }
+  toast('Lecture de la sauvegarde…');
   const lec = new FileReader();
   lec.onload = () => {
     let o; try{ o = JSON.parse(lec.result); }catch(err){ toast('Ce fichier n\'est pas une sauvegarde valide'); return; }
     if (!o || o.app!=='faaapu'){ toast('Ce fichier n\'est pas une sauvegarde Faʻaʻapu'); return; }
     const n = normaliser(o);
     const dt = typeof o.date==='string' ? o.date.slice(0,10) : '';
-    ouvrirFeuille('Restaurer ?', `<div class="carte"><p style="margin-top:0">Sauvegarde du ${esc(dateFr(dt)||'(date inconnue)')} :<br>${esc(pl(n.parcelles.length,'parcelle'))}, ${esc(pl(n.cultures.length,'culture'))}, ${esc(pl(n.recoltes.length,'récolte'))}, ${esc(pl(n.taches.length,'tâche'))}, ${esc(pl(n.stock.length,'article'))}.</p>
+    ouvrirFeuille('Restaurer ?', `<div class="carte"><p style="margin-top:0">Sauvegarde du ${esc(dateFr(dt)||'(date inconnue)')} :<br>${esc(pl(n.parcelles.length,'parcelle'))}, ${esc(pl(n.cultures.length,'culture'))}, ${esc(pl(n.recoltes.length,'récolte'))}, ${esc(pl(n.taches.length,'tâche'))}, ${esc(pl(n.stock.length,'article'))}${n.photos.length?', '+esc(pl(n.photos.length,'photo')):''}${n.documents.length?', '+esc(pl(n.documents.length,'devis ou facture','devis ou factures')):''}.</p>
       <p class="doux">Les données actuelles seront remplacées.</p><div class="btns"><button class="btn second" id="iNon">Annuler</button><button class="btn" id="iOui">Restaurer</button></div></div>`);
     $('#iNon').onclick = () => retourFeuille(true);
-    $('#iOui').onclick = () => { const avant = JSON.stringify(D); const r = D.reglages; D = n; D.reglages = r; sauver(); fermerFeuille(); rendre();
+    $('#iOui').onclick = async () => {
+      const pd = (o.photosData && typeof o.photosData==='object') ? o.photosData : {};
+      if (idb.db) for (const p of n.photos){ const x = pd[p.id]; if (x && DATA_IMG.test(String(x.g))){ await idb.ecrire(p.id+'|g', x.g, 'photos'); if (DATA_IMG.test(String(x.m))) await idb.ecrire(p.id+'|m', x.m, 'photos'); } }
+      miniCache.clear();
+      const avant = JSON.stringify(D); const r = D.reglages; D = n; D.reglages = r; sauver(); fermerFeuille(); rendre();
       toast('Sauvegarde restaurée', 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); }); };
   };
   lec.readAsText(f);
@@ -1090,35 +1933,28 @@ function compVersions(a,b){ const x=a.split('.').map(Number), y=b.split('.').map
 /* ---------- Tutoriel ---------- */
 const grandIc = k => IC[k];
 const TUTO = [
-  { titre:'Ia ora na !', illus:'<img src="img/tiare.webp" alt="">',
-    texte:'Faʻaʻapu vous aide à gérer votre exploitation : parcelles, cultures, récoltes, ventes, tâches et stock. Ce petit tutoriel vous montre comment l\'utiliser, en une minute.' },
-  { titre:'L\'écran d\'accueil', nav:'accueil', illus:grandIc('cal'),
-    liste:['Ce qu\'il faut faire aujourd\'hui','Le stock à racheter et le matériel à entretenir','Les ventes du mois','Deux gros boutons : <b>Noter une récolte</b> et <b>Nouvelle tâche</b>'] },
-  { titre:'1. Vos parcelles', nav:'parcelles', illus:grandIc('parcelle'),
-    texte:'Commencez par ajouter vos terrains avec le bouton vert <b>+</b> : un nom (ex. « Parcelle du bas ») et la surface si vous la connaissez.' },
-  { titre:'2. Vos cultures', nav:'cultures', illus:grandIc('plante'),
-    liste:['Ajoutez ce que vous plantez sur chaque parcelle','Choisissez comment vous comptez la récolte : <b>kg, régime, pièce, botte…</b>','Bananiers, vanille, arbres : choisissez <b>Pérenne</b>','L\'onglet <b>Production</b> montre les totaux et les ventes'] },
-  { titre:'3. Noter une récolte', nav:'accueil',
-    illus:`<div class="maquette" aria-hidden="true"><b>Noter une récolte</b>
+  { titre:'Ia ora na !', prenom:true, illus:'<img src="img/tiare.webp" alt="">',
+    texte:'Faʻaʻapu vous aide à gérer votre exploitation : cultures, récoltes, tâches, stock, factures et dépenses. Voici l\'essentiel.' },
+  { titre:'1. Noter une récolte', nav:'accueil', illus:`<div class="maquette" aria-hidden="true"><b>Noter une récolte</b>
       <div class="m-l">Culture : Banane – Parcelle du bas</div><div class="m-l">Quantité (régimes) : 12</div>
       <div><span class="m-c">Vendu</span><span class="m-c" style="background:#fff;border-color:#d8d2c4;color:#1c2726">Consommé</span></div>
       <div class="m-l">Prix de vente : 6 000 F</div><div class="m-b">✓ Enregistrer</div></div>`,
-    texte:'Touchez <b>Noter une récolte</b>, choisissez la culture, tapez la quantité, dites si c\'est vendu et à quel prix, puis <b>Enregistrer</b>.' },
-  { titre:'4. Le planning', nav:'planning', illus:grandIc('check'),
-    liste:['Notez ce qu\'il faut faire : arrosage, traitement, pollinisation de la vanille…','Touchez le <b>carré</b> à gauche quand c\'est fait','Une tâche répétée revient toute seule à la bonne date'] },
-  { titre:'5. Le stock et le matériel', nav:'stock', illus:grandIc('boite'),
-    liste:['<b>Entrée</b> quand vous achetez, <b>Sortie</b> quand vous utilisez','L\'app prévient quand il faut racheter','Après un traitement, elle rappelle le délai avant de récolter','Onglet <b>Matériel</b> : pannes et entretiens'] },
-  { titre:'Les boutons à connaître', illus:grandIc('outil'),
-    liste:['<b>+ vert</b> en bas à droite : ajouter','<b>←</b> en haut d\'une fenêtre : revenir','<b>Annuler</b> apparaît après une suppression ou une erreur','<b>Engrenage</b> en haut : texte plus grand, plein soleil, mode nuit'] },
+    texte:'Sur l\'accueil, touchez <b>Noter une récolte</b> : la culture, la quantité, vendu ou pas, et le prix. C\'est tout.' },
+  { titre:'2. Parcelles et cultures', nav:'cultures', illus:grandIc('plante'),
+    liste:['Ajoutez vos terrains dans <b>Parcelles</b>','Ajoutez ce que vous plantez dans <b>Cultures</b> : touchez l\'image de la plante','Ajoutez des <b>photos</b> pour suivre une maladie ou des dégâts'] },
+  { titre:'3. Planning et stock', nav:'planning', illus:grandIc('check'),
+    liste:['<b>Planning</b> : touchez le carré quand une tâche est faite','<b>Stock</b> : entrées et sorties, l\'app prévient quand il faut racheter'] },
+  { titre:'4. La gestion', nav:'gestion', illus:grandIc('billet'),
+    liste:['<b>Factures</b> en PDF à envoyer par WhatsApp','<b>Dépenses</b> et <b>Budget</b> de l\'année','<b>Résumé</b> : ce qui rentre, ce qui sort, ce qui reste'] },
   { titre:'Pensez à la sauvegarde', illus:grandIc('disque'), fin:true,
-    texte:'Tout reste dans le téléphone, sans internet. De temps en temps, envoyez-vous une sauvegarde par WhatsApp (Réglages). Vous pouvez commencer vide, ou essayer d\'abord avec un exemple.' }
+    texte:'Tout reste dans le téléphone. De temps en temps, envoyez-vous une sauvegarde par WhatsApp (engrenage en haut). Le bouton vert <b>+</b> sert à ajouter, la flèche <b>←</b> à revenir.' }
 ];
 let etape = 0;
 function intro(){ etape = 0; document.body.classList.add('tuto'); montrerEtape(); $('#intro').classList.add('on'); }
 function montrerEtape(){
   const e = TUTO[etape];
   $('#tutoEtape').textContent = 'Étape ' + (etape+1) + ' sur ' + TUTO.length;
-  $('#introCorps').innerHTML = `<div class="${/maquette/.test(e.illus)?'':'illus'}">${e.illus}</div><h2 id="tutoTitre">${esc(e.titre)}</h2>`
+  $('#introCorps').innerHTML = `<div class="${/maquette/.test(e.illus)?'':'illus'}">${e.illus}</div><h2 id="tutoTitre">${esc(e.prenom && D.reglages.prenom ? 'Ia ora na ' + D.reglages.prenom + ' !' : e.titre)}</h2>`
     + (e.texte ? `<p>${e.texte}</p>` : '') + (e.liste ? `<ul>${e.liste.map(x=>`<li>${x}</li>`).join('')}</ul>` : '');
   $('#introPoints').innerHTML = TUTO.map((_,k)=>`<i class="${k===etape?'on':''}"></i>`).join('');
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('surligne', b.dataset.v===e.nav));
@@ -1146,13 +1982,13 @@ function chargerExemple(){
   const j = n => auj(n), id = () => uid();
   const p1 = id(), p2 = id(), cT = id(), cB = id(), cV = id(), sE = id(), sI = id();
   D.parcelles.push({id:p1, nom:'Parcelle du bas', surface:'1500', lieu:'côté mer', sol:'goutte-à-goutte'},
-                   {id:p2, nom:'Fa\'a\'apu de la vallée', surface:'4000', lieu:'côté montagne'});
+                   {id:p2, nom:'Faʻaʻapu de la vallée', surface:'4000', lieu:'côté montagne'});
   D.cultures.push({id:cT, espece:'Tomate', type:TYPES_CULT[0], parcelleId:p1, unite:'kg', surface:'300', dateSemis:j(-75), dateRecolte:j(-5), dateFin:j(20), prevu:'600', statut:'En cours'},
                   {id:cB, espece:'Banane', type:TYPES_CULT[1], parcelleId:p2, unite:'régime', poids:'15', nbPieds:'60', dateRecolte:j(4), prevu:'120', statut:'En cours'},
                   {id:cV, espece:'Vanille', type:TYPES_CULT[1], parcelleId:p2, unite:'kg', nbPieds:'300', statut:'En cours'});
   D.recoltes.push({id:id(), cultureId:cT, quantite:'35', date:j(-4), destination:'Vendu', prix:'14000', ou:'Bord de route'},
                   {id:id(), cultureId:cT, quantite:'28', date:j(-1), destination:'Vendu', prix:'11200', ou:'Marché'},
-                  {id:id(), cultureId:cT, quantite:'4', date:j(-1), destination:'Perdu ou abîmé', notes:'Mouche des fruits'},
+                  {id:id(), cultureId:cT, quantite:'4', date:j(-1), destination:'Perdu ou abîmé', notes:'Abîmées par la pluie'},
                   {id:id(), cultureId:cB, quantite:'6', date:j(-10), destination:'Vendu', prix:'9000', ou:'Coopérative'},
                   {id:id(), cultureId:cB, quantite:'2', date:j(-10), destination:'Consommé ou donné'});
   D.taches.push({id:id(), titre:'Arroser les tomates', type:'Arrosage', date:j(0), repeter:'Tous les 2 jours', parcelleId:p1, cultureId:cT},
@@ -1167,6 +2003,24 @@ function chargerExemple(){
                     {id:id(), stockId:sI, type:'sortie', quantite:'100', date:j(-1), cultureId:cT});
   D.materiel.push({id:id(), nom:'Débroussailleuse', etat:'Bon état', entretien:j(3)},
                   {id:id(), nom:'Motopompe', etat:'À surveiller'});
+  const cl1 = id(), cl2 = id(), fo1 = id();
+  D.tiers.push({id:cl1, type:'Client', nom:'Restaurant du quai (exemple)', adresse:'Uturoa'},
+               {id:cl2, type:'Client', nom:'Coopérative (exemple)'},
+               {id:fo1, type:'Fournisseur', nom:'Magasin agricole (exemple)'});
+  const an = annee();
+  D.documents.push({id:id(), type:'facture', numero:'F-'+an+'-001', date:j(-20), echeance:j(-5), tiersId:cl1, tva:'0', statut:'Payée', datePaiement:j(-8), modePaiement:'Virement',
+                      lignes:[{designation:'Tomates', quantite:'40', unite:'kg', prixU:'400'},{designation:'Bananes', quantite:'3', unite:'régime', prixU:'1500'}]},
+                   {id:id(), type:'facture', numero:'F-'+an+'-002', date:j(-12), echeance:j(-2), tiersId:cl1, tva:'0', statut:'À payer',
+                      lignes:[{designation:'Tomates', quantite:'25', unite:'kg', prixU:'400'}]},
+                   {id:id(), type:'devis', numero:'D-'+an+'-001', date:j(-3), echeance:j(27), tiersId:cl2, tva:'0', statut:'Envoyé',
+                      lignes:[{designation:'Bananes', quantite:'20', unite:'régime', prixU:'1400'}]});
+  D.charges.push({id:id(), date:j(-30), libelle:'Engrais NPK (25 kg)', categorie:'Engrais et traitements', montant:'7500', fournisseurId:fo1},
+                 {id:id(), date:j(-9), libelle:'Essence débroussailleuse', categorie:'Carburant', montant:'3200'},
+                 {id:id(), date:j(-2), libelle:'Aide à la récolte (1 journée)', categorie:'Main-d\'œuvre payée', montant:'8000'});
+  D.previsions.push({id:id(), libelle:'Ventes de tomates', sens:'Recette', montant:'40000', mois:'Tous les mois', annee:an},
+                    {id:id(), libelle:'Ventes de bananes', sens:'Recette', montant:'25000', mois:'Tous les mois', annee:an},
+                    {id:id(), libelle:'Engrais et traitements', sens:'Charge', montant:'10000', mois:'Tous les mois', annee:an},
+                    {id:id(), libelle:'Carburant', sens:'Charge', montant:'4000', mois:'Tous les mois', annee:an});
   D.reglages.exemple = true;
   sauver(); aller('accueil'); toast('Exemple chargé : ce sont des données inventées');
 }
@@ -1175,17 +2029,21 @@ function effacerExemple(){
   sauver(); rendre(); toast('Exemple effacé, à vous de jouer', 'Annuler', ()=>{ D = normaliser(JSON.parse(avant)); sauver(); rendre(); });
 }
 
+$('#photoCam').onchange = recevoirPhotos;
+$('#photoGal').onchange = recevoirPhotos;
+
 /* ---------- Démarrage ---------- */
 (async function(){
-  await charger();
+  const okEtat = await charger();
   appliquerReglages();
   rendre();
+  if (okEtat && D.photos.length) setTimeout(nettoyerPhotos, 3000);
   if (!D.reglages.intro) intro();
   if (NATIF && P.App){
     try{
       P.App.addListener('pause', () => { sauverMaintenant(); });
       P.App.addListener('backButton', () => {
-        if ($('#toast').classList.contains('on') && $('#toastTexte').textContent==='Abandonner la saisie ?'){ $('#toast').classList.remove('on'); return retourFeuille(true); }
+        if ($('#dialogue').classList.contains('on')){ $('#dialogue').classList.remove('on'); return; }
         if ($('#intro').classList.contains('on')){ if (etape>0){ etape--; montrerEtape(); return; } return finIntro(); }
         if ($('#feuille').classList.contains('on')) return retourFeuille();
         if (vue!=='accueil'){ aller('accueil'); return; }
